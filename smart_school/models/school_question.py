@@ -1,0 +1,113 @@
+import re
+import unicodedata
+
+from odoo import api, fields, models
+from odoo.exceptions import ValidationError
+from odoo.tools.image import image_data_uri
+
+ASCII_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "0123456789" * 2)
+# the spellings children commonly mix up count as the same letter
+ARABIC_LETTERS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه"})
+
+
+def normalize_answer(text):
+    """ Return ``text`` as it is compared to the expected answers. """
+    text = unicodedata.normalize('NFKC', text or "").translate(ASCII_DIGITS)
+    # Arabic diacritics and the tatweel
+    text = re.sub(r"[ً-ٰٟـ]", "", text).translate(ARABIC_LETTERS)
+    return " ".join(text.casefold().split())
+
+
+class SchoolQuestion(models.Model):
+    _name = 'school.question'
+    _description = "Question"
+    _order = 'skill_id, difficulty, sequence, id'
+    _rec_name = 'prompt'
+
+    skill_id = fields.Many2one(
+        'school.skill', string="Skill", required=True, index=True, ondelete='cascade')
+    subject_id = fields.Many2one(related='skill_id.subject_id', store=True)
+    stage_id = fields.Many2one(related='skill_id.stage_id', store=True)
+    sequence = fields.Integer(default=10)
+    question_type = fields.Selection([
+        ('choice', "Multiple Choice"),
+        ('true_false', "True or False"),
+        ('input', "Typed Answer"),
+    ], string="Type", required=True, default='choice')
+    prompt = fields.Text(string="Question", required=True)
+    image = fields.Image(max_width=1024, max_height=1024)
+    difficulty = fields.Selection([
+        ('1', "Easy"),
+        ('2', "Medium"),
+        ('3', "Hard"),
+    ], required=True, default='1', index=True)
+    choice_ids = fields.One2many('school.question.choice', 'question_id', string="Choices")
+    correct_bool = fields.Boolean(string="The Statement is True")
+    answer_text = fields.Char(
+        string="Accepted Answers",
+        help="The answers accepted for a typed question, separated by |. The comparison "
+             "ignores the case, the Arabic diacritics and the forms of alef.")
+    explanation = fields.Text(help="Shown to the student after the answer.")
+    active = fields.Boolean(default=True)
+
+    @api.constrains('question_type', 'choice_ids', 'answer_text')
+    def _check_answer(self):
+        for question in self:
+            if question.question_type == 'choice' and (
+                len(question.choice_ids) < 2
+                or len(question.choice_ids.filtered('is_correct')) != 1
+            ):
+                raise ValidationError(self.env._(
+                    "Multiple choice question \"%s\" needs at least two choices, one of them correct.",
+                    question.prompt))
+            if question.question_type == 'input' and not question._accepted_answers():
+                raise ValidationError(self.env._(
+                    "Typed question \"%s\" needs at least one accepted answer.", question.prompt))
+
+    def _accepted_answers(self):
+        self.ensure_one()
+        return [
+            normalize_answer(answer) for answer in (self.answer_text or "").split("|")
+            if normalize_answer(answer)
+        ]
+
+    def _check_given_answer(self, answer):
+        """ Return whether ``answer``, as the practice screen sends it, is right.
+
+        :param answer: a choice id, a boolean or a text, depending on the type
+        """
+        self.ensure_one()
+        if self.question_type == 'choice':
+            return self.choice_ids.filtered('is_correct').id == answer
+        if self.question_type == 'true_false':
+            return isinstance(answer, bool) and answer == self.correct_bool
+        return isinstance(answer, str) and normalize_answer(answer) in self._accepted_answers()
+
+    def _format_given_answer(self, answer):
+        self.ensure_one()
+        if self.question_type == 'choice':
+            return self.choice_ids.filtered(lambda c: c.id == answer).text or ""
+        if self.question_type == 'true_false':
+            return self.env._("True") if answer else self.env._("False")
+        return str(answer or "")[:200]
+
+    def _format_correct_answer(self):
+        self.ensure_one()
+        if self.question_type == 'choice':
+            return self.choice_ids.filtered('is_correct').text
+        if self.question_type == 'true_false':
+            return self.env._("True") if self.correct_bool else self.env._("False")
+        return self.answer_text.split("|")[0].strip()
+
+    def _format_for_practice(self):
+        """ Return what the student sees of the question: never the answer. """
+        self.ensure_one()
+        choices = [{'id': choice.id, 'text': choice.text} for choice in self.choice_ids]
+        return {
+            'id': self.id,
+            'type': self.question_type,
+            'prompt': self.prompt,
+            'image': self.image and image_data_uri(self.image),
+            'difficulty': int(self.difficulty),
+            'choices': choices,
+        }

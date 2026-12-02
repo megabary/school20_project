@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="smart_school.Practice">
+        <div class="o_action o_school_practice">
+            <Layout display="{ controlPanel: {} }">
+                <div class="container py-3">
+                    <div t-if="this.state.error" class="alert alert-warning" t-out="this.state.error"/>
+                    <t t-elif="this.state.practice" t-call="smart_school.PracticeQuestion"/>
+                    <t t-elif="this.state.home" t-call="smart_school.PracticeHome"/>
+                </div>
+            </Layout>
+        </div>
+    </t>
+
+    <t t-name="smart_school.PracticeStats">
+        <t t-set="student" t-value="this.state.home.student"/>
+        <div class="o_school_stats d-flex flex-wrap gap-2">
+            <span class="o_school_stat badge rounded-pill" title="Points">
+                <i class="oi" data-icon="star" role="img" aria-hidden="true"/> <t t-out="student.xp"/> <span class="d-none d-sm-inline">Points</span>
+            </span>
+            <span class="o_school_stat o_school_stat_streak badge rounded-pill" title="Days in a row">
+                <i class="oi" data-icon="local_fire_department" role="img" aria-hidden="true"/> <t t-out="student.streak_days"/> <span class="d-none d-sm-inline">Days in a row</span>
+            </span>
+            <span class="o_school_stat o_school_stat_mastered badge rounded-pill" title="Mastered skills">
+                <i class="oi" data-icon="workspace_premium" role="img" aria-hidden="true"/> <t t-out="student.mastered_count"/> <span class="d-none d-sm-inline">Mastered</span>
+            </span>
+        </div>
+    </t>
+
+    <t t-name="smart_school.PracticeHome">
+        <t t-set="home" t-value="this.state.home"/>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+                <h2 class="mb-0">Hello, <t t-out="home.student.name"/>!</h2>
+                <div class="text-muted" t-out="home.student.stage"/>
+            </div>
+            <t t-call="smart_school.PracticeStats"/>
+        </div>
+        <div t-if="!home.subjects.length" class="alert alert-info">No activity is available for your stage yet.</div>
+        <t t-else="">
+            <div class="o_school_subjects d-flex flex-wrap gap-2 mb-3" role="tablist">
+                <button t-foreach="home.subjects" t-as="subject" t-key="subject.id" type="button" role="tab" class="o_school_subject btn btn-lg" t-att-class="{ active: subject.id === this.state.subjectId }" t-att-aria-selected="subject.id === this.state.subjectId" t-att-style="'--o-school-color: ' + this.subjectColor(subject)" t-on-click="() => this.selectSubject(subject)">
+                    <i class="oi" t-att-data-icon="subject.icon" role="img" aria-hidden="true"/> <t t-out="subject.name"/>
+                </button>
+            </div>
+            <t t-set="subject" t-value="this.currentSubject()"/>
+            <div class="row g-3">
+                <div t-foreach="subject.skills" t-as="skill" t-key="skill.id" class="col-12 col-md-6 col-xl-4">
+                    <button type="button" class="o_school_skill card w-100 h-100 text-start" t-att-class="{ o_school_skill_mastered: skill.is_mastered }" t-att-style="'--o-school-color: ' + this.subjectColor(subject)" t-att-data-id="skill.id" t-on-click="() => this.startSkill(skill)">
+                        <div class="card-body w-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <h4 class="mb-1"><span class="text-muted" t-out="skill.code"/> <t t-out="skill.name"/></h4>
+                                <i t-if="skill.is_mastered" class="oi o_school_medal" data-icon="workspace_premium" role="img" aria-hidden="true"/>
+                            </div>
+                            <p t-if="skill.description" class="text-muted mb-2" t-out="skill.description"/>
+                            <div class="progress mb-1" role="progressbar" t-att-aria-valuenow="skill.smart_score" aria-valuemin="0" aria-valuemax="100" aria-label="SmartScore">
+                                <div class="progress-bar o_school_progress_bar" t-att-style="'width: ' + skill.smart_score + '%'"/>
+                            </div>
+                            <small class="text-muted" t-out="this.scoreLabel(skill)"/>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </t>
+    </t>
+
+    <t t-name="smart_school.PracticeQuestion">
+        <t t-set="practice" t-value="this.state.practice"/>
+        <t t-set="question" t-value="practice.question"/>
+        <t t-set="result" t-value="this.state.result"/>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <button type="button" class="btn btn-secondary" t-on-click="() => this.backHome()">
+                <i class="oi" data-icon="arrow_back" role="img" aria-hidden="true"/> Activities
+            </button>
+            <t t-call="smart_school.PracticeStats"/>
+        </div>
+        <div class="o_school_question card mx-auto">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted"><t t-out="practice.skill.code"/> <t t-out="practice.skill.name"/></span>
+                    <span class="o_school_score fw-bold">SmartScore <t t-out="practice.smart_score"/></span>
+                </div>
+                <div class="progress mb-4" role="progressbar" t-att-aria-valuenow="practice.smart_score" aria-valuemin="0" aria-valuemax="100" aria-label="SmartScore">
+                    <div class="progress-bar o_school_progress_bar" t-att-style="'width: ' + practice.smart_score + '%'"/>
+                </div>
+                <p class="o_school_prompt mb-4" dir="auto" t-out="question.prompt"/>
+                <img t-if="question.image" class="o_school_question_image img-fluid mb-4" t-att-src="question.image" alt="Question image"/>
+                <div t-if="question.type === 'choice'" class="o_school_answers d-grid gap-2" t-att-class="{ o_school_answers_done: result }">
+                    <button t-foreach="question.choices" t-as="choice" t-key="choice.id" type="button" class="o_school_answer btn btn-lg" dir="auto" t-att-class="this.choiceClass(choice)" t-att-aria-disabled="!!result" t-on-click="() => this.answer(choice.id)" t-out="choice.text"/>
+                </div>
+                <div t-elif="question.type === 'true_false'" class="o_school_answers d-flex gap-2" t-att-class="{ o_school_answers_done: result }">
+                    <button type="button" class="o_school_answer btn btn-lg flex-fill" t-att-class="this.booleanClass(true)" t-att-aria-disabled="!!result" t-on-click="() => this.answer(true)">True</button>
+                    <button type="button" class="o_school_answer btn btn-lg flex-fill" t-att-class="this.booleanClass(false)" t-att-aria-disabled="!!result" t-on-click="() => this.answer(false)">False</button>
+                </div>
+                <form t-else="" class="o_school_answers d-flex gap-2" t-on-submit.prevent="() => this.submitText()">
+                    <input type="text" dir="auto" class="o_school_input form-control form-control-lg" aria-label="Your answer" placeholder="Your answer" autocomplete="off" t-att-value="this.state.answerText" t-att-disabled="!!result" t-on-input="(ev) => (this.state.answerText = ev.target.value)"/>
+                    <button type="submit" class="btn btn-primary btn-lg" t-att-disabled="!!result">Check</button>
+                </form>
+                <div t-if="result" class="o_school_feedback alert mt-4 mb-0" t-att-class="result.is_correct ? 'alert-success' : 'alert-danger'" role="status">
+                    <h4 t-if="result.just_mastered" class="o_school_mastered">
+                        <i class="oi" data-icon="workspace_premium" role="img" aria-hidden="true"/> Skill mastered! +50 points
+                    </h4>
+                    <h4 t-elif="result.is_correct">
+                        <i class="oi" data-icon="check_circle" role="img" aria-hidden="true"/> Correct! +10 points
+                    </h4>
+                    <h4 t-else="">
+                        <i class="oi" data-icon="cancel" role="img" aria-hidden="true"/> Not quite
+                    </h4>
+                    <p t-if="!result.is_correct" class="mb-1">The right answer: <strong dir="auto" t-out="result.correct_answer"/></p>
+                    <p t-if="result.explanation" class="mb-3" dir="auto" t-out="result.explanation"/>
+                    <button type="button" class="o_school_next btn btn-primary btn-lg" t-on-click="() => this.next()">Next Question</button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

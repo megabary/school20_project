@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school_question_view_form" model="ir.ui.view">
+        <field name="name">school.question.view.form</field>
+        <field name="model">school.question</field>
+        <field name="arch" type="xml">
+            <form string="Question">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <group>
+                        <group>
+                            <field name="skill_id"/>
+                            <field name="question_type"/>
+                            <field name="difficulty"/>
+                        </group>
+                        <group>
+                            <field name="subject_id"/>
+                            <field name="stage_id"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="prompt" placeholder="e.g. 7 + 5 = ?"/>
+                        <field name="correct_bool" invisible="question_type != 'true_false'"/>
+                        <field name="answer_text" invisible="question_type != 'input'" required="question_type == 'input'" placeholder="e.g. 12|twelve"/>
+                        <field name="explanation"/>
+                    </group>
+                    <field name="choice_ids" invisible="question_type != 'choice'">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="text"/>
+                            <field name="is_correct"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="school_question_view_list" model="ir.ui.view">
+        <field name="name">school.question.view.list</field>
+        <field name="model">school.question</field>
+        <field name="arch" type="xml">
+            <list string="Questions">
+                <field name="skill_id"/>
+                <field name="prompt"/>
+                <field name="question_type"/>
+                <field name="difficulty"/>
+                <field name="stage_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="school_question_view_search" model="ir.ui.view">
+        <field name="name">school.question.view.search</field>
+        <field name="model">school.question</field>
+        <field name="arch" type="xml">
+            <search string="Questions">
+                <field name="prompt"/>
+                <field name="skill_id"/>
+                <field name="subject_id"/>
+                <field name="stage_id"/>
+                <filter name="easy" string="Easy" domain="[('difficulty', '=', '1')]"/>
+                <filter name="medium" string="Medium" domain="[('difficulty', '=', '2')]"/>
+                <filter name="hard" string="Hard" domain="[('difficulty', '=', '3')]"/>
+                <group>
+                    <filter name="group_skill" string="Skill" context="{'group_by': 'skill_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'question_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="school_question_action" model="ir.actions.act_window">
+        <field name="name">Questions</field>
+        <field name="res_model">school.question</field>
+        <field name="path">school-questions</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

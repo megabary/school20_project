@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school_student_view_form" model="ir.ui.view">
+        <field name="name">school.student.view.form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form string="Student">
+                <header>
+                    <button name="action_create_user" type="object" string="Create Login" class="btn-primary" invisible="user_id or not id" groups="smart_school.school_group_admin"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="image_128" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h3 invisible="not id"><field name="code"/></h3>
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Student name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="stage_id"/>
+                            <field name="class_id"/>
+                            <field name="teacher_id"/>
+                            <field name="user_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="birthdate"/>
+                            <field name="guardian_name"/>
+                            <field name="guardian_phone" widget="phone"/>
+                        </group>
+                    </group>
+                    <group string="Practice">
+                        <group>
+                            <field name="xp"/>
+                            <field name="streak_days"/>
+                        </group>
+                        <group>
+                            <field name="practiced_count"/>
+                            <field name="mastered_count"/>
+                            <field name="last_practice_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Skills" name="progress">
+                            <field name="progress_ids" readonly="1">
+                                <list>
+                                    <field name="subject_id"/>
+                                    <field name="skill_id"/>
+                                    <field name="smart_score" widget="progressbar"/>
+                                    <field name="answer_count"/>
+                                    <field name="accuracy"/>
+                                    <field name="is_mastered"/>
+                                    <field name="last_date"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="school_student_view_list" model="ir.ui.view">
+        <field name="name">school.student.view.list</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <list string="Students">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="stage_id"/>
+                <field name="class_id"/>
+                <field name="xp"/>
+                <field name="mastered_count"/>
+                <field name="last_practice_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="school_student_view_search" model="ir.ui.view">
+        <field name="name">school.student.view.search</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <search string="Students">
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="class_id"/>
+                <field name="stage_id"/>
+                <filter name="no_user" string="Without Login" domain="[('user_id', '=', False)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="school_student_action" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">school.student</field>
+        <field name="path">school-students</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

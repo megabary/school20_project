@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="stage_kg" model="school.stage">
+        <field name="name">Kindergarten</field>
+        <field name="code">KG</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="stage_grade_1" model="school.stage">
+        <field name="name">Grade 1</field>
+        <field name="code">G1</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="stage_grade_2" model="school.stage">
+        <field name="name">Grade 2</field>
+        <field name="code">G2</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="stage_grade_3" model="school.stage">
+        <field name="name">Grade 3</field>
+        <field name="code">G3</field>
+        <field name="sequence">40</field>
+    </record>
+</odoo>

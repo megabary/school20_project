@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school_skill_progress_view_list" model="ir.ui.view">
+        <field name="name">school.skill.progress.view.list</field>
+        <field name="model">school.skill.progress</field>
+        <field name="arch" type="xml">
+            <list string="Results" create="False">
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="skill_id"/>
+                <field name="smart_score" widget="progressbar"/>
+                <field name="best_score" optional="hide"/>
+                <field name="answer_count"/>
+                <field name="accuracy"/>
+                <field name="is_mastered"/>
+                <field name="last_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="school_skill_progress_view_pivot" model="ir.ui.view">
+        <field name="name">school.skill.progress.view.pivot</field>
+        <field name="model">school.skill.progress</field>
+        <field name="arch" type="xml">
+            <pivot string="Results">
+                <field name="student_id" type="row"/>
+                <field name="subject_id" type="col"/>
+                <field name="smart_score" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="school_skill_progress_view_graph" model="ir.ui.view">
+        <field name="name">school.skill.progress.view.graph</field>
+        <field name="model">school.skill.progress</field>
+        <field name="arch" type="xml">
+            <graph string="Results" type="bar">
+                <field name="skill_id"/>
+                <field name="smart_score" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="school_skill_progress_view_search" model="ir.ui.view">
+        <field name="name">school.skill.progress.view.search</field>
+        <field name="model">school.skill.progress</field>
+        <field name="arch" type="xml">
+            <search string="Results">
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="skill_id"/>
+                <field name="subject_id"/>
+                <filter name="mastered" string="Mastered" domain="[('is_mastered', '=', True)]"/>
+                <filter name="struggling" string="Needs Help" domain="[('smart_score', '&lt;', 50), ('answer_count', '>=', 10)]"/>
+                <group>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_student" string="Student" context="{'group_by': 'student_id'}"/>
+                    <filter name="group_subject" string="Subject" context="{'group_by': 'subject_id'}"/>
+                    <filter name="group_skill" string="Skill" context="{'group_by': 'skill_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="school_skill_progress_action" model="ir.actions.act_window">
+        <field name="name">Results</field>
+        <field name="res_model">school.skill.progress</field>
+        <field name="path">school-results</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+</odoo>

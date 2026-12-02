@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school_answer_view_list" model="ir.ui.view">
+        <field name="name">school.answer.view.list</field>
+        <field name="model">school.answer</field>
+        <field name="arch" type="xml">
+            <list string="Answers" create="False" decoration-success="is_correct" decoration-danger="not is_correct">
+                <field name="create_date" string="Date"/>
+                <field name="student_id"/>
+                <field name="skill_id"/>
+                <field name="question_id"/>
+                <field name="given_answer"/>
+                <field name="is_correct"/>
+                <field name="score_after"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="school_answer_view_search" model="ir.ui.view">
+        <field name="name">school.answer.view.search</field>
+        <field name="model">school.answer</field>
+        <field name="arch" type="xml">
+            <search string="Answers">
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="skill_id"/>
+                <filter name="wrong" string="Wrong Answers" domain="[('is_correct', '=', False)]"/>
+                <group>
+                    <filter name="group_student" string="Student" context="{'group_by': 'student_id'}"/>
+                    <filter name="group_question" string="Question" context="{'group_by': 'question_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="school_answer_action" model="ir.actions.act_window">
+        <field name="name">Answers</field>
+        <field name="res_model">school.answer</field>
+        <field name="path">school-answers</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

@@ -1,0 +1,72 @@
+.o_school_practice {
+    .o_school_stat {
+        padding: 0.5em 0.9em;
+        background-color: $o-gray-200;
+        color: $o-gray-900;
+        font-size: 1rem;
+    }
+
+    .o_school_stat_streak {
+        color: #e65100;
+    }
+
+    .o_school_stat_mastered {
+        color: #8d6e00;
+    }
+
+    .o_school_subject {
+        border: 2px solid var(--o-school-color);
+        color: var(--o-school-color);
+
+        &.active,
+        &:hover {
+            background-color: var(--o-school-color);
+            color: $white;
+        }
+    }
+
+    .o_school_skill {
+        border-top: 6px solid var(--o-school-color);
+        transition: transform 0.1s ease-in-out;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+
+        .o_school_progress_bar {
+            background-color: var(--o-school-color);
+        }
+    }
+
+    .o_school_skill_mastered {
+        background-color: #fffbea;
+    }
+
+    .o_school_medal {
+        color: #c9a000;
+        font-size: 2rem;
+    }
+
+    .o_school_question {
+        max-width: 720px;
+    }
+
+    .o_school_prompt {
+        font-size: 2rem;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .o_school_question_image {
+        max-height: 280px;
+    }
+
+    .o_school_answers_done {
+        pointer-events: none;
+    }
+
+    .o_school_answer,
+    .o_school_input {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,13 @@
+from odoo import fields, models
+
+
+class SchoolQuestionChoice(models.Model):
+    _name = 'school.question.choice'
+    _description = "Question Choice"
+    _order = 'sequence, id'
+
+    question_id = fields.Many2one(
+        'school.question', required=True, index=True, ondelete='cascade')
+    sequence = fields.Integer(default=10)
+    text = fields.Char(required=True)
+    is_correct = fields.Boolean(string="Correct")

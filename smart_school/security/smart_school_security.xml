@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_education" model="ir.module.category">
+        <field name="name">Education</field>
+        <field name="sequence">35</field>
+    </record>
+
+    <record id="res_groups_privilege_school" model="res.groups.privilege">
+        <field name="name">School</field>
+        <field name="category_id" ref="module_category_education"/>
+    </record>
+
+    <record id="school_group_student" model="res.groups">
+        <field name="name">Student</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_school"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Practices the activities of their stage and sees their own progress.</field>
+    </record>
+    <record id="school_group_teacher" model="res.groups">
+        <field name="name">Teacher</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_school"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Manages the students, the skills and the questions, and follows the results.</field>
+    </record>
+    <record id="school_group_admin" model="res.groups">
+        <field name="name">School Administrator</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_school"/>
+        <field name="implied_ids" eval="[(4, ref('school_group_teacher'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Full access, including the stages, the subjects and the classes.</field>
+    </record>
+</odoo>

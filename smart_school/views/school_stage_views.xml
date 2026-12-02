@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school_stage_view_list" model="ir.ui.view">
+        <field name="name">school.stage.view.list</field>
+        <field name="model">school.stage</field>
+        <field name="arch" type="xml">
+            <list string="Stages" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="school_stage_action" model="ir.actions.act_window">
+        <field name="name">Stages</field>
+        <field name="res_model">school.stage</field>
+        <field name="path">school-stages</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

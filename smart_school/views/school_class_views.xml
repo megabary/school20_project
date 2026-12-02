@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school_class_view_form" model="ir.ui.view">
+        <field name="name">school.class.view.form</field>
+        <field name="model">school.class</field>
+        <field name="arch" type="xml">
+            <form string="Class">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. 1-A"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="stage_id"/>
+                            <field name="academic_year" placeholder="e.g. 2026-2027"/>
+                        </group>
+                        <group>
+                            <field name="teacher_id"/>
+                            <field name="student_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Students" name="students">
+                            <field name="student_ids" readonly="1">
+                                <list>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="xp"/>
+                                    <field name="mastered_count"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="school_class_view_list" model="ir.ui.view">
+        <field name="name">school.class.view.list</field>
+        <field name="model">school.class</field>
+        <field name="arch" type="xml">
+            <list string="Classes">
+                <field name="name"/>
+                <field name="stage_id"/>
+                <field name="teacher_id"/>
+                <field name="academic_year"/>
+                <field name="student_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="school_class_action" model="ir.actions.act_window">
+        <field name="name">Classes</field>
+        <field name="res_model">school.class</field>
+        <field name="path">school-classes</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,11 @@
+from . import (
+    school_answer,
+    school_class,
+    school_question,
+    school_question_choice,
+    school_skill,
+    school_skill_progress,
+    school_stage,
+    school_student,
+    school_subject,
+)

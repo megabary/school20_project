@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="subject_arabic" model="school.subject">
+        <field name="name">Arabic</field>
+        <field name="code">AR</field>
+        <field name="sequence">10</field>
+        <field name="color">10</field>
+        <field name="icon">menu_book</field>
+    </record>
+    <record id="subject_english" model="school.subject">
+        <field name="name">English</field>
+        <field name="code">EN</field>
+        <field name="sequence">20</field>
+        <field name="color">4</field>
+        <field name="icon">translate</field>
+    </record>
+    <record id="subject_math" model="school.subject">
+        <field name="name">Mathematics</field>
+        <field name="code">MA</field>
+        <field name="sequence">30</field>
+        <field name="color">2</field>
+        <field name="icon">calculate</field>
+    </record>
+</odoo>

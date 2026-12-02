@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="school_menu_root" name="Smart School" sequence="65" web_icon="smart_school,static/description/icon.png" groups="school_group_student,school_group_teacher">
+        <menuitem id="school_practice_menu" action="school_practice_action" sequence="10" groups="school_group_student"/>
+        <menuitem id="school_student_menu" action="school_student_action" sequence="20" groups="school_group_teacher"/>
+        <menuitem id="school_class_menu" action="school_class_action" sequence="30" groups="school_group_teacher"/>
+        <menuitem id="school_results_menu" name="Results" sequence="40" groups="school_group_teacher">
+            <menuitem id="school_progress_menu" action="school_skill_progress_action" sequence="10"/>
+            <menuitem id="school_answer_menu" action="school_answer_action" sequence="20"/>
+        </menuitem>
+        <menuitem id="school_content_menu" name="Activities" sequence="50" groups="school_group_teacher">
+            <menuitem id="school_skill_menu" action="school_skill_action" sequence="10"/>
+            <menuitem id="school_question_menu" action="school_question_action" sequence="20"/>
+        </menuitem>
+        <menuitem id="school_config_menu" name="Configuration" sequence="90" groups="school_group_admin">
+            <menuitem id="school_stage_menu" action="school_stage_action" sequence="10"/>
+            <menuitem id="school_subject_menu" action="school_subject_action" sequence="20"/>
+        </menuitem>
+    </menuitem>
+</odoo>

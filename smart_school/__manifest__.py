@@ -1,0 +1,33 @@
+{
+    'name': "Smart School",
+    'summary': "Students, classes and adaptive practice activities that assess each student by stage",
+    'category': 'Education',
+    'version': '1.0.0',
+    'author': "Smart School",
+    'license': 'LGPL-3',
+    'depends': ['mail', 'web'],
+    'data': [
+        'security/smart_school_security.xml',
+        'security/ir.access.csv',
+        'data/ir_sequence_data.xml',
+        'data/school_stage_data.xml',
+        'data/school_subject_data.xml',
+        'views/school_stage_views.xml',
+        'views/school_subject_views.xml',
+        'views/school_class_views.xml',
+        'views/school_student_views.xml',
+        'views/school_skill_views.xml',
+        'views/school_question_views.xml',
+        'views/school_skill_progress_views.xml',
+        'views/school_answer_views.xml',
+        'views/school_client_actions.xml',
+        'views/smart_school_menus.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'smart_school/static/src/**/*',
+        ],
+    },
+    'post_init_hook': '_post_init_hook',
+    'application': True,
+}
