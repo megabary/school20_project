@@ -61,8 +61,23 @@
         max-height: 280px;
     }
 
-    .o_school_answers_done {
+    .o_school_answers_done .o_school_answer {
         pointer-events: none;
+    }
+
+    .o_school_listen_question {
+        flex-shrink: 0;
+        width: 3.5rem;
+        height: 3.5rem;
+        font-size: 1.75rem;
+    }
+
+    .o_school_sound_toggle,
+    .o_school_autoread_toggle {
+        &.active,
+        &[aria-pressed="true"] {
+            background-color: $o-gray-300;
+        }
     }
 
     .o_school_answer,

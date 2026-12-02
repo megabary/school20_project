@@ -1,11 +1,13 @@
-import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
+import { Component, onWillDestroy, onWillStart, proxy, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { Mutex } from "@web/core/utils/concurrency";
 import { useService } from "@web/core/utils/hooks";
 import { Layout } from "@web/search/layout";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+import { canSpeak, loadVoices, playEffect, speak, stopSpeaking } from "./school_speech";
 
+const SETTINGS_KEY = "smart_school.sound";
 const SUBJECT_COLORS = ["#2e7d32", "#c62828", "#ef6c00", "#f9a825", "#1565c0", "#6a1b9a"];
 
 export class SchoolPractice extends Component {
@@ -24,8 +26,59 @@ export class SchoolPractice extends Component {
             result: null,
             answerText: "",
             error: "",
+            ...this.loadSettings(),
         });
-        onWillStart(() => this.loadHome());
+        onWillStart(() => Promise.all([this.loadHome(), loadVoices()]));
+        onWillDestroy(() => stopSpeaking());
+    }
+
+    loadSettings() {
+        const defaults = { sound: true, autoRead: true };
+        try {
+            return { ...defaults, ...JSON.parse(window.localStorage.getItem(SETTINGS_KEY)) };
+        } catch {
+            return defaults;
+        }
+    }
+
+    saveSettings() {
+        const { sound, autoRead } = this.state;
+        window.localStorage.setItem(SETTINGS_KEY, JSON.stringify({ sound, autoRead }));
+    }
+
+    toggleSound() {
+        this.state.sound = !this.state.sound;
+        if (!this.state.sound) {
+            stopSpeaking();
+        }
+        this.saveSettings();
+    }
+
+    toggleAutoRead() {
+        this.state.autoRead = !this.state.autoRead;
+        this.saveSettings();
+    }
+
+    soundLabel() {
+        return this.state.sound ? _t("Sound on: click to mute") : _t("Sound off: click to unmute");
+    }
+
+    canSpeak(text) {
+        return this.state.sound && canSpeak(text);
+    }
+
+    canReadQuestion() {
+        const question = this.state.practice.question;
+        return this.state.sound && (Boolean(question.audio) || canSpeak(question.prompt));
+    }
+
+    readQuestion() {
+        const question = this.state.practice.question;
+        speak(question.prompt, question.audio);
+    }
+
+    read(text) {
+        speak(text);
     }
 
     async loadHome() {
@@ -66,6 +119,9 @@ export class SchoolPractice extends Component {
             skill.id,
         ]);
         this.state.answerText = "";
+        if (this.state.autoRead && this.canReadQuestion()) {
+            this.readQuestion();
+        }
     }
 
     answer(value) {
@@ -81,6 +137,12 @@ export class SchoolPractice extends Component {
                 value,
             ]);
             this.state.result = { ...result, given: value };
+            if (this.state.sound) {
+                stopSpeaking();
+                playEffect(
+                    result.just_mastered ? "mastered" : result.is_correct ? "correct" : "wrong"
+                );
+            }
             this.state.practice.smart_score = result.smart_score;
             this.state.home.student = result.student;
         });
@@ -98,6 +160,7 @@ export class SchoolPractice extends Component {
     }
 
     async backHome() {
+        stopSpeaking();
         this.state.practice = null;
         this.state.result = null;
         await this.loadHome();

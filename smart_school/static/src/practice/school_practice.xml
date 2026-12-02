@@ -24,6 +24,12 @@
             <span class="o_school_stat o_school_stat_mastered badge rounded-pill" title="Mastered skills">
                 <i class="oi" data-icon="workspace_premium" role="img" aria-hidden="true"/> <t t-out="student.mastered_count"/> <span class="d-none d-sm-inline">Mastered</span>
             </span>
+            <button type="button" class="o_school_sound_toggle btn btn-light rounded-pill" t-att-aria-pressed="this.state.sound" t-att-title="this.soundLabel()" t-att-aria-label="this.soundLabel()" t-on-click="() => this.toggleSound()">
+                <i class="oi" t-att-data-icon="this.state.sound ? 'volume_up' : 'volume_off'" role="img" aria-hidden="true"/>
+            </button>
+            <button t-if="this.state.sound" type="button" class="o_school_autoread_toggle btn btn-light rounded-pill" t-att-class="{ active: this.state.autoRead }" t-att-aria-pressed="this.state.autoRead" t-on-click="() => this.toggleAutoRead()">
+                <i class="oi" data-icon="record_voice_over" role="img" aria-hidden="true"/> <span class="d-none d-sm-inline">Read aloud</span>
+            </button>
         </div>
     </t>
 
@@ -83,10 +89,20 @@
                 <div class="progress mb-4" role="progressbar" t-att-aria-valuenow="practice.smart_score" aria-valuemin="0" aria-valuemax="100" aria-label="SmartScore">
                     <div class="progress-bar o_school_progress_bar" t-att-style="'width: ' + practice.smart_score + '%'"/>
                 </div>
-                <p class="o_school_prompt mb-4" dir="auto" t-out="question.prompt"/>
+                <div class="d-flex align-items-start gap-3 mb-4">
+                    <button t-if="this.canReadQuestion()" type="button" class="o_school_listen o_school_listen_question btn btn-primary rounded-circle" title="Listen" aria-label="Listen" t-on-click="() => this.readQuestion()">
+                        <i class="oi" data-icon="volume_up" role="img" aria-hidden="true"/>
+                    </button>
+                    <p class="o_school_prompt mb-0 flex-fill" dir="auto" t-out="question.prompt"/>
+                </div>
                 <img t-if="question.image" class="o_school_question_image img-fluid mb-4" t-att-src="question.image" alt="Question image"/>
                 <div t-if="question.type === 'choice'" class="o_school_answers d-grid gap-2" t-att-class="{ o_school_answers_done: result }">
-                    <button t-foreach="question.choices" t-as="choice" t-key="choice.id" type="button" class="o_school_answer btn btn-lg" dir="auto" t-att-class="this.choiceClass(choice)" t-att-aria-disabled="!!result" t-on-click="() => this.answer(choice.id)" t-out="choice.text"/>
+                    <div t-foreach="question.choices" t-as="choice" t-key="choice.id" class="d-flex gap-2">
+                        <button type="button" class="o_school_answer btn btn-lg flex-fill" dir="auto" t-att-class="this.choiceClass(choice)" t-att-aria-disabled="!!result" t-on-click="() => this.answer(choice.id)" t-out="choice.text"/>
+                        <button t-if="this.canSpeak(choice.text)" type="button" class="o_school_listen btn btn-light" title="Listen" aria-label="Listen" t-on-click="() => this.read(choice.text)">
+                            <i class="oi" data-icon="volume_up" role="img" aria-hidden="true"/>
+                        </button>
+                    </div>
                 </div>
                 <div t-elif="question.type === 'true_false'" class="o_school_answers d-flex gap-2" t-att-class="{ o_school_answers_done: result }">
                     <button type="button" class="o_school_answer btn btn-lg flex-fill" t-att-class="this.booleanClass(true)" t-att-aria-disabled="!!result" t-on-click="() => this.answer(true)">True</button>
@@ -107,7 +123,12 @@
                         <i class="oi" data-icon="cancel" role="img" aria-hidden="true"/> Not quite
                     </h4>
                     <p t-if="!result.is_correct" class="mb-1">The right answer: <strong dir="auto" t-out="result.correct_answer"/></p>
-                    <p t-if="result.explanation" class="mb-3" dir="auto" t-out="result.explanation"/>
+                    <p t-if="result.explanation" class="mb-3" dir="auto">
+                        <button t-if="this.canSpeak(result.explanation)" type="button" class="o_school_listen btn btn-sm btn-light me-1" title="Listen" aria-label="Listen" t-on-click="() => this.read(result.explanation)">
+                            <i class="oi" data-icon="volume_up" role="img" aria-hidden="true"/>
+                        </button>
+                        <t t-out="result.explanation"/>
+                    </p>
                     <button type="button" class="o_school_next btn btn-primary btn-lg" t-on-click="() => this.next()">Next Question</button>
                 </div>
             </div>

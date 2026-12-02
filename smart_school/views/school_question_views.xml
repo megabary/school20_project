@@ -24,6 +24,7 @@
                         <field name="correct_bool" invisible="question_type != 'true_false'"/>
                         <field name="answer_text" invisible="question_type != 'input'" required="question_type == 'input'" placeholder="e.g. 12|twelve"/>
                         <field name="explanation"/>
+                        <field name="audio"/>
                     </group>
                     <field name="choice_ids" invisible="question_type != 'choice'">
                         <list editable="bottom">

@@ -1,3 +1,4 @@
+import mimetypes
 import re
 import unicodedata
 
@@ -7,6 +8,7 @@ from odoo.tools.image import image_data_uri
 
 ASCII_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "0123456789" * 2)
 # the spellings children commonly mix up count as the same letter
+AUDIO_MAX_SIZE = 2 * 1024 * 1024
 ARABIC_LETTERS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه"})
 
 
@@ -36,6 +38,10 @@ class SchoolQuestion(models.Model):
     ], string="Type", required=True, default='choice')
     prompt = fields.Text(string="Question", required=True)
     image = fields.Image(max_width=1024, max_height=1024)
+    audio = fields.Binary(
+        string="Recorded Audio", attachment=True,
+        help="Played instead of the voice of the device when the student listens to the "
+             "question: mp3, ogg, wav or m4a, at most 2 MB.")
     difficulty = fields.Selection([
         ('1', "Easy"),
         ('2', "Medium"),
@@ -63,6 +69,21 @@ class SchoolQuestion(models.Model):
             if question.question_type == 'input' and not question._accepted_answers():
                 raise ValidationError(self.env._(
                     "Typed question \"%s\" needs at least one accepted answer.", question.prompt))
+
+    @api.constrains('audio')
+    def _check_audio(self):
+        for question in self.filtered('audio'):
+            if question.audio.size > AUDIO_MAX_SIZE:
+                raise ValidationError(self.env._(
+                    "The audio of question \"%s\" is larger than 2 MB.", question.prompt))
+            if not question._audio_mimetype().startswith('audio/'):
+                raise ValidationError(self.env._(
+                    "The audio of question \"%s\" must be an mp3, ogg, wav or m4a file.",
+                    question.prompt))
+
+    def _audio_mimetype(self):
+        self.ensure_one()
+        return mimetypes.guess_type(self.audio.filename)[0] or self.audio.mimetype
 
     def _accepted_answers(self):
         self.ensure_one()
@@ -108,6 +129,7 @@ class SchoolQuestion(models.Model):
             'type': self.question_type,
             'prompt': self.prompt,
             'image': self.image and image_data_uri(self.image),
+            'audio': self.audio and f"data:{self._audio_mimetype()};base64,{self.audio.to_base64()}",
             'difficulty': int(self.difficulty),
             'choices': choices,
         }

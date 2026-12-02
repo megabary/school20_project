@@ -458,6 +458,12 @@ msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Listen"
+msgstr "استمع"
+
+#. module: smart_school
 #: model:res.groups,comment:smart_school.school_group_teacher
 msgid ""
 "Manages the students, the skills and the questions, and follows the results."
@@ -649,6 +655,15 @@ msgid "Photo"
 msgstr "الصورة"
 
 #. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__audio
+msgid ""
+"Played instead of the voice of the device when the student listens to the "
+"question: mp3, ogg, wav or m4a, at most 2 MB."
+msgstr ""
+"يُشغَّل بدل صوت الجهاز عندما يستمع الطالب إلى السؤال: ملف mp3 أو ogg أو wav "
+"أو m4a، بحد أقصى 2 ميغابايت."
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 #: model:ir.model.fields,field_description:smart_school.field_school_student__xp
@@ -707,6 +722,17 @@ msgstr "صورة السؤال"
 #: model_terms:ir.ui.view,arch_db:smart_school.school_skill_view_form
 msgid "Questions"
 msgstr "الأسئلة"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Read aloud"
+msgstr "القراءة بصوت"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__audio
+msgid "Recorded Audio"
+msgstr "تسجيل صوتي"
 
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__activity_user_id
@@ -824,6 +850,18 @@ msgstr "درجة الإتقان %s"
 #: model:ir.model.fields,field_description:smart_school.field_school_answer__score_after
 msgid "SmartScore After"
 msgstr "درجة الإتقان بعدها"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.js:0
+msgid "Sound off: click to unmute"
+msgstr "الصوت مكتوم: اضغط لتفعيله"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.js:0
+msgid "Sound on: click to mute"
+msgstr "الصوت مفعّل: اضغط لكتمه"
 
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__stage_id
@@ -951,6 +989,18 @@ msgid ""
 msgstr ""
 "الإجابات المقبولة للسؤال المكتوب، مفصولة بـ |. المقارنة تتجاهل حالة الأحرف "
 "والتشكيل وأشكال الألف."
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid "The audio of question \"%s\" is larger than 2 MB."
+msgstr "التسجيل الصوتي للسؤال \"%s\" أكبر من 2 ميغابايت."
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid "The audio of question \"%s\" must be an mp3, ogg, wav or m4a file."
+msgstr "التسجيل الصوتي للسؤال \"%s\" يجب أن يكون ملف mp3 أو ogg أو wav أو m4a."
 
 #. module: smart_school
 #. odoo-javascript

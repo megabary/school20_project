@@ -1,7 +1,9 @@
+import base64
 from datetime import date
 
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import freeze_time, tagged
+from odoo.tools.binary import BinaryBytes
 
 from odoo.addons.smart_school.models.school_question import normalize_answer
 
@@ -38,7 +40,8 @@ class TestSchoolPractice(SchoolCommon):
         payload = self._practice().get_practice_question(self.skill.id)
         question = payload['question']
         self.assertEqual(question['difficulty'], 1)
-        self.assertEqual(set(question), {'id', 'type', 'prompt', 'image', 'difficulty', 'choices'})
+        self.assertEqual(
+            set(question), {'id', 'type', 'prompt', 'image', 'audio', 'difficulty', 'choices'})
         self.choice_q.difficulty = '1'
         self.input_q.difficulty = '3'
         choices = self._practice().get_practice_question(self.skill.id)['question']['choices']
@@ -134,3 +137,12 @@ class TestSchoolPractice(SchoolCommon):
             student.user_id.action_id.id, self.env.ref('smart_school.school_practice_action').id)
         with self.assertRaises(UserError):
             student.action_create_user()
+
+    def test_recorded_audio(self):
+        mp3 = b"ID3" + b"\0" * 100
+        self.input_q.audio = {'content': BinaryBytes(mp3), 'filename': "question.mp3"}
+        question = self._practice().get_practice_question(self.skill.id)['question']
+        self.assertEqual(
+            question['audio'], "data:audio/mpeg;base64," + base64.b64encode(mp3).decode())
+        with self.assertRaises(ValidationError):
+            self.input_q.audio = {'content': BinaryBytes(mp3), 'filename': "notes.pdf"}
