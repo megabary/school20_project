@@ -119,6 +119,11 @@ msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__avg_duration
+msgid "Average Duration (s)"
+msgstr "متوسط المدة (ثانية)"
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__best_score
 msgid "Best Score"
 msgstr "أعلى درجة"
@@ -295,6 +300,11 @@ msgstr "البعد عن أعلى الصورة بالنسبة المئوية."
 msgid ""
 "Drag each name onto its number on the map, or tap a name then tap a number."
 msgstr "اسحب كل اسم إلى رقمه على الخريطة، أو المس الاسم ثم المس الرقم."
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_answer__duration
+msgid "Duration (s)"
+msgstr "المدة (ثانية)"
 
 #. module: smart_school
 #: model:ir.model.fields.selection,name:smart_school.selection__school_question__difficulty__1
@@ -838,6 +848,12 @@ msgstr "الأسئلة"
 #. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Questions answered"
+msgstr "أسئلة أجبتها"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Read aloud"
 msgstr "القراءة بصوت"
 
@@ -887,6 +903,11 @@ msgstr "المرحلة الدراسية"
 #: model:ir.model,name:smart_school.model_school_subject
 msgid "School Subject"
 msgstr "المادة الدراسية"
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_answer__duration
+msgid "Seconds the student spent on the question."
+msgstr "عدد الثواني التي قضاها الطالب في السؤال."
 
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question__sequence
@@ -1169,6 +1190,12 @@ msgid "This activity is not available for your stage."
 msgstr "هذا النشاط غير متاح لمرحلتك."
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "This practice"
+msgstr "هذا التدريب"
+
+#. module: smart_school
 #. odoo-python
 #: code:addons/smart_school/models/school_student.py:0
 msgid "This question does not exist anymore."
@@ -1180,9 +1207,20 @@ msgid "This user is already linked to another student."
 msgstr "هذا الحساب مرتبط بطالب آخر."
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Time"
+msgstr "الوقت"
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__pos_y
 msgid "Top (%)"
 msgstr "من الأعلى (%)"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__total_duration
+msgid "Total Duration"
+msgstr "المدة الكلية"
 
 #. module: smart_school
 #. odoo-javascript

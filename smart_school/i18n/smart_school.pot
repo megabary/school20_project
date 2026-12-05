@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:01+0000\n"
-"PO-Revision-Date: 2026-12-05 23:01+0000\n"
+"POT-Creation-Date: 2026-12-05 23:33+0000\n"
+"PO-Revision-Date: 2026-12-05 23:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -118,6 +118,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__message_attachment_count
 #: model:ir.model.fields,field_description:smart_school.field_school_student__message_attachment_count
 msgid "Attachment Count"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__avg_duration
+msgid "Average Duration (s)"
 msgstr ""
 
 #. module: smart_school
@@ -296,6 +301,11 @@ msgstr ""
 #: code:addons/smart_school/static/src/practice/map_label.xml:0
 msgid ""
 "Drag each name onto its number on the map, or tap a name then tap a number."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_answer__duration
+msgid "Duration (s)"
 msgstr ""
 
 #. module: smart_school
@@ -836,6 +846,12 @@ msgstr ""
 #. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Questions answered"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Read aloud"
 msgstr ""
 
@@ -884,6 +900,11 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model,name:smart_school.model_school_subject
 msgid "School Subject"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_answer__duration
+msgid "Seconds the student spent on the question."
 msgstr ""
 
 #. module: smart_school
@@ -1161,6 +1182,12 @@ msgid "This activity is not available for your stage."
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "This practice"
+msgstr ""
+
+#. module: smart_school
 #. odoo-python
 #: code:addons/smart_school/models/school_student.py:0
 msgid "This question does not exist anymore."
@@ -1172,8 +1199,19 @@ msgid "This user is already linked to another student."
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Time"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__pos_y
 msgid "Top (%)"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__total_duration
+msgid "Total Duration"
 msgstr ""
 
 #. module: smart_school
