@@ -7,6 +7,7 @@
         <menuitem id="school_results_menu" name="Results" sequence="40" groups="school_group_teacher">
             <menuitem id="school_progress_menu" action="school_skill_progress_action" sequence="10"/>
             <menuitem id="school_answer_menu" action="school_answer_action" sequence="20"/>
+            <menuitem id="school_review_menu" action="school_answer_review_action" sequence="5"/>
         </menuitem>
         <menuitem id="school_content_menu" name="Activities" sequence="50" groups="school_group_teacher">
             <menuitem id="school_skill_menu" action="school_skill_action" sequence="10"/>

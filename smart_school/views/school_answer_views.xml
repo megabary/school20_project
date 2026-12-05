@@ -13,6 +13,7 @@
                 <field name="is_correct"/>
                 <field name="score_after"/>
                 <field name="duration"/>
+                <field name="review_state" optional="show" widget="badge" decoration-warning="review_state == 'pending'" decoration-success="review_state == 'accepted'" decoration-danger="review_state == 'rejected'"/>
             </list>
         </field>
     </record>
@@ -26,11 +27,44 @@
                 <field name="class_id"/>
                 <field name="skill_id"/>
                 <filter name="wrong" string="Wrong Answers" domain="[('is_correct', '=', False)]"/>
+                <filter name="pending" string="Waiting for Review" domain="[('review_state', '=', 'pending')]"/>
                 <group>
                     <filter name="group_student" string="Student" context="{'group_by': 'student_id'}"/>
                     <filter name="group_question" string="Question" context="{'group_by': 'question_id'}"/>
                 </group>
             </search>
+        </field>
+    </record>
+
+    <record id="school_answer_view_list_review" model="ir.ui.view">
+        <field name="name">school.answer.view.list.review</field>
+        <field name="model">school.answer</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list string="Answers to Review" create="False" delete="False">
+                <field name="create_date" string="Date"/>
+                <field name="student_id"/>
+                <field name="class_id" optional="show"/>
+                <field name="question_id"/>
+                <field name="given_answer" string="Student's Answer"/>
+                <field name="model_answer"/>
+                <field name="review_state" column_invisible="True"/>
+                <button name="action_review_accept" type="object" string="Accept" icon="check" class="btn-success" invisible="review_state != 'pending'" groups="smart_school.school_group_teacher"/>
+                <button name="action_review_reject" type="object" string="Reject" icon="close" class="btn-danger" invisible="review_state != 'pending'" groups="smart_school.school_group_teacher"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="school_answer_review_action" model="ir.actions.act_window">
+        <field name="name">Waiting for Review</field>
+        <field name="res_model">school.answer</field>
+        <field name="path">school-reviews</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="school_answer_view_list_review"/>
+        <field name="domain">[('review_state', '=', 'pending')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No answer is waiting for you</p>
+            <p>Explained answers that the keywords refused come here: accept those whose meaning is right, and the student gets their points.</p>
         </field>
     </record>
 

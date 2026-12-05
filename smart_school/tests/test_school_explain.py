@@ -1,6 +1,8 @@
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 
+from odoo.addons.smart_school.sample_content import create_explain_content
+
 from .common import SchoolCommon
 
 
@@ -160,3 +162,20 @@ class TestSchoolExplain(SchoolCommon):
     def test_class_pending_count(self):
         self._submit("لا أعرف")
         self.assertEqual(self.school_class.pending_review_count, 1)
+
+    # ------------------------------------------------------------
+    # SAMPLE CONTENT
+    # ------------------------------------------------------------
+
+    def test_explain_sample(self):
+        skill = self.env['school.skill'].search([('code', '=', 'S.3')])
+        self.assertEqual(skill.stage_id, self.env.ref('smart_school.stage_grade_5'))
+        self.assertEqual(skill.with_context(lang='ar_001').name, "علّل")
+        self.assertGreaterEqual(len(skill.question_ids), 6)
+        self.assertEqual(set(skill.question_ids.mapped('question_type')), {'explain'})
+        question = skill.question_ids[0]
+        # the model answer itself is accepted
+        self.assertTrue(question._check_given_answer(question.model_answer))
+        count = self.env['school.question'].search_count([])
+        create_explain_content(self.env)
+        self.assertEqual(self.env['school.question'].search_count([]), count)

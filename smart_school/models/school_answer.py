@@ -25,6 +25,7 @@ class SchoolAnswer(models.Model):
         ('rejected', "Rejected"),
     ], string="Review", readonly=True, index=True,
         help="Explained answers the keywords refused wait for the teacher, who may accept them.")
+    model_answer = fields.Text(related='question_id.model_answer')
     review_seen = fields.Boolean(
         readonly=True, help="The student was told of the review.")
     duration = fields.Integer(

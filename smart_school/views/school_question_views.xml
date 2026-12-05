@@ -33,6 +33,16 @@
                             <field name="is_correct"/>
                         </list>
                     </field>
+                    <group invisible="question_type != 'explain'">
+                        <field name="model_answer" required="question_type == 'explain'" placeholder="e.g. Because the climate is dry and the rain is scarce."/>
+                    </group>
+                    <field name="idea_ids" invisible="question_type != 'explain'">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name" placeholder="e.g. Scarce rain"/>
+                            <field name="keywords" placeholder="e.g. مطر|أمطار|جفاف"/>
+                        </list>
+                    </field>
                     <group invisible="question_type != 'map_label'">
                         <field name="distractor_labels" placeholder="e.g. Atlas Mountains|Lake Nasser"/>
                     </group>

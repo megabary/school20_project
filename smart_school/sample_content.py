@@ -5,12 +5,13 @@ Each skill: (subject, stage, code, English name, Arabic name, questions). A ques
 the list of choices with the right one first, a boolean, or the accepted texts.
 
 A map labelling question is (type, difficulty, prompt, spots, explanation, extra names), a
-spot being (name, longitude, latitude) on the blank map of the Arab world.
+spot being (name, longitude, latitude) on the blank map of the Arab world. An explained
+question is (type, difficulty, prompt, model answer, ideas), an idea being (name, keywords).
 """
 from odoo.tools.binary import BinaryBytes
 from odoo.tools.misc import file_open
 
-C, TF, IN, MAP = 'choice', 'true_false', 'input', 'map_label'
+C, TF, IN, MAP, EX = 'choice', 'true_false', 'input', 'map_label', 'explain'
 
 # the area drawn by tools/make_arab_world_map.py: longitude min, max, latitude min, max
 MAP_BOUNDS = (-18, 60, -5, 40)
@@ -211,6 +212,44 @@ SOCIAL_SKILLS = [
 ]
 
 
+EXPLAIN_SKILLS = [
+    ('subject_social', 'stage_grade_5', "S.3", "Explain why", "علّل", [
+        (EX, 1, "علّل: قلة الزراعة في الصحراء الكبرى.",
+         "لأن مناخها جاف شديد الحرارة وأمطارها قليلة.",
+         [("المناخ جاف وحار", "جاف|جفاف|حار|حرار"), ("قلة الأمطار", "مطر|امطار")]),
+        (EX, 1, "علّل: تركّز السكان في مصر حول وادي النيل ودلتاه.",
+         "لتوفر المياه العذبة من نهر النيل، وخصوبة التربة الصالحة للزراعة.",
+         [("توفر المياه", "مياه|ماء|نهر|النيل"), ("خصوبة التربة والزراعة", "تربه|خصوب|خصب|زراع")]),
+        (EX, 2, "علّل: أهمية موقع الوطن العربي.",
+         "لأنه يتوسط قارات العالم القديم آسيا وإفريقيا وأوروبا، ويطل على بحار ومضايق مهمة "
+         "للتجارة.",
+         [("يتوسط القارات", "يتوسط|وسط|قارات|قاره"), ("يطل على بحار ومضايق", "بحار|بحر|مضايق|مضيق|ممر")]),
+        (EX, 2, "علّل: أهمية قناة السويس.",
+         "لأنها تربط البحر المتوسط بالبحر الأحمر، فتختصر طريق التجارة بين الشرق والغرب.",
+         [("تربط بين بحرين", "تربط|يربط|تصل|ربط"), ("تختصر طريق التجارة", "تختصر|اختصار|تقصر|اقصر|تجار")]),
+        (EX, 3, "بمَ تفسّر: شدة الحرارة في جنوب الوطن العربي؟",
+         "لقربه من دائرة الاستواء، فتسقط عليه أشعة الشمس عمودية.",
+         [("القرب من خط الاستواء", "استوا"), ("أشعة الشمس عمودية", "عمودي|اشعه|الشمس")]),
+        (EX, 3, "علّل: انتشار حرفة الرعي في البوادي العربية.",
+         "لنمو الحشائش بعد سقوط الأمطار القليلة، وقلة الأراضي الصالحة للزراعة.",
+         [("نمو الحشائش", "حشائش|عشب|اعشاب|نبات|مراعي"), ("قلة الأراضي الزراعية", "زراع")]),
+    ]),
+]
+
+
+def _explain_question_vals(difficulty, prompt, model_answer, ideas):
+    return {
+        'question_type': EX,
+        'difficulty': str(difficulty),
+        'prompt': prompt,
+        'model_answer': model_answer,
+        'idea_ids': [
+            (0, 0, {'name': name, 'keywords': keywords, 'sequence': index})
+            for index, (name, keywords) in enumerate(ideas)
+        ],
+    }
+
+
 def _map_question_vals(difficulty, prompt, spots, explanation, extra_names, image):
     return {
         'question_type': MAP,
@@ -259,6 +298,8 @@ def _create_skills(env, skills, first_sequence=0):
                     with file_open(MAP_IMAGE, 'rb') as file:
                         image = file.read()
                 question_vals.append(_map_question_vals(*question, image))
+            elif question_type == EX:
+                question_vals.append(_explain_question_vals(*question))
             else:
                 question_vals.append(_question_vals(question_type, *question))
         skill = Skill.create({
@@ -279,6 +320,14 @@ def create_social_studies_content(env):
     _create_skills(env, SOCIAL_SKILLS, first_sequence=len(SKILLS))
 
 
+def create_explain_content(env):
+    """ Create the explained questions, added in 1.3.0, unless they exist. """
+    if env['school.skill'].with_context(active_test=False).search_count([('code', '=', 'S.3')]):
+        return
+    _create_skills(env, EXPLAIN_SKILLS, first_sequence=len(SKILLS) + len(SOCIAL_SKILLS))
+
+
 def create_sample_content(env):
     _create_skills(env, SKILLS)
     create_social_studies_content(env)
+    create_explain_content(env)
