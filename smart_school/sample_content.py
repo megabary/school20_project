@@ -3,9 +3,18 @@
 Each skill: (subject, stage, code, English name, Arabic name, questions). A question is
 (type, difficulty, prompt, answer, explanation), the answer being, depending on the type:
 the list of choices with the right one first, a boolean, or the accepted texts.
-"""
 
-C, TF, IN = 'choice', 'true_false', 'input'
+A map labelling question is (type, difficulty, prompt, spots, explanation, extra names), a
+spot being (name, longitude, latitude) on the blank map of the Arab world.
+"""
+from odoo.tools.binary import BinaryBytes
+from odoo.tools.misc import file_open
+
+C, TF, IN, MAP = 'choice', 'true_false', 'input', 'map_label'
+
+# the area drawn by tools/make_arab_world_map.py: longitude min, max, latitude min, max
+MAP_BOUNDS = (-18, 60, -5, 40)
+MAP_IMAGE = 'smart_school/data/arab_world_map.png'
 
 
 def _counting():
@@ -146,6 +155,78 @@ SKILLS = [
 ]
 
 
+def _map_position(lon, lat):
+    """ Return the place of a point on the blank map, in percent from its top-left corner. """
+    lon_min, lon_max, lat_min, lat_max = MAP_BOUNDS
+    return (
+        round((lon - lon_min) / (lon_max - lon_min) * 100, 2),
+        round((lat_max - lat) / (lat_max - lat_min) * 100, 2),
+    )
+
+
+SOCIAL_SKILLS = [
+    ('subject_social', 'stage_grade_5', "S.1", "Map of the Arab world", "خريطة الوطن العربي", [
+        (MAP, 1, "ضع اسم كل بحر أو محيط في مكانه على خريطة الوطن العربي", [
+            ("البحر المتوسط", 18, 34), ("البحر الأحمر", 38, 20.5),
+            ("الخليج العربي", 51, 27.3), ("بحر العرب", 58, 15),
+            ("المحيط الأطلسي", -14, 32),
+        ], "يطل الوطن العربي على البحر المتوسط شمالاً والمحيط الأطلسي غرباً، "
+           "ويقع البحر الأحمر بين قارتي إفريقيا وآسيا.", ""),
+        (MAP, 2, "ضع اسم كل نهر أو خليج في مكانه على الخريطة", [
+            ("نهر النيل", 30.8, 28.1), ("نهر الفرات", 40.1, 35.3),
+            ("نهر دجلة", 43.1, 36.3), ("خليج عدن", 48, 12.3),
+        ], "يجري نهر النيل في مصر والسودان، ويجري دجلة والفرات في العراق وسوريا.",
+         "نهر الأردن"),
+        (MAP, 3, "ضع اسم كل سلسلة جبال أو صحراء في مكانها على الخريطة", [
+            ("جبال أطلس", -5.8, 31.9), ("الصحراء الكبرى", 2, 26),
+            ("صحراء الربع الخالي", 50.3, 20.2), ("جبال الحجاز", 37.8, 26.1),
+        ], "تمتد جبال أطلس في المغرب والجزائر وتونس، والربع الخالي في جنوب شبه الجزيرة "
+           "العربية.", "جبال الألب|صحراء جوبي"),
+        (MAP, 3, "ضع اسم كل مضيق أو قناة في مكانه على الخريطة", [
+            ("مضيق جبل طارق", -5.6, 35.95), ("قناة السويس", 32.35, 30.5),
+            ("مضيق باب المندب", 43.4, 12.6), ("مضيق هرمز", 56.4, 26.6),
+        ], "المضيق ممر مائي ضيق يصل بين بحرين، أما قناة السويس فممر حفره الإنسان.",
+         "مضيق البوسفور"),
+    ]),
+    ('subject_social', 'stage_grade_5', "S.2", "Scientific terms", "المصطلحات العلمية", [
+        (C, 1, "مسطح مائي واسع مالح يغطي معظم سطح الأرض:", ["المحيط", "النهر", "البحيرة"],
+         "المحيط أكبر المسطحات المائية المالحة."),
+        (C, 1, "أرض مرتفعة عمّا حولها لها قمة وسفوح:", ["الجبل", "السهل", "الوادي"],
+         "الجبل أرض مرتفعة لها قمة وسفوح."),
+        (C, 1, "أرض منبسطة قليلة الارتفاع تصلح للزراعة:", ["السهل", "الهضبة", "الصحراء"],
+         "السهل أرض منبسطة قليلة الارتفاع."),
+        (C, 2, "ممر مائي ضيق يصل بين بحرين:", ["المضيق", "الخليج", "الجزيرة"],
+         "مثل مضيق باب المندب بين البحر الأحمر وخليج عدن."),
+        (C, 2, "جزء من البحر يتوغل في اليابس:", ["الخليج", "الرأس", "المضيق"],
+         "مثل الخليج العربي."),
+        (C, 2, "أرض مرتفعة سطحها مستوٍ نسبياً:", ["الهضبة", "الجبل", "السهل"],
+         "الهضبة مرتفعة كالجبل لكن سطحها مستوٍ."),
+        (IN, 3, "اكتب المصطلح: أرض يحيط بها الماء من جميع الجهات", "جزيرة|الجزيرة",
+         "الجزيرة أرض يحيط بها الماء من كل الجهات."),
+        (IN, 3, "اكتب المصطلح: أرض يحيط بها الماء من ثلاث جهات", "شبه جزيرة|شبه الجزيرة",
+         "مثل شبه الجزيرة العربية."),
+        (IN, 3, "اكتب المصطلح: مجرى مائي عذب يجري من المنبع إلى المصب", "نهر|النهر",
+         "النهر يجري من المنبع إلى المصب."),
+    ]),
+]
+
+
+def _map_question_vals(difficulty, prompt, spots, explanation, extra_names, image):
+    return {
+        'question_type': MAP,
+        'difficulty': str(difficulty),
+        'prompt': prompt,
+        'explanation': explanation,
+        'image': BinaryBytes(image),
+        'distractor_labels': extra_names,
+        'zone_ids': [
+            (0, 0, {'label': label, 'sequence': index,
+                    **dict(zip(('pos_x', 'pos_y'), _map_position(lon, lat)))})
+            for index, (label, lon, lat) in enumerate(spots)
+        ],
+    }
+
+
 def _question_vals(question_type, difficulty, prompt, answer, explanation):
     vals = {
         'question_type': question_type,
@@ -165,15 +246,39 @@ def _question_vals(question_type, difficulty, prompt, answer, explanation):
     return vals
 
 
-def create_sample_content(env):
+def _create_skills(env, skills, first_sequence=0):
     Skill = env['school.skill'].with_context(lang='en_US', mail_create_nolog=True)
-    for sequence, (subject, stage, code, name, arabic_name, questions) in enumerate(SKILLS):
+    image = None
+    for sequence, (subject, stage, code, name, arabic_name, questions) in enumerate(
+        skills, start=first_sequence,
+    ):
+        question_vals = []
+        for question_type, *question in questions:
+            if question_type == MAP:
+                if image is None:
+                    with file_open(MAP_IMAGE, 'rb') as file:
+                        image = file.read()
+                question_vals.append(_map_question_vals(*question, image))
+            else:
+                question_vals.append(_question_vals(question_type, *question))
         skill = Skill.create({
             'subject_id': env.ref(f'smart_school.{subject}').id,
             'stage_id': env.ref(f'smart_school.{stage}').id,
             'code': code,
             'name': name,
             'sequence': sequence,
-            'question_ids': [(0, 0, _question_vals(*question)) for question in questions],
+            'question_ids': [(0, 0, vals) for vals in question_vals],
         })
         skill.update_field_translations('name', {'ar_001': arabic_name})
+
+
+def create_social_studies_content(env):
+    """ Create the social studies activities, added in 1.1.0, unless they exist. """
+    if env['school.skill'].with_context(active_test=False).search_count([('code', '=', 'S.1')]):
+        return
+    _create_skills(env, SOCIAL_SKILLS, first_sequence=len(SKILLS))
+
+
+def create_sample_content(env):
+    _create_skills(env, SKILLS)
+    create_social_studies_content(env)

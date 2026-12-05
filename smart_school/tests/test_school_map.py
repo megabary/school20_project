@@ -4,6 +4,8 @@ from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
 
+from odoo.addons.smart_school.sample_content import create_social_studies_content
+
 from .common import PNG_1PX, SchoolCommon
 
 
@@ -107,3 +109,29 @@ class TestSchoolMap(SchoolCommon):
     def test_other_types_have_no_zone_results(self):
         self.assertEqual(
             self._practice().submit_practice_answer(self.input_q.id, "2")['zone_results'], [])
+
+    # ------------------------------------------------------------
+    # SAMPLE CONTENT
+    # ------------------------------------------------------------
+
+    def test_social_studies_sample(self):
+        skills = self.env['school.skill'].search([('code', 'in', ['S.1', 'S.2'])])
+        self.assertEqual(len(skills), 2)
+        self.assertEqual(skills.stage_id, self.env.ref('smart_school.stage_grade_5'))
+        self.assertEqual(skills.subject_id, self.env.ref('smart_school.subject_social'))
+        map_skill = skills.filtered(lambda skill: skill.code == 'S.1')
+        self.assertEqual(map_skill.with_context(lang='ar_001').name, "خريطة الوطن العربي")
+        questions = map_skill.question_ids
+        self.assertGreaterEqual(len(questions), 3)
+        self.assertEqual(set(questions.mapped('question_type')), {'map_label'})
+        self.assertTrue(all(question.image for question in questions))
+        self.assertTrue(all(len(question.zone_ids) >= 2 for question in questions))
+        self.assertTrue(all(
+            0 <= zone.pos_x <= 100 and 0 <= zone.pos_y <= 100 for zone in questions.zone_ids))
+        terms = skills - map_skill
+        self.assertGreaterEqual(len(terms.question_ids), 6)
+
+    def test_social_studies_idempotent(self):
+        count = self.env['school.question'].search_count([])
+        create_social_studies_content(self.env)
+        self.assertEqual(self.env['school.question'].search_count([]), count)

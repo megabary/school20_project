@@ -21,4 +21,11 @@
         <field name="color">2</field>
         <field name="icon">calculate</field>
     </record>
+    <record id="subject_social" model="school.subject">
+        <field name="name">Social Studies</field>
+        <field name="code">SS</field>
+        <field name="sequence">40</field>
+        <field name="color">0</field>
+        <field name="icon">public</field>
+    </record>
 </odoo>
