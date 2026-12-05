@@ -12,6 +12,7 @@
                 <field name="given_answer"/>
                 <field name="is_correct"/>
                 <field name="score_after"/>
+                <field name="duration"/>
             </list>
         </field>
     </record>

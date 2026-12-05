@@ -146,3 +146,24 @@ class TestSchoolPractice(SchoolCommon):
             question['audio'], "data:audio/mpeg;base64," + base64.b64encode(mp3).decode())
         with self.assertRaises(ValidationError):
             self.input_q.audio = {'content': BinaryBytes(mp3), 'filename': "notes.pdf"}
+
+    def test_duration_saved(self):
+        self._practice().submit_practice_answer(self.input_q.id, "2", 12.4)
+        answer = self.env['school.answer'].search([('question_id', '=', self.input_q.id)], limit=1)
+        self.assertEqual(answer.duration, 12)
+
+    def test_duration_clamped(self):
+        Answer = self.env['school.answer']
+        for given, expected in ((-5, 0), (9999, 600), ("x", 0), (True, 0), (None, 0)):
+            with self.subTest(given=given):
+                self._practice().submit_practice_answer(self.input_q.id, "2", given)
+                self.assertEqual(Answer.search([], limit=1).duration, expected)
+        self._practice().submit_practice_answer(self.input_q.id, "2")
+        self.assertEqual(Answer.search([], limit=1).duration, 0)
+
+    def test_avg_duration(self):
+        self._practice().submit_practice_answer(self.input_q.id, "2", 10)
+        self._practice().submit_practice_answer(self.input_q.id, "3", 20)
+        progress = self.env['school.skill.progress'].search(
+            [('student_id', '=', self.student.id), ('skill_id', '=', self.skill.id)])
+        self.assertEqual(progress.avg_duration, 15)

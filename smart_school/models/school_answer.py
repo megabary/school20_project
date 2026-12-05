@@ -18,3 +18,6 @@ class SchoolAnswer(models.Model):
     given_answer = fields.Char(readonly=True)
     is_correct = fields.Boolean(string="Correct", readonly=True)
     score_after = fields.Integer(string="SmartScore After", readonly=True)
+    duration = fields.Integer(
+        string="Duration (s)", readonly=True, aggregator='avg',
+        help="Seconds the student spent on the question.")

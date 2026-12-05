@@ -8,6 +8,8 @@ XP_PER_RIGHT_ANSWER = 10
 XP_MASTERY_BONUS = 50
 # questions not asked again on a skill until others were
 RECENT_QUESTIONS = 5
+# longer is a student who left the question open, not one who thought about it
+MAX_ANSWER_DURATION = 600
 
 
 class SchoolStudent(models.Model):
@@ -201,8 +203,19 @@ class SchoolStudent(models.Model):
         }
 
     @api.model
-    def submit_practice_answer(self, question_id, answer):
-        """ Check the answer of the current student, and update their score and points. """
+    def _clean_duration(self, duration):
+        """ Return the seconds spent on a question, as the practice screen sent them, as a
+        number of seconds the answer can keep. """
+        if isinstance(duration, bool) or not isinstance(duration, (int, float)):
+            return 0
+        return round(min(MAX_ANSWER_DURATION, max(0, duration)))
+
+    @api.model
+    def submit_practice_answer(self, question_id, answer, duration=None):
+        """ Check the answer of the current student, and update their score and points.
+
+        :param duration: the seconds the student spent on the question
+        """
         student = self._get_current_student()
         question = self.env['school.question'].sudo().browse(question_id).exists()
         if not question:
@@ -211,7 +224,8 @@ class SchoolStudent(models.Model):
         progress = student._get_progress(skill)
         is_correct = question._check_given_answer(answer)
         was_mastered = progress.is_mastered
-        progress._register_answer(is_correct)
+        duration = self._clean_duration(duration)
+        progress._register_answer(is_correct, duration)
         self.env['school.answer'].sudo().create({
             'student_id': student.id,
             'skill_id': skill.id,
@@ -219,6 +233,7 @@ class SchoolStudent(models.Model):
             'given_answer': question._format_given_answer(answer),
             'is_correct': is_correct,
             'score_after': progress.smart_score,
+            'duration': duration,
         })
         just_mastered = progress.is_mastered and not was_mastered
         student._register_practice(

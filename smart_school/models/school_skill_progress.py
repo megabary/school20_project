@@ -26,6 +26,10 @@ class SchoolSkillProgress(models.Model):
     correct_count = fields.Integer(string="Right Answers", readonly=True)
     accuracy = fields.Float(
         string="Accuracy (%)", compute='_compute_accuracy', store=True, aggregator='avg')
+    total_duration = fields.Integer(readonly=True)
+    avg_duration = fields.Float(
+        string="Average Duration (s)", compute='_compute_avg_duration', store=True,
+        aggregator='avg', digits=(16, 1))
     is_mastered = fields.Boolean(string="Mastered", readonly=True, index=True)
     last_date = fields.Datetime(string="Last Practice", readonly=True)
 
@@ -38,6 +42,12 @@ class SchoolSkillProgress(models.Model):
             progress.accuracy = (
                 100 * progress.correct_count / progress.answer_count
                 if progress.answer_count else 0)
+
+    @api.depends('answer_count', 'total_duration')
+    def _compute_avg_duration(self):
+        for progress in self:
+            progress.avg_duration = (
+                progress.total_duration / progress.answer_count if progress.answer_count else 0)
 
     def _target_difficulty(self):
         """ Harder questions as the score rises. """
@@ -55,7 +65,7 @@ class SchoolSkillProgress(models.Model):
                 return min(100, score + won) if is_correct else max(0, score - lost)
         return score
 
-    def _register_answer(self, is_correct):
+    def _register_answer(self, is_correct, duration=0):
         self.ensure_one()
         score = self._next_score(self.smart_score, is_correct)
         self.write({
@@ -63,6 +73,7 @@ class SchoolSkillProgress(models.Model):
             'best_score': max(self.best_score, score),
             'answer_count': self.answer_count + 1,
             'correct_count': self.correct_count + int(is_correct),
+            'total_duration': self.total_duration + duration,
             'is_mastered': self.is_mastered or score == 100,
             'last_date': fields.Datetime.now(),
         })

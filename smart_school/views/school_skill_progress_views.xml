@@ -13,6 +13,7 @@
                 <field name="best_score" optional="hide"/>
                 <field name="answer_count"/>
                 <field name="accuracy"/>
+                <field name="avg_duration" optional="show"/>
                 <field name="is_mastered"/>
                 <field name="last_date"/>
             </list>
