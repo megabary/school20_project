@@ -85,3 +85,82 @@
         font-size: 1.5rem;
     }
 }
+
+.o_school_map {
+    position: relative;
+    user-select: none;
+}
+
+.o_school_map_image {
+    display: block;
+    width: 100%;
+    border-radius: $border-radius;
+}
+
+.o_school_map_spot {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: translate(-50%, -0.9rem);
+}
+
+.o_school_map_spot_number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 2px solid $white;
+    border-radius: 50%;
+    background-color: $o-gray-800;
+    box-shadow: 0 1px 3px rgba($black, 0.5);
+    color: $white;
+    font-weight: bold;
+
+    .o_school_map_spot_target & {
+        background-color: $primary;
+    }
+
+    .o_school_map_spot_right & {
+        background-color: $success;
+    }
+
+    .o_school_map_spot_wrong & {
+        background-color: $danger;
+    }
+}
+
+.o_school_map_spot_card,
+.o_school_map_spot_answer {
+    margin-top: 0.2rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: $border-radius;
+    background-color: rgba($white, 0.92);
+    color: $o-gray-900;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.o_school_map_spot_wrong .o_school_map_spot_card {
+    color: $danger;
+    text-decoration: line-through;
+}
+
+.o_school_map_spot_answer {
+    color: $success;
+}
+
+.o_school_map_card {
+    touch-action: none;
+}
+
+.o_school_map_drag {
+    position: fixed;
+    z-index: $zindex-tooltip;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}

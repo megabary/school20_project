@@ -5,6 +5,7 @@ import { Mutex } from "@web/core/utils/concurrency";
 import { useService } from "@web/core/utils/hooks";
 import { Layout } from "@web/search/layout";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+import { SchoolMapLabel } from "./map_label";
 import { canSpeak, loadVoices, playEffect, speak, stopSpeaking } from "./school_speech";
 
 const SETTINGS_KEY = "smart_school.sound";
@@ -12,7 +13,7 @@ const SUBJECT_COLORS = ["#2e7d32", "#c62828", "#ef6c00", "#f9a825", "#1565c0", "
 
 export class SchoolPractice extends Component {
     static template = "smart_school.Practice";
-    static components = { Layout };
+    static components = { Layout, SchoolMapLabel };
 
     props = useProps(standardActionServiceProps);
 
@@ -79,6 +80,12 @@ export class SchoolPractice extends Component {
 
     read(text) {
         speak(text);
+    }
+
+    readCard(text) {
+        if (this.canSpeak(text)) {
+            this.read(text);
+        }
     }
 
     async loadHome() {

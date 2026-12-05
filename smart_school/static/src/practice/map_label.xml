@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="smart_school.MapLabel">
+        <div class="o_school_map_label">
+            <div class="o_school_map" t-ref="this.mapRef">
+                <img class="o_school_map_image" t-att-src="this.props.question.image" alt="Map" draggable="false"/>
+                <button t-foreach="this.zones()" t-as="zone" t-key="zone.id" type="button"
+                        class="o_school_map_spot" t-att-class="this.spotClass(zone)" t-att-style="this.spotStyle(zone)"
+                        t-att-aria-disabled="!!this.props.result" t-on-click="() => this.onSpotClick(zone)">
+                    <span class="o_school_map_spot_number" t-out="zone.number"/>
+                    <t t-set="card" t-value="this.cardOf(zone)"/>
+                    <span t-if="card" class="o_school_map_spot_card" dir="auto" t-out="card.text"/>
+                    <t t-set="zoneResult" t-value="this.zoneResult(zone)"/>
+                    <span t-if="zoneResult and !zoneResult.is_correct" class="o_school_map_spot_answer" dir="auto" t-out="zoneResult.label"/>
+                </button>
+            </div>
+            <p t-if="!this.props.result" class="text-muted text-center my-2">Drag each name onto its number on the map, or tap a name then tap a number.</p>
+            <div class="o_school_map_cards d-flex flex-wrap justify-content-center gap-2 my-3">
+                <button t-foreach="this.freeCards()" t-as="card" t-key="card.index" type="button"
+                        class="o_school_map_card btn btn-lg" dir="auto"
+                        t-att-class="this.state.selected === card.index ? 'btn-primary' : 'btn-outline-primary'"
+                        t-att-aria-pressed="this.state.selected === card.index"
+                        t-on-pointerdown="(ev) => this.onCardPointerDown(ev, card)"
+                        t-on-pointermove="(ev) => this.onCardPointerMove(ev)"
+                        t-on-pointerup="(ev) => this.onCardPointerUp(ev, card)"
+                        t-on-pointercancel="() => this.onCardPointerCancel()"
+                        t-out="card.text"/>
+            </div>
+            <span t-if="this.state.drag and this.state.drag.moved" class="o_school_map_drag btn btn-lg btn-primary" dir="auto" t-att-style="this.dragStyle()" t-out="this.state.drag.text"/>
+            <div t-if="!this.props.result" class="text-center">
+                <button type="button" class="btn btn-primary btn-lg" t-att-disabled="!this.isComplete()" t-on-click="() => this.submit()">Check</button>
+            </div>
+        </div>
+    </t>
+</templates>
