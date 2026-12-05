@@ -1,4 +1,5 @@
 from odoo import fields, models
+from odoo.exceptions import AccessError, UserError
 
 
 class SchoolAnswer(models.Model):
@@ -29,3 +30,41 @@ class SchoolAnswer(models.Model):
     duration = fields.Integer(
         string="Duration (s)", readonly=True, aggregator='avg',
         help="Seconds the student spent on the question.")
+
+    # ------------------------------------------------------------
+    # REVIEW
+    # ------------------------------------------------------------
+
+    def _check_reviewer(self):
+        if not self.env.user.has_group('smart_school.school_group_teacher'):
+            raise AccessError(self.env._("Only the teachers review the answers."))
+
+    def action_review_accept(self):
+        """ Count the answers as right: the SmartScore of their skills is computed again as if
+        they had been right from the start, and the student gets the points. """
+        self._check_reviewer()
+        answers = self.sudo()
+        if answers.filtered(lambda answer: answer.review_state not in ('pending', 'accepted')):
+            raise UserError(self.env._("Only the answers waiting for review can be accepted."))
+        todo = answers.filtered(lambda answer: answer.review_state == 'pending')
+        todo.write({'review_state': 'accepted', 'is_correct': True, 'review_seen': False})
+        for (student, skill), skill_answers in todo.grouped(
+            lambda answer: (answer.student_id, answer.skill_id),
+        ).items():
+            progress = student._get_progress(skill)
+            was_mastered = progress.is_mastered
+            progress._replay_answers()
+            student._add_xp(len(skill_answers) * student._xp_per_right_answer()
+                            + (progress.is_mastered and not was_mastered)
+                            * student._xp_mastery_bonus())
+        return True
+
+    def action_review_reject(self):
+        """ Keep the answers wrong: the student loses the points they waited for. """
+        self._check_reviewer()
+        answers = self.sudo()
+        if answers.filtered(lambda answer: answer.review_state not in ('pending', 'rejected')):
+            raise UserError(self.env._("Only the answers waiting for review can be rejected."))
+        answers.filtered(lambda answer: answer.review_state == 'pending').write(
+            {'review_state': 'rejected', 'review_seen': False})
+        return True

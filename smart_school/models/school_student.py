@@ -42,14 +42,40 @@ class SchoolStudent(models.Model):
     streak_days = fields.Integer(string="Streak (days)", readonly=True, copy=False)
     last_practice_date = fields.Date(readonly=True, copy=False)
     progress_ids = fields.One2many('school.skill.progress', 'student_id', string="Progress")
+    answer_ids = fields.One2many('school.answer', 'student_id', string="Answers")
     mastered_count = fields.Integer(
         string="Mastered Skills", compute='_compute_progress_counts')
     practiced_count = fields.Integer(
         string="Practiced Skills", compute='_compute_progress_counts')
+    pending_count = fields.Integer(
+        string="Answers Waiting for Review", compute='_compute_pending',
+        help="Explained answers the keywords refused, that a teacher has not reviewed yet.")
+    pending_xp = fields.Integer(
+        string="Pending Points", compute='_compute_pending',
+        help="Points the student gets if the teachers accept their answers.")
 
     _code_uniq = models.Constraint('UNIQUE(code)', "The student code must be unique.")
     _user_uniq = models.Constraint(
         'UNIQUE(user_id)', "This user is already linked to another student.")
+
+    @api.depends('answer_ids.review_state')
+    def _compute_pending(self):
+        pending = self.env['school.answer'].sudo().search(
+            [('student_id', 'in', self.ids), ('review_state', '=', 'pending')]).grouped('student_id')
+        for student in self:
+            student.pending_count = len(pending.get(student, []))
+            student.pending_xp = student.pending_count * XP_PER_RIGHT_ANSWER
+
+    def _xp_per_right_answer(self):
+        return XP_PER_RIGHT_ANSWER
+
+    def _xp_mastery_bonus(self):
+        return XP_MASTERY_BONUS
+
+    def _add_xp(self, xp):
+        self.ensure_one()
+        if xp:
+            self.sudo().xp += xp
 
     @api.depends('progress_ids.is_mastered')
     def _compute_progress_counts(self):
@@ -142,6 +168,8 @@ class SchoolStudent(models.Model):
             'xp': self.xp,
             'streak_days': self._current_streak(),
             'mastered_count': self.mastered_count,
+            'pending_count': self.pending_count,
+            'pending_xp': self.pending_xp,
         }
 
     def _current_streak(self):
@@ -152,8 +180,25 @@ class SchoolStudent(models.Model):
             return self.streak_days
         return 0
 
+    def _pop_review_news(self):
+        """ Return what the teachers decided on the student's answers since they were last
+        told, once. """
+        self.ensure_one()
+        answers = self.env['school.answer'].sudo().search([
+            ('student_id', '=', self.id), ('review_state', 'in', ('accepted', 'rejected')),
+            ('review_seen', '=', False),
+        ])
+        if not answers:
+            return {}
+        accepted = answers.filtered(lambda answer: answer.review_state == 'accepted')
+        answers.review_seen = True
+        return {
+            'accepted': len(accepted),
+            'rejected': len(answers) - len(accepted),
+            'xp': len(accepted) * XP_PER_RIGHT_ANSWER,
+        }
+
     @api.model
-    @api.readonly
     def get_practice_home(self):
         """ Return the subjects and skills of the current student's stage, with the scores. """
         student = self._get_current_student()
@@ -175,7 +220,11 @@ class SchoolStudent(models.Model):
                     for skill in subject_skills
                 ],
             })
-        return {'student': student._format_student(), 'subjects': subjects}
+        return {
+            'student': student._format_student(),
+            'subjects': subjects,
+            'review_news': student._pop_review_news(),
+        }
 
     @api.model
     def get_practice_question(self, skill_id):

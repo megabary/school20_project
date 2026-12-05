@@ -65,6 +65,30 @@ class SchoolSkillProgress(models.Model):
                 return min(100, score + won) if is_correct else max(0, score - lost)
         return score
 
+    def _replay_answers(self):
+        """ Compute the score again from the student's answers on the skill, in order, as
+        when one of them was accepted by the teacher. """
+        self.ensure_one()
+        answers = self.env['school.answer'].search(
+            [('student_id', '=', self.student_id.id), ('skill_id', '=', self.skill_id.id)],
+            order='id')
+        score = best = correct = 0
+        mastered = self.is_mastered
+        for answer in answers:
+            score = self._next_score(score, answer.is_correct)
+            best = max(best, score)
+            correct += answer.is_correct
+            mastered = mastered or score == 100
+            if answer.score_after != score:
+                answer.score_after = score
+        self.write({
+            'smart_score': score,
+            'best_score': max(self.best_score, best),
+            'answer_count': len(answers),
+            'correct_count': correct,
+            'is_mastered': mastered,
+        })
+
     def _register_answer(self, is_correct, duration=0):
         self.ensure_one()
         score = self._next_score(self.smart_score, is_correct)
