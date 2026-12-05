@@ -106,6 +106,10 @@ class TestSchoolMap(SchoolCommon):
             {str(nile.id): "Nile", str(other.id): "Nile", str(river.id): "نهر الفرات"}
         )['is_correct'])
 
+    def test_map_without_spots_is_never_right(self):
+        self.map_q.zone_ids.unlink()
+        self.assertFalse(self.map_q._check_given_answer({}))
+
     def test_other_types_have_no_zone_results(self):
         self.assertEqual(
             self._practice().submit_practice_answer(self.input_q.id, "2")['zone_results'], [])

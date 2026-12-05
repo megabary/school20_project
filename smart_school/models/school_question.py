@@ -120,7 +120,8 @@ class SchoolQuestion(models.Model):
         if self.question_type == 'true_false':
             return isinstance(answer, bool) and answer == self.correct_bool
         if self.question_type == 'map_label':
-            return all(zone['is_correct'] for zone in self._zone_results(answer))
+            results = self._zone_results(answer)
+            return bool(results) and all(zone['is_correct'] for zone in results)
         return isinstance(answer, str) and normalize_answer(answer) in self._accepted_answers()
 
     def _parse_zone_answer(self, answer):
