@@ -5,7 +5,7 @@
             <div t-if="!this.imageSrc()" class="alert alert-info mb-0">Upload the map image first, then click on it to add the spots.</div>
             <t t-else="">
                 <p t-if="!this.props.readonly" class="text-muted small mb-2">Click on the map to add a spot; drag a spot to move it.</p>
-                <div class="o_school_map_zones_map" t-ref="this.mapRef" t-on-click="(ev) => this.onMapClick(ev)">
+                <div class="o_school_map_zones_map" t-ref="this.mapRef" t-on-pointerdown="(ev) => this.onMapPointerDown(ev)" t-on-click="(ev) => this.onMapClick(ev)">
                     <img class="o_school_map_zones_image" t-att-src="this.imageSrc()" alt="Map" draggable="false"/>
                     <span t-foreach="this.list().records" t-as="zone" t-key="zone.id"
                           class="o_school_map_zones_spot" t-att-style="this.spotStyle(zone)"

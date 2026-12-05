@@ -63,8 +63,17 @@ export class MapZonesField extends Component {
         return `left: ${x}%; top: ${y}%;`;
     }
 
+    onMapPointerDown(ev) {
+        this.pressedAt = { x: ev.clientX, y: ev.clientY };
+    }
+
     async onMapClick(ev) {
-        if (this.props.readonly || ev.target.closest(".o_school_map_zones_spot")) {
+        const pressedAt = this.pressedAt;
+        this.pressedAt = null;
+        // a drag over the map is not a click to add a spot
+        const dragged =
+            !pressedAt || Math.hypot(ev.clientX - pressedAt.x, ev.clientY - pressedAt.y) > 6;
+        if (this.props.readonly || dragged || ev.target.closest(".o_school_map_zones_spot")) {
             return;
         }
         const { x, y } = pointerPercent(ev, this.mapRef());
