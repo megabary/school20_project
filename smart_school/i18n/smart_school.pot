@@ -6,14 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:31+0000\n"
-"PO-Revision-Date: 2026-12-02 23:31+0000\n"
+"POT-Creation-Date: 2026-12-05 23:01+0000\n"
+"PO-Revision-Date: 2026-12-05 23:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: smart_school
+#: model:ir.model.constraint,message:smart_school.constraint_school_question_zone_check_position
+msgid "A spot must be placed on the image."
+msgstr ""
 
 #. module: smart_school
 #: model:ir.model.constraint,message:smart_school.constraint_school_skill_progress_student_skill_uniq
@@ -127,6 +132,7 @@ msgstr ""
 
 #. module: smart_school
 #. odoo-javascript
+#: code:addons/smart_school/static/src/practice/map_label.xml:0
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Check"
 msgstr ""
@@ -164,6 +170,12 @@ msgstr ""
 #: model:ir.ui.menu,name:smart_school.school_class_menu
 #: model_terms:ir.ui.view,arch_db:smart_school.school_class_view_list
 msgid "Classes"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/map_zones/map_zones_field.xml:0
+msgid "Click on the map to add a spot; drag a spot to move it."
 msgstr ""
 
 #. module: smart_school
@@ -205,6 +217,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_class__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__create_uid
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_stage__create_uid
@@ -218,6 +231,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_class__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__create_date
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_stage__create_date
@@ -238,6 +252,12 @@ msgid "Days in a row"
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/map_zones/map_zones_field.js:0
+msgid "Delete spot %s"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__description
 msgid "Description"
 msgstr ""
@@ -252,12 +272,30 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_class__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_question__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__display_name
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_stage__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_student__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_subject__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_zone__pos_x
+msgid "Distance from the left of the image, in percent."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_zone__pos_y
+msgid "Distance from the top of the image, in percent."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/map_label.xml:0
+msgid ""
+"Drag each name onto its number on the map, or tap a name then tap a number."
 msgstr ""
 
 #. module: smart_school
@@ -279,6 +317,11 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question__explanation
 msgid "Explanation"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__distractor_labels
+msgid "Extra Names"
 msgstr ""
 
 #. module: smart_school
@@ -336,6 +379,21 @@ msgid "Grade 3"
 msgstr ""
 
 #. module: smart_school
+#: model:school.stage,name:smart_school.stage_grade_4
+msgid "Grade 4"
+msgstr ""
+
+#. module: smart_school
+#: model:school.stage,name:smart_school.stage_grade_5
+msgid "Grade 5"
+msgstr ""
+
+#. module: smart_school
+#: model:school.stage,name:smart_school.stage_grade_6
+msgid "Grade 6"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_student__guardian_name
 msgid "Guardian"
 msgstr ""
@@ -369,6 +427,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_class__id
 #: model:ir.model.fields,field_description:smart_school.field_school_question__id
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__id
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__id
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__id
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__id
 #: model:ir.model.fields,field_description:smart_school.field_school_stage__id
@@ -422,6 +481,11 @@ msgid "Kindergarten"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__label
+msgid "Label"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__last_date
 msgid "Last Practice"
 msgstr ""
@@ -436,6 +500,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_class__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__write_uid
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_stage__write_uid
@@ -449,12 +514,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_class__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__write_date
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_stage__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_student__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_subject__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__pos_x
+msgid "Left (%)"
 msgstr ""
 
 #. module: smart_school
@@ -467,6 +538,35 @@ msgstr ""
 #: model:res.groups,comment:smart_school.school_group_teacher
 msgid ""
 "Manages the students, the skills and the questions, and follows the results."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/map_zones/map_zones_field.xml:0
+#: code:addons/smart_school/static/src/practice/map_label.xml:0
+msgid "Map"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__map_label
+msgid "Map Labelling"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model,name:smart_school.model_school_question_zone
+msgid "Map Spot"
+msgstr ""
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid "Map question \"%s\" needs an image and at least two spots."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/map_zones/map_zones_field.js:0
+msgid "Map spots"
 msgstr ""
 
 #. module: smart_school
@@ -551,6 +651,17 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_subject__icon
 msgid "Name of a Material Symbols icon, e.g. calculate or translate."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/map_zones/map_zones_field.xml:0
+msgid "Name of the spot"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__distractor_labels
+msgid "Names given to the student that belong to no spot, separated by |."
 msgstr ""
 
 #. module: smart_school
@@ -695,6 +806,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_answer__question_id
 #: model:ir.model.fields,field_description:smart_school.field_school_question__prompt
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__question_id
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__question_id
 #: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_search
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
 msgid "Question"
@@ -777,6 +889,7 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__sequence
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_stage__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_subject__sequence
@@ -850,6 +963,11 @@ msgid "SmartScore After"
 msgstr ""
 
 #. module: smart_school
+#: model:school.subject,name:smart_school.subject_social
+msgid "Social Studies"
+msgstr ""
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.js:0
 msgid "Sound off: click to unmute"
@@ -859,6 +977,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.js:0
 msgid "Sound on: click to mute"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__zone_ids
+msgid "Spots"
 msgstr ""
 
 #. module: smart_school
@@ -1007,6 +1130,11 @@ msgid "The right answer:"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_zone__label
+msgid "The right name of the spot, e.g. Nile."
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.constraint,message:smart_school.constraint_school_stage_code_uniq
 msgid "The stage code must be unique."
 msgstr ""
@@ -1044,6 +1172,11 @@ msgid "This user is already linked to another student."
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__pos_y
+msgid "Top (%)"
+msgstr ""
+
+#. module: smart_school
 #. odoo-javascript
 #. odoo-python
 #: code:addons/smart_school/models/school_question.py:0
@@ -1077,6 +1210,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/smart_school/models/school_question.py:0
 msgid "Typed question \"%s\" needs at least one accepted answer."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/map_zones/map_zones_field.xml:0
+msgid "Upload the map image first, then click on it to add the spots."
 msgstr ""
 
 #. module: smart_school
@@ -1132,6 +1271,17 @@ msgid "e.g. Addition within 20"
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "e.g. Atlas Mountains|Lake Nasser"
+msgstr ""
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_skill_view_form
 msgid "e.g. M.2"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/map_zones/map_zones_field.xml:0
+msgid "e.g. Nile"
 msgstr ""
