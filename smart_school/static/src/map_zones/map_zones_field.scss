@@ -1,0 +1,41 @@
+.o_school_map_zones_map {
+    position: relative;
+    max-width: 1024px;
+    cursor: crosshair;
+    user-select: none;
+}
+
+.o_school_map_zones_image {
+    display: block;
+    width: 100%;
+}
+
+.o_school_map_zones_spot,
+.o_school_map_zones_number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 2px solid $white;
+    border-radius: 50%;
+    background-color: $danger;
+    color: $white;
+    font-weight: bold;
+}
+
+.o_school_map_zones_spot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 1px 3px rgba($black, 0.5);
+    cursor: grab;
+    touch-action: none;
+
+    &:active {
+        cursor: grabbing;
+    }
+}
+
+.o_school_map_zones_number {
+    flex-shrink: 0;
+}

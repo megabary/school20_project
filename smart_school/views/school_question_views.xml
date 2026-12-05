@@ -36,7 +36,7 @@
                     <group invisible="question_type != 'map_label'">
                         <field name="distractor_labels" placeholder="e.g. Atlas Mountains|Lake Nasser"/>
                     </group>
-                    <field name="zone_ids" invisible="question_type != 'map_label'">
+                    <field name="zone_ids" widget="school_map_zones" invisible="question_type != 'map_label'">
                         <list editable="bottom">
                             <field name="sequence" widget="handle"/>
                             <field name="label"/>

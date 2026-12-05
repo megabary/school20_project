@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="smart_school.MapZonesField">
+        <div class="o_school_map_zones w-100" t-ref="this.rootRef">
+            <div t-if="!this.imageSrc()" class="alert alert-info mb-0">Upload the map image first, then click on it to add the spots.</div>
+            <t t-else="">
+                <p t-if="!this.props.readonly" class="text-muted small mb-2">Click on the map to add a spot; drag a spot to move it.</p>
+                <div class="o_school_map_zones_map" t-ref="this.mapRef" t-on-click="(ev) => this.onMapClick(ev)">
+                    <img class="o_school_map_zones_image" t-att-src="this.imageSrc()" alt="Map" draggable="false"/>
+                    <span t-foreach="this.list().records" t-as="zone" t-key="zone.id"
+                          class="o_school_map_zones_spot" t-att-style="this.spotStyle(zone)"
+                          t-att-title="zone.data.label"
+                          t-on-pointerdown="(ev) => this.onSpotPointerDown(ev, zone)"
+                          t-on-pointermove="(ev) => this.onSpotPointerMove(ev, zone)"
+                          t-on-pointerup="(ev) => this.onSpotPointerUp(ev, zone)"
+                          t-out="zone_index + 1"/>
+                </div>
+                <ol class="o_school_map_zones_list list-unstyled mt-3 mb-0">
+                    <li t-foreach="this.list().records" t-as="zone" t-key="zone.id" class="d-flex align-items-center gap-2 mb-2" t-att-data-zone-id="zone.id">
+                        <span class="o_school_map_zones_number" t-out="zone_index + 1"/>
+                        <input type="text" class="o_input flex-fill" dir="auto" placeholder="e.g. Nile" aria-label="Name of the spot" t-att-value="zone.data.label" t-att-readonly="this.props.readonly" t-on-change="(ev) => this.onLabelChange(ev, zone)"/>
+                        <button t-if="!this.props.readonly" type="button" class="btn btn-link text-danger p-0" t-att-title="this.deleteLabel(zone_index + 1)" t-att-aria-label="this.deleteLabel(zone_index + 1)" t-on-click="() => this.deleteZone(zone)">
+                            <i class="oi" data-icon="delete" role="img" aria-hidden="true"/>
+                        </button>
+                    </li>
+                </ol>
+            </t>
+        </div>
+    </t>
+</templates>
