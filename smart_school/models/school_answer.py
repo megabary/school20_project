@@ -18,6 +18,14 @@ class SchoolAnswer(models.Model):
     given_answer = fields.Char(readonly=True)
     is_correct = fields.Boolean(string="Correct", readonly=True)
     score_after = fields.Integer(string="SmartScore After", readonly=True)
+    review_state = fields.Selection([
+        ('pending', "Waiting for Review"),
+        ('accepted', "Accepted"),
+        ('rejected', "Rejected"),
+    ], string="Review", readonly=True, index=True,
+        help="Explained answers the keywords refused wait for the teacher, who may accept them.")
+    review_seen = fields.Boolean(
+        readonly=True, help="The student was told of the review.")
     duration = fields.Integer(
         string="Duration (s)", readonly=True, aggregator='avg',
         help="Seconds the student spent on the question.")

@@ -37,6 +37,7 @@ class SchoolQuestion(models.Model):
         ('true_false', "True or False"),
         ('input', "Typed Answer"),
         ('map_label', "Map Labelling"),
+        ('explain', "Explained Answer"),
     ], string="Type", required=True, default='choice')
     prompt = fields.Text(string="Question", required=True)
     image = fields.Image(max_width=1024, max_height=1024)
@@ -54,6 +55,8 @@ class SchoolQuestion(models.Model):
     distractor_labels = fields.Char(
         string="Extra Names",
         help="Names given to the student that belong to no spot, separated by |.")
+    model_answer = fields.Text(help="Shown to the student after they answered.")
+    idea_ids = fields.One2many('school.question.idea', 'question_id', string="Ideas")
     correct_bool = fields.Boolean(string="The Statement is True")
     answer_text = fields.Char(
         string="Accepted Answers",
@@ -62,7 +65,8 @@ class SchoolQuestion(models.Model):
     explanation = fields.Text(help="Shown to the student after the answer.")
     active = fields.Boolean(default=True)
 
-    @api.constrains('question_type', 'choice_ids', 'answer_text', 'zone_ids', 'image')
+    @api.constrains('question_type', 'choice_ids', 'answer_text', 'zone_ids', 'image',
+                    'model_answer', 'idea_ids')
     def _check_answer(self):
         for question in self:
             if question.question_type == 'choice' and (
@@ -80,6 +84,14 @@ class SchoolQuestion(models.Model):
             ):
                 raise ValidationError(self.env._(
                     "Map question \"%s\" needs an image and at least two spots.",
+                    question.prompt))
+            if question.question_type == 'explain' and (
+                not (question.model_answer or "").strip()
+                or not question.idea_ids
+                or not all(idea._keyword_list() for idea in question.idea_ids)
+            ):
+                raise ValidationError(self.env._(
+                    "Explained question \"%s\" needs a model answer and ideas with keywords.",
                     question.prompt))
 
     @api.constrains('audio')
@@ -119,10 +131,22 @@ class SchoolQuestion(models.Model):
             return self.choice_ids.filtered('is_correct').id == answer
         if self.question_type == 'true_false':
             return isinstance(answer, bool) and answer == self.correct_bool
+        if self.question_type == 'explain':
+            results = self._idea_results(answer)
+            return bool(results) and all(idea['found'] for idea in results)
         if self.question_type == 'map_label':
             results = self._zone_results(answer)
             return bool(results) and all(zone['is_correct'] for zone in results)
         return isinstance(answer, str) and normalize_answer(answer) in self._accepted_answers()
+
+    def _idea_results(self, answer):
+        """ Return, for each idea of an explained question, whether ``answer`` shows it. """
+        self.ensure_one()
+        text = normalize_answer(answer) if isinstance(answer, str) else ""
+        return [{
+            'name': idea.name,
+            'found': bool(text) and any(word in text for word in idea._keyword_list()),
+        } for idea in self.idea_ids]
 
     def _parse_zone_answer(self, answer):
         """ Return a map labelling answer as ``{zone id: card text}``: JSON turns the ids
@@ -166,6 +190,8 @@ class SchoolQuestion(models.Model):
             given = self._parse_zone_answer(answer)
             return self._format_zone_labels(
                 [given.get(zone.id, "-") for zone in self.zone_ids])[:200]
+        if self.question_type == 'explain':
+            return answer[:1000] if isinstance(answer, str) else ""
         return str(answer or "")[:200]
 
     def _format_correct_answer(self):
@@ -176,6 +202,8 @@ class SchoolQuestion(models.Model):
             return self.env._("True") if self.correct_bool else self.env._("False")
         if self.question_type == 'map_label':
             return self._format_zone_labels(self.zone_ids.mapped('label'))
+        if self.question_type == 'explain':
+            return self.model_answer
         return self.answer_text.split("|")[0].strip()
 
     def _format_for_practice(self):

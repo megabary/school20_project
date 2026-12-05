@@ -234,6 +234,7 @@ class SchoolStudent(models.Model):
             'is_correct': is_correct,
             'score_after': progress.smart_score,
             'duration': duration,
+            'review_state': question.question_type == 'explain' and not is_correct and 'pending',
         })
         just_mastered = progress.is_mastered and not was_mastered
         student._register_practice(
@@ -246,6 +247,9 @@ class SchoolStudent(models.Model):
             'just_mastered': just_mastered,
             'zone_results': question._zone_results(answer)
                 if question.question_type == 'map_label' else [],
+            'ideas': question._idea_results(answer) if question.question_type == 'explain' else [],
+            'model_answer': question.model_answer or "",
+            'review_state': question.question_type == 'explain' and not is_correct and 'pending',
             'student': student._format_student(),
         }
 

@@ -19,3 +19,4 @@ school_answer_student,"school.answer: student, own answers",school.answer,school
 school_answer_teacher,school.answer: teacher,school.answer,school_group_teacher,r,
 school_answer_admin,school.answer: administrator,school.answer,school_group_admin,d,
 school_question_zone_teacher,school.question.zone: teacher,school.question.zone,school_group_teacher,crud,
+school_question_idea_teacher,school.question.idea: teacher,school.question.idea,school_group_teacher,crud,
