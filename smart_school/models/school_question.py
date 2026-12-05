@@ -35,6 +35,7 @@ class SchoolQuestion(models.Model):
         ('choice', "Multiple Choice"),
         ('true_false', "True or False"),
         ('input', "Typed Answer"),
+        ('map_label', "Map Labelling"),
     ], string="Type", required=True, default='choice')
     prompt = fields.Text(string="Question", required=True)
     image = fields.Image(max_width=1024, max_height=1024)
@@ -48,6 +49,10 @@ class SchoolQuestion(models.Model):
         ('3', "Hard"),
     ], required=True, default='1', index=True)
     choice_ids = fields.One2many('school.question.choice', 'question_id', string="Choices")
+    zone_ids = fields.One2many('school.question.zone', 'question_id', string="Spots")
+    distractor_labels = fields.Char(
+        string="Extra Names",
+        help="Names given to the student that belong to no spot, separated by |.")
     correct_bool = fields.Boolean(string="The Statement is True")
     answer_text = fields.Char(
         string="Accepted Answers",
@@ -56,7 +61,7 @@ class SchoolQuestion(models.Model):
     explanation = fields.Text(help="Shown to the student after the answer.")
     active = fields.Boolean(default=True)
 
-    @api.constrains('question_type', 'choice_ids', 'answer_text')
+    @api.constrains('question_type', 'choice_ids', 'answer_text', 'zone_ids', 'image')
     def _check_answer(self):
         for question in self:
             if question.question_type == 'choice' and (
@@ -69,6 +74,12 @@ class SchoolQuestion(models.Model):
             if question.question_type == 'input' and not question._accepted_answers():
                 raise ValidationError(self.env._(
                     "Typed question \"%s\" needs at least one accepted answer.", question.prompt))
+            if question.question_type == 'map_label' and (
+                not question.image or len(question.zone_ids) < 2
+            ):
+                raise ValidationError(self.env._(
+                    "Map question \"%s\" needs an image and at least two spots.",
+                    question.prompt))
 
     @api.constrains('audio')
     def _check_audio(self):
@@ -91,6 +102,11 @@ class SchoolQuestion(models.Model):
             normalize_answer(answer) for answer in (self.answer_text or "").split("|")
             if normalize_answer(answer)
         ]
+
+    def _distractor_list(self):
+        self.ensure_one()
+        return [label.strip() for label in (self.distractor_labels or "").split("|")
+                if label.strip()]
 
     def _check_given_answer(self, answer):
         """ Return whether ``answer``, as the practice screen sends it, is right.

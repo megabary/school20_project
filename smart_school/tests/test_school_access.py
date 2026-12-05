@@ -27,7 +27,8 @@ class TestSchoolAccess(SchoolCommon):
 
     def test_teacher(self):
         Student = self.env['school.student'].with_user(self.teacher)
-        self.assertEqual(Student.search([]), self.student + self.other_student)
+        # the database may hold other students than the test ones
+        self.assertLessEqual(self.student + self.other_student, Student.search([]))
         question = self.env['school.question'].with_user(self.teacher).create({
             'skill_id': self.skill.id, 'prompt': "5 + 5 = ?", 'question_type': 'input',
             'answer_text': "10"})

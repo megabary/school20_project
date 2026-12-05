@@ -3,6 +3,7 @@ from . import (
     school_class,
     school_question,
     school_question_choice,
+    school_question_zone,
     school_skill,
     school_skill_progress,
     school_stage,

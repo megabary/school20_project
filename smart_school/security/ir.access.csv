@@ -18,3 +18,4 @@ school_skill_progress_admin,school.skill.progress: administrator,school.skill.pr
 school_answer_student,"school.answer: student, own answers",school.answer,school_group_student,r,"[('student_id.user_id', '=', user.id)]"
 school_answer_teacher,school.answer: teacher,school.answer,school_group_teacher,r,
 school_answer_admin,school.answer: administrator,school.answer,school_group_admin,d,
+school_question_zone_teacher,school.question.zone: teacher,school.question.zone,school_group_teacher,crud,

@@ -1,4 +1,11 @@
+import base64
+
 from odoo.tests import TransactionCase, new_test_user
+from odoo.tools.binary import BinaryBytes
+
+# a 1x1 transparent PNG
+PNG_1PX = BinaryBytes(base64.b64decode(
+    b'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='))
 
 
 class SchoolCommon(TransactionCase):
@@ -38,6 +45,25 @@ class SchoolCommon(TransactionCase):
             ],
         })
         cls.input_q, cls.choice_q, cls.bool_q = cls.skill.question_ids
+        # on its own skill, so that the practice of cls.skill never picks it
+        cls.map_skill = cls.env['school.skill'].create({
+            'name': "Test map",
+            'subject_id': cls.env.ref('smart_school.subject_math').id,
+            'stage_id': cls.stage.id,
+        })
+        cls.map_q = cls.env['school.question'].create({
+            'skill_id': cls.map_skill.id,
+            'question_type': 'map_label',
+            'difficulty': '1',
+            'prompt': "Put the names on the map",
+            'image': PNG_1PX,
+            'zone_ids': [
+                (0, 0, {'label': label, 'pos_x': x, 'pos_y': y, 'sequence': sequence})
+                for sequence, (label, x, y) in enumerate(
+                    [("Nile", 40, 50), ("Red Sea", 60, 45), ("نهر الفرات", 70, 20)])
+            ],
+            'distractor_labels': "Atlas | ",
+        })
 
     def _practice(self, user=None):
         return self.env['school.student'].with_user(user or self.student_user)

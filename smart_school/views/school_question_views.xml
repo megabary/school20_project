@@ -33,6 +33,17 @@
                             <field name="is_correct"/>
                         </list>
                     </field>
+                    <group invisible="question_type != 'map_label'">
+                        <field name="distractor_labels" placeholder="e.g. Atlas Mountains|Lake Nasser"/>
+                    </group>
+                    <field name="zone_ids" invisible="question_type != 'map_label'">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="label"/>
+                            <field name="pos_x"/>
+                            <field name="pos_y"/>
+                        </list>
+                    </field>
                 </sheet>
             </form>
         </field>

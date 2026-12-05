@@ -1,1 +1,1 @@
-from . import test_school_access, test_school_practice, test_school_translation
+from . import test_school_access, test_school_map, test_school_practice, test_school_translation
