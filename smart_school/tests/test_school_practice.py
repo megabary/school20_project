@@ -41,7 +41,7 @@ class TestSchoolPractice(SchoolCommon):
         question = payload['question']
         self.assertEqual(question['difficulty'], 1)
         self.assertEqual(
-            set(question), {'id', 'type', 'prompt', 'image', 'audio', 'difficulty', 'choices'})
+            set(question), {'id', 'type', 'prompt', 'image', 'audio', 'difficulty', 'choices', 'zones', 'cards'})
         self.choice_q.difficulty = '1'
         self.input_q.difficulty = '3'
         choices = self._practice().get_practice_question(self.skill.id)['question']['choices']

@@ -1,3 +1,5 @@
+import json
+
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
@@ -34,3 +36,74 @@ class TestSchoolMap(SchoolCommon):
         with self.assertRaises(AccessError):
             zones.with_user(self.student_user).read(['label'])
         self.assertEqual(len(zones.with_user(self.teacher).read(['label'])), 3)
+
+    # ------------------------------------------------------------
+    # PRACTICE
+    # ------------------------------------------------------------
+
+    def _right_answer(self, question=None):
+        """ The right answer, as the practice screen sends it: ids as strings. """
+        return {str(zone.id): zone.label for zone in (question or self.map_q).zone_ids}
+
+    def _submit(self, answer, question=None):
+        return self._practice().submit_practice_answer((question or self.map_q).id, answer)
+
+    def test_map_payload_hides_labels(self):
+        question = self._practice().get_practice_question(self.map_skill.id)['question']
+        self.assertEqual(question['type'], 'map_label')
+        self.assertEqual([set(zone) for zone in question['zones']], [{'id', 'number', 'x', 'y'}] * 3)
+        self.assertEqual([zone['number'] for zone in question['zones']], [1, 2, 3])
+        self.assertEqual(
+            [(zone['x'], zone['y']) for zone in question['zones']], [(40, 50), (60, 45), (70, 20)])
+        self.assertEqual(
+            sorted(question['cards']), sorted(["Nile", "Red Sea", "نهر الفرات", "Atlas"]))
+        self.assertNotIn("Nile", json.dumps(question['zones']))
+
+    def test_other_types_have_no_zones(self):
+        question = self.input_q._format_for_practice()
+        self.assertEqual((question['zones'], question['cards']), ([], []))
+
+    def test_map_all_right(self):
+        answer = self._right_answer()
+        answer[str(self.map_q.zone_ids[2].id)] = "نَهر الفُرات"
+        result = self._submit(answer)
+        self.assertTrue(result['is_correct'])
+        self.assertTrue(all(zone['is_correct'] for zone in result['zone_results']))
+        self.assertTrue(result['correct_answer'].startswith("1: Nile"))
+        answer_record = self.env['school.answer'].search(
+            [('question_id', '=', self.map_q.id)], limit=1)
+        self.assertTrue(answer_record.given_answer.startswith("1: Nile"))
+
+    def test_map_one_wrong(self):
+        nile, sea, _river = self.map_q.zone_ids
+        answer = self._right_answer()
+        answer[str(nile.id)], answer[str(sea.id)] = "Red Sea", "Nile"
+        result = self._submit(answer)
+        self.assertFalse(result['is_correct'])
+        wrong = [zone for zone in result['zone_results'] if not zone['is_correct']]
+        self.assertEqual(
+            [(zone['id'], zone['number'], zone['label']) for zone in wrong],
+            [(nile.id, 1, "Nile"), (sea.id, 2, "Red Sea")])
+
+    def test_map_bad_answers(self):
+        nile = self.map_q.zone_ids[0]
+        missing = self._right_answer()
+        del missing[str(nile.id)]
+        distractor = {**self._right_answer(), str(nile.id): "Atlas"}
+        unknown = {**missing, "999999": "Nile"}
+        not_a_text = {**self._right_answer(), str(nile.id): 12}
+        for answer in (missing, distractor, unknown, not_a_text, {"x": "Nile"}, "Nile", None,
+                       [1, 2]):
+            with self.subTest(answer=answer):
+                self.assertFalse(self._submit(answer)['is_correct'])
+
+    def test_map_duplicate_labels(self):
+        self.map_q.zone_ids[1].label = "Nile"
+        nile, other, river = self.map_q.zone_ids
+        self.assertTrue(self._submit(
+            {str(nile.id): "Nile", str(other.id): "Nile", str(river.id): "نهر الفرات"}
+        )['is_correct'])
+
+    def test_other_types_have_no_zone_results(self):
+        self.assertEqual(
+            self._practice().submit_practice_answer(self.input_q.id, "2")['zone_results'], [])

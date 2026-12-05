@@ -229,6 +229,8 @@ class SchoolStudent(models.Model):
             'explanation': question.explanation or "",
             'smart_score': progress.smart_score,
             'just_mastered': just_mastered,
+            'zone_results': question._zone_results(answer)
+                if question.question_type == 'map_label' else [],
             'student': student._format_student(),
         }
 
