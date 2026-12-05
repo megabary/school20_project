@@ -52,7 +52,7 @@
             <t t-set="subject" t-value="this.currentSubject()"/>
             <div class="row g-3">
                 <div t-foreach="subject.skills" t-as="skill" t-key="skill.id" class="col-12 col-md-6 col-xl-4">
-                    <button type="button" class="o_school_skill card w-100 h-100 text-start" t-att-class="{ o_school_skill_mastered: skill.is_mastered }" t-att-style="'--o-school-color: ' + this.subjectColor(subject)" t-att-data-id="skill.id" t-on-click="() => this.startSkill(skill)">
+                    <button type="button" class="o_school_skill card w-100 h-100 text-start" t-att-class="{ o_school_skill_mastered: skill.is_mastered }" t-att-style="'--o-school-color: ' + this.subjectColor(subject)" t-att-data-id="skill.id" t-on-click="() => this.enterSkill(skill)">
                         <div class="card-body w-100">
                             <div class="d-flex justify-content-between align-items-start gap-2">
                                 <h4 class="mb-1"><span class="text-muted" t-out="skill.code"/> <t t-out="skill.name"/></h4>
@@ -70,6 +70,33 @@
         </t>
     </t>
 
+    <t t-name="smart_school.PracticePanel">
+        <t t-set="session" t-value="this.state.session"/>
+        <aside class="o_school_panel card" aria-label="This practice">
+            <div class="o_school_panel_items card-body d-flex flex-row flex-lg-column justify-content-around gap-3 text-center">
+                <div class="o_school_panel_item o_school_panel_answered">
+                    <div class="o_school_panel_label">Questions answered</div>
+                    <div class="o_school_panel_value" t-out="session.answered"/>
+                </div>
+                <div class="o_school_panel_item o_school_panel_time">
+                    <div class="o_school_panel_label">Time</div>
+                    <div class="o_school_panel_value" dir="ltr" t-out="this.elapsedLabel()"/>
+                </div>
+                <div class="o_school_panel_item o_school_panel_score">
+                    <div class="o_school_panel_label">SmartScore</div>
+                    <div class="o_school_panel_value">
+                        <t t-out="practice.smart_score"/>
+                        <span t-if="session.delta > 0" class="o_school_panel_delta text-success">▲<t t-out="session.delta"/></span>
+                        <span t-elif="session.delta &lt; 0" class="o_school_panel_delta text-danger">▼<t t-out="-session.delta"/></span>
+                    </div>
+                    <div class="progress mt-1" role="progressbar" t-att-aria-valuenow="practice.smart_score" aria-valuemin="0" aria-valuemax="100" aria-label="SmartScore">
+                        <div class="progress-bar o_school_progress_bar" t-att-style="'width: ' + practice.smart_score + '%'"/>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </t>
+
     <t t-name="smart_school.PracticeQuestion">
         <t t-set="practice" t-value="this.state.practice"/>
         <t t-set="question" t-value="practice.question"/>
@@ -80,15 +107,11 @@
             </button>
             <t t-call="smart_school.PracticeStats"/>
         </div>
-        <div class="o_school_question card mx-auto">
+        <div class="o_school_practice_body d-flex flex-column flex-lg-row align-items-stretch align-items-lg-start justify-content-center gap-3">
+        <t t-call="smart_school.PracticePanel"/>
+        <div class="o_school_question card flex-fill">
             <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-muted"><t t-out="practice.skill.code"/> <t t-out="practice.skill.name"/></span>
-                    <span class="o_school_score fw-bold">SmartScore <t t-out="practice.smart_score"/></span>
-                </div>
-                <div class="progress mb-4" role="progressbar" t-att-aria-valuenow="practice.smart_score" aria-valuemin="0" aria-valuemax="100" aria-label="SmartScore">
-                    <div class="progress-bar o_school_progress_bar" t-att-style="'width: ' + practice.smart_score + '%'"/>
-                </div>
+                <div class="text-muted mb-3"><t t-out="practice.skill.code"/> <t t-out="practice.skill.name"/></div>
                 <div class="d-flex align-items-start gap-3 mb-4">
                     <button t-if="this.canReadQuestion()" type="button" class="o_school_listen o_school_listen_question btn btn-primary rounded-circle" title="Listen" aria-label="Listen" t-on-click="() => this.readQuestion()">
                         <i class="oi" data-icon="volume_up" role="img" aria-hidden="true"/>
@@ -133,6 +156,7 @@
                     <button type="button" class="o_school_next btn btn-primary btn-lg" t-on-click="() => this.next()">Next Question</button>
                 </div>
             </div>
+        </div>
         </div>
     </t>
 </templates>

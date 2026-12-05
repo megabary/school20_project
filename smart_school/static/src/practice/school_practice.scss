@@ -51,6 +51,35 @@
         max-width: 720px;
     }
 
+    .o_school_panel {
+        flex-shrink: 0;
+
+        @include media-breakpoint-up(lg) {
+            position: sticky;
+            top: 1rem;
+            width: 12rem;
+        }
+    }
+
+    .o_school_panel_label {
+        color: $o-gray-600;
+        font-size: 0.85rem;
+    }
+
+    .o_school_panel_value {
+        font-size: 1.75rem;
+        font-weight: bold;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_school_panel_delta {
+        font-size: 1rem;
+    }
+
+    .o_school_panel_score {
+        min-width: 7rem;
+    }
+
     .o_school_prompt {
         font-size: 2rem;
         font-weight: 600;

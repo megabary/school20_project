@@ -27,10 +27,27 @@ export class SchoolPractice extends Component {
             result: null,
             answerText: "",
             error: "",
+            // this visit of the skill: answers given, seconds spent, last SmartScore change
+            session: { answered: 0, elapsed: 0, delta: 0 },
             ...this.loadSettings(),
         });
+        // seconds spent on the question shown, sent with the answer
+        this.questionSeconds = 0;
+        // time spent on another tab or window does not count
+        const timer = setInterval(() => {
+            if (!this.state.practice || document.hidden) {
+                return;
+            }
+            this.state.session.elapsed++;
+            if (!this.state.result) {
+                this.questionSeconds++;
+            }
+        }, 1000);
         onWillStart(() => Promise.all([this.loadHome(), loadVoices()]));
-        onWillDestroy(() => stopSpeaking());
+        onWillDestroy(() => {
+            clearInterval(timer);
+            stopSpeaking();
+        });
     }
 
     loadSettings() {
@@ -120,12 +137,18 @@ export class SchoolPractice extends Component {
         return skill.answer_count ? _t("SmartScore %s", skill.smart_score) : _t("Not started");
     }
 
+    enterSkill(skill) {
+        this.state.session = { answered: 0, elapsed: 0, delta: 0 };
+        return this.startSkill(skill);
+    }
+
     async startSkill(skill) {
         this.state.result = null;
         this.state.practice = await this.orm.call("school.student", "get_practice_question", [
             skill.id,
         ]);
         this.state.answerText = "";
+        this.questionSeconds = 0;
         if (this.state.autoRead && this.canReadQuestion()) {
             this.readQuestion();
         }
@@ -142,7 +165,11 @@ export class SchoolPractice extends Component {
             const result = await this.orm.call("school.student", "submit_practice_answer", [
                 this.state.practice.question.id,
                 value,
+                this.questionSeconds,
             ]);
+            const session = this.state.session;
+            session.answered++;
+            session.delta = result.smart_score - this.state.practice.smart_score;
             this.state.result = { ...result, given: value };
             if (this.state.sound) {
                 stopSpeaking();
@@ -171,6 +198,14 @@ export class SchoolPractice extends Component {
         this.state.practice = null;
         this.state.result = null;
         await this.loadHome();
+    }
+
+    elapsedLabel() {
+        const seconds = this.state.session.elapsed;
+        const pad = (value) => String(value).padStart(2, "0");
+        const hours = Math.floor(seconds / 3600);
+        const clock = `${pad(Math.floor((seconds % 3600) / 60))}:${pad(seconds % 60)}`;
+        return hours ? `${hours}:${clock}` : clock;
     }
 
     choiceClass(choice) {
