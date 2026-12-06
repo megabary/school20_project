@@ -21,6 +21,8 @@ def normalize_answer(text):
     return " ".join(text.casefold().split())
 
 
+MAP_TYPES = ('map_label', 'map_puzzle')
+
 class SchoolQuestion(models.Model):
     _name = 'school.question'
     _description = "Question"
@@ -37,6 +39,7 @@ class SchoolQuestion(models.Model):
         ('true_false', "True or False"),
         ('input', "Typed Answer"),
         ('map_label', "Map Labelling"),
+        ('map_puzzle', "Country Puzzle"),
         ('explain', "Explained Answer"),
     ], string="Type", required=True, default='choice')
     prompt = fields.Text(string="Question", required=True)
@@ -79,12 +82,17 @@ class SchoolQuestion(models.Model):
             if question.question_type == 'input' and not question._accepted_answers():
                 raise ValidationError(self.env._(
                     "Typed question \"%s\" needs at least one accepted answer.", question.prompt))
-            if question.question_type == 'map_label' and (
+            if question.question_type in MAP_TYPES and (
                 not question.image or len(question.zone_ids) < 2
             ):
                 raise ValidationError(self.env._(
                     "Map question \"%s\" needs an image and at least two spots.",
                     question.prompt))
+            if question.question_type == 'map_puzzle' and not all(
+                question.zone_ids.mapped('piece_image')
+            ):
+                raise ValidationError(self.env._(
+                    "Every piece of puzzle \"%s\" needs its image.", question.prompt))
             if question.question_type == 'explain' and (
                 not (question.model_answer or "").strip()
                 or not question.idea_ids
@@ -134,7 +142,7 @@ class SchoolQuestion(models.Model):
         if self.question_type == 'explain':
             results = self._idea_results(answer)
             return bool(results) and all(idea['found'] for idea in results)
-        if self.question_type == 'map_label':
+        if self.question_type in MAP_TYPES:
             results = self._zone_results(answer)
             return bool(results) and all(zone['is_correct'] for zone in results)
         return isinstance(answer, str) and normalize_answer(answer) in self._accepted_answers()
@@ -186,7 +194,7 @@ class SchoolQuestion(models.Model):
             return self.choice_ids.filtered(lambda c: c.id == answer).text or ""
         if self.question_type == 'true_false':
             return self.env._("True") if answer else self.env._("False")
-        if self.question_type == 'map_label':
+        if self.question_type in MAP_TYPES:
             given = self._parse_zone_answer(answer)
             return self._format_zone_labels(
                 [given.get(zone.id, "-") for zone in self.zone_ids])[:200]
@@ -200,7 +208,7 @@ class SchoolQuestion(models.Model):
             return self.choice_ids.filtered('is_correct').text
         if self.question_type == 'true_false':
             return self.env._("True") if self.correct_bool else self.env._("False")
-        if self.question_type == 'map_label':
+        if self.question_type in MAP_TYPES:
             return self._format_zone_labels(self.zone_ids.mapped('label'))
         if self.question_type == 'explain':
             return self.model_answer
@@ -210,15 +218,24 @@ class SchoolQuestion(models.Model):
         """ Return what the student sees of the question: never the answer. """
         self.ensure_one()
         choices = [{'id': choice.id, 'text': choice.text} for choice in self.choice_ids]
-        zones, cards = [], []
-        if self.question_type == 'map_label':
+        zones, cards, pieces = [], [], []
+        if self.question_type in MAP_TYPES:
             # the spots without their names: the student must not find them in the page
             zones = [
                 {'id': zone.id, 'number': number, 'x': zone.pos_x, 'y': zone.pos_y}
                 for number, zone in enumerate(self.zone_ids, start=1)
             ]
+        if self.question_type == 'map_label':
             cards = self.zone_ids.mapped('label') + self._distractor_list()
             random.shuffle(cards)
+        if self.question_type == 'map_puzzle':
+            # the shape of a piece tells its place: never its zone id
+            pieces = [{
+                'label': zone.label,
+                'image': f"data:image/png;base64,{zone.piece_image.to_base64()}",
+                'width': zone.piece_width,
+            } for zone in self.zone_ids]
+            random.shuffle(pieces)
         return {
             'id': self.id,
             'type': self.question_type,
@@ -229,4 +246,5 @@ class SchoolQuestion(models.Model):
             'choices': choices,
             'zones': zones,
             'cards': cards,
+            'pieces': pieces,
         }

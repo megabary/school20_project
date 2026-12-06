@@ -4,6 +4,8 @@ from datetime import timedelta
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from .school_question import MAP_TYPES
+
 XP_PER_RIGHT_ANSWER = 10
 XP_MASTERY_BONUS = 50
 # questions not asked again on a skill until others were
@@ -295,7 +297,7 @@ class SchoolStudent(models.Model):
             'smart_score': progress.smart_score,
             'just_mastered': just_mastered,
             'zone_results': question._zone_results(answer)
-                if question.question_type == 'map_label' else [],
+                if question.question_type in MAP_TYPES else [],
             'ideas': question._idea_results(answer) if question.question_type == 'explain' else [],
             'model_answer': question.model_answer or "",
             'review_state': question.question_type == 'explain' and not is_correct and 'pending',
