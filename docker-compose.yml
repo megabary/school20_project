@@ -1,0 +1,43 @@
+# Smart School: Odoo 20 + PostgreSQL, built from this repository.
+# Set the variables below in Portainer (stack > Environment variables)
+# or in a .env file next to this file. See deploy/README.md.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - school-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    build: .
+    image: smart-school-odoo:latest
+    pull_policy: build
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: odoo
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      ODOO_DB: ${ODOO_DB:-school20}
+      ODOO_MASTER_PASSWORD: ${ODOO_MASTER_PASSWORD:?set ODOO_MASTER_PASSWORD}
+      ODOO_ADMIN_PASSWORD: ${ODOO_ADMIN_PASSWORD:?set ODOO_ADMIN_PASSWORD}
+      ODOO_LANG: ${ODOO_LANG:-ar_001}
+    ports:
+      - "${ODOO_PORT:-8069}:8069"
+    volumes:
+      - school-data:/var/lib/odoo
+
+volumes:
+  school-db:
+  school-data:
