@@ -214,11 +214,7 @@
 
 .o_school_puzzle_placed {
     position: absolute;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    padding: 0;
-    border: 0;
-    background: none;
+    pointer-events: none;
     /*rtl:ignore*/
     transform: translate(-50%, -50%);
 

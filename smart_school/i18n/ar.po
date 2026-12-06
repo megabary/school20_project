@@ -163,6 +163,7 @@ msgstr "تاريخ الميلاد"
 #. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/map_label.xml:0
+#: code:addons/smart_school/static/src/practice/map_puzzle.xml:0
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Check"
 msgstr "تحقّق"
@@ -236,6 +237,16 @@ msgstr "صحيحة"
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Correct! +10 points"
 msgstr "إجابة صحيحة! +10 نقاط"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "Country"
+msgstr "الدولة"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__map_puzzle
+msgid "Country Puzzle"
+msgstr "بازل الدول"
 
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_form
@@ -327,6 +338,14 @@ msgstr "البعد عن أعلى الصورة بالنسبة المئوية."
 
 #. module: smart_school
 #. odoo-javascript
+#: code:addons/smart_school/static/src/practice/map_puzzle.xml:0
+msgid ""
+"Drag each country into its place on the map, or tap a country then tap its "
+"place. Tap a country on the map to take it back."
+msgstr "اسحب كل دولة إلى مكانها على الخريطة، أو المس الدولة ثم المس مكانها. المس دولة على الخريطة لتعيدها."
+
+#. module: smart_school
+#. odoo-javascript
 #: code:addons/smart_school/static/src/practice/map_label.xml:0
 msgid ""
 "Drag each name onto its number on the map, or tap a name then tap a number."
@@ -354,6 +373,12 @@ msgid "English"
 msgstr "اللغة الإنجليزية"
 
 #. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid "Every piece of puzzle \"%s\" needs its image."
+msgstr "كل قطعة في البازل \"%s\" تحتاج إلى صورتها."
+
+#. module: smart_school
 #: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__explain
 msgid "Explained Answer"
 msgstr "إجابة مفسَّرة"
@@ -363,14 +388,18 @@ msgstr "إجابة مفسَّرة"
 msgid ""
 "Explained answers that the keywords refused come here: accept those whose "
 "meaning is right, and the student gets their points."
-msgstr "هنا إجابات «علّل» التي لم تقبلها الكلمات المفتاحية: اقبل ما كان معناه صحيحاً، فيحصل الطالب على نقاطه."
+msgstr ""
+"هنا إجابات «علّل» التي لم تقبلها الكلمات المفتاحية: اقبل ما كان معناه "
+"صحيحاً، فيحصل الطالب على نقاطه."
 
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_answer__review_state
 msgid ""
 "Explained answers the keywords refused wait for the teacher, who may accept "
 "them."
-msgstr "الإجابات المفسَّرة التي لم تقبلها الكلمات المفتاحية تنتظر المعلم، وله أن يقبلها."
+msgstr ""
+"الإجابات المفسَّرة التي لم تقبلها الكلمات المفتاحية تنتظر المعلم، وله أن "
+"يقبلها."
 
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_student__pending_count
@@ -415,6 +444,18 @@ msgstr "المتابعين"
 #: model:ir.model.fields,field_description:smart_school.field_school_student__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعين (الشركاء)"
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_zone__piece_image
+msgid ""
+"For a country puzzle: the PNG of the piece, transparent around the shape."
+msgstr "لبازل الدول: صورة القطعة بصيغة PNG، شفافة حول الشكل."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_zone__piece_width
+msgid ""
+"For a country puzzle: the width of the piece, in percent of the map width."
+msgstr "لبازل الدول: عرض القطعة بالنسبة المئوية من عرض الخريطة."
 
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_skill_progress__smart_score
@@ -634,6 +675,7 @@ msgstr "يدير الطلاب والمهارات والأسئلة، ويتابع
 #. odoo-javascript
 #: code:addons/smart_school/static/src/map_zones/map_zones_field.xml:0
 #: code:addons/smart_school/static/src/practice/map_label.xml:0
+#: code:addons/smart_school/static/src/practice/map_puzzle.xml:0
 msgid "Map"
 msgstr "الخريطة"
 
@@ -912,6 +954,16 @@ msgstr "نقاط معلّقة: لم يراجع معلمك هذه الإجابا�
 #: model:ir.model.fields,field_description:smart_school.field_school_student__image_128
 msgid "Photo"
 msgstr "الصورة"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__piece_image
+msgid "Piece"
+msgstr "القطعة"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_zone__piece_width
+msgid "Piece Width (%)"
+msgstr "عرض القطعة (%)"
 
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_question__audio
@@ -1484,7 +1536,9 @@ msgstr "بدون حساب دخول"
 msgid ""
 "Words that show the idea, separated by |: one of them in the answer is "
 "enough. Prefer the root of the word: «مطر» also finds «الأمطار»."
-msgstr "كلمات تدل على الفكرة، مفصولة بـ |: تكفي واحدة منها في الإجابة. اكتب جذر الكلمة: «مطر» تجد «الأمطار» أيضاً."
+msgstr ""
+"كلمات تدل على الفكرة، مفصولة بـ |: تكفي واحدة منها في الإجابة. اكتب جذر "
+"الكلمة: «مطر» تجد «الأمطار» أيضاً."
 
 #. module: smart_school
 #. odoo-javascript

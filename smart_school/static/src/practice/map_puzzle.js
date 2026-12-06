@@ -5,6 +5,8 @@ import { pointerPercent } from "../map_zones/map_zones_field";
 const DROP_DISTANCE = 15;
 // a pointer that moved less than this, in pixels, tapped the piece instead of dragging it
 const TAP_DISTANCE = 6;
+// the pieces wait smaller in the tray, so that the map and the tray fit on one screen
+const TRAY_SCALE = 0.4;
 
 export class SchoolMapPuzzle extends Component {
     static template = "smart_school.MapPuzzle";
@@ -68,7 +70,7 @@ export class SchoolMapPuzzle extends Component {
     }
 
     trayStyle(piece) {
-        return `width: ${piece.width}cqw;`;
+        return `width: ${piece.width * TRAY_SCALE}cqw;`;
     }
 
     dragStyle() {
@@ -135,7 +137,7 @@ export class SchoolMapPuzzle extends Component {
         this.state.drag = null;
     }
 
-    nearestZone(ev) {
+    nearestZone(ev, zones = this.zones()) {
         const map = this.mapRef();
         const box = map.getBoundingClientRect();
         if (
@@ -150,7 +152,7 @@ export class SchoolMapPuzzle extends Component {
         const ratio = box.height / box.width;
         let nearest = null;
         let nearestDistance = DROP_DISTANCE;
-        for (const zone of this.zones()) {
+        for (const zone of zones) {
             // distances in percent of the width on both axes
             const distance = Math.hypot(point.x - zone.x, (point.y - zone.y) * ratio);
             if (distance <= nearestDistance) {
@@ -170,17 +172,20 @@ export class SchoolMapPuzzle extends Component {
     }
 
     onMapClick(ev) {
-        if (this.props.result || this.state.selected === null) {
+        if (this.props.result) {
             return;
         }
-        const zone = this.nearestZone(ev);
-        if (zone) {
-            this.place(this.state.selected, zone);
+        if (this.state.selected !== null) {
+            const zone = this.nearestZone(ev);
+            if (zone) {
+                this.place(this.state.selected, zone);
+            }
+            return;
         }
-    }
-
-    onPlacedClick(zone) {
-        if (!this.props.result) {
+        // the box of a placed piece covers its neighbours: take back the nearest one
+        const placed = this.zones().filter((zone) => zone.id in this.state.placed);
+        const zone = this.nearestZone(ev, placed);
+        if (zone) {
             delete this.state.placed[zone.id];
         }
     }
