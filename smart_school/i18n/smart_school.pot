@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 03:43+0000\n"
-"PO-Revision-Date: 2026-12-06 03:43+0000\n"
+"POT-Creation-Date: 2026-12-06 05:01+0000\n"
+"PO-Revision-Date: 2026-12-06 05:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -39,6 +39,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.js:0
 msgid "%s right answers at least to master it"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_my_children
+msgid ""
+"<i class=\"oi\" data-icon=\"menu_book\" role=\"img\" aria-hidden=\"true\"/> "
+"Guardian Guide"
 msgstr ""
 
 #. module: smart_school
@@ -646,6 +653,11 @@ msgid "From the subjects of their grade."
 msgstr ""
 
 #. module: smart_school
+#: model:ir.ui.menu,name:smart_school.school_guide_reference_menu
+msgid "Full Reference"
+msgstr ""
+
+#. module: smart_school
 #: model:res.groups,comment:smart_school.school_group_admin
 msgid "Full access, including the stages, the subjects and the classes."
 msgstr ""
@@ -696,6 +708,12 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_student__guardian_name
 msgid "Guardian"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.actions.act_url,name:smart_school.school_guide_guardian_action
+#: model:ir.ui.menu,name:smart_school.school_guide_guardian_menu
+msgid "Guardian Guide"
 msgstr ""
 
 #. module: smart_school
@@ -1774,6 +1792,12 @@ msgid "Student Code"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.actions.act_url,name:smart_school.school_guide_student_action
+#: model:ir.ui.menu,name:smart_school.school_guide_student_menu
+msgid "Student Guide"
+msgstr ""
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_form
 msgid "Student name"
 msgstr ""
@@ -1827,6 +1851,12 @@ msgstr ""
 #. module: smart_school
 #: model:res.groups,name:smart_school.school_group_teacher
 msgid "Teacher"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.actions.act_url,name:smart_school.school_guide_teacher_action
+#: model:ir.ui.menu,name:smart_school.school_guide_teacher_menu
+msgid "Teacher Guide"
 msgstr ""
 
 #. module: smart_school
