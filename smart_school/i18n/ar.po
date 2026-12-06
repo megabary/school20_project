@@ -40,6 +40,13 @@ msgid "%s right answers at least to master it"
 msgstr "%s إجابات صحيحة على الأقل لإتقانها"
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_my_children
+msgid ""
+"<i class=\"oi\" data-icon=\"menu_book\" role=\"img\" aria-hidden=\"true\"/> "
+"Guardian Guide"
+msgstr "<i class=\"oi\" data-icon=\"menu_book\" role=\"img\" aria-hidden=\"true\"/> دليل ولي الأمر"
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid "<text x=\"210\" y=\"178\" class=\"o_landing_triangle_center\">Progress</text>"
 msgstr "<text x=\"210\" y=\"178\" class=\"o_landing_triangle_center\">التقدّم</text>"
@@ -652,6 +659,11 @@ msgid "From the subjects of their grade."
 msgstr "من مواد صفّه."
 
 #. module: smart_school
+#: model:ir.ui.menu,name:smart_school.school_guide_reference_menu
+msgid "Full Reference"
+msgstr "المرجع الكامل"
+
+#. module: smart_school
 #: model:res.groups,comment:smart_school.school_group_admin
 msgid "Full access, including the stages, the subjects and the classes."
 msgstr "صلاحية كاملة، بما فيها المراحل والمواد والفصول."
@@ -703,6 +715,12 @@ msgstr "الصف السادس"
 #: model:ir.model.fields,field_description:smart_school.field_school_student__guardian_name
 msgid "Guardian"
 msgstr "ولي الأمر"
+
+#. module: smart_school
+#: model:ir.actions.act_url,name:smart_school.school_guide_guardian_action
+#: model:ir.ui.menu,name:smart_school.school_guide_guardian_menu
+msgid "Guardian Guide"
+msgstr "دليل ولي الأمر"
 
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_student__guardian_phone
@@ -1786,6 +1804,12 @@ msgid "Student Code"
 msgstr "رقم الطالب"
 
 #. module: smart_school
+#: model:ir.actions.act_url,name:smart_school.school_guide_student_action
+#: model:ir.ui.menu,name:smart_school.school_guide_student_menu
+msgid "Student Guide"
+msgstr "دليل الطالب"
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_form
 msgid "Student name"
 msgstr "اسم الطالب"
@@ -1840,6 +1864,12 @@ msgstr "اطرح %(product)s من %(partial)s"
 #: model:res.groups,name:smart_school.school_group_teacher
 msgid "Teacher"
 msgstr "معلم"
+
+#. module: smart_school
+#: model:ir.actions.act_url,name:smart_school.school_guide_teacher_action
+#: model:ir.ui.menu,name:smart_school.school_guide_teacher_menu
+msgid "Teacher Guide"
+msgstr "دليل المعلم"
 
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__text
