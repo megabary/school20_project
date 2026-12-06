@@ -22,6 +22,8 @@
                     <group>
                         <field name="prompt" placeholder="e.g. 7 + 5 = ?"/>
                         <field name="correct_bool" invisible="question_type != 'true_false'"/>
+                        <field name="dividend" invisible="question_type != 'long_division'" required="question_type == 'long_division'"/>
+                        <field name="divisor" invisible="question_type != 'long_division'" required="question_type == 'long_division'"/>
                         <field name="answer_text" invisible="question_type != 'input'" required="question_type == 'input'" placeholder="e.g. 12|twelve"/>
                         <field name="explanation"/>
                         <field name="audio"/>

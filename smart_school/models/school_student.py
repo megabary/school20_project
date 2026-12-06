@@ -318,6 +318,17 @@ class SchoolStudent(models.Model):
         }
 
     @api.model
+    def check_division_step(self, question_id, index, values):
+        """ Return which values the current student typed for a step of a long division
+        are right, never the right values. """
+        student = self._get_current_student()
+        question = self.env['school.question'].sudo().browse(question_id).exists()
+        if not question or question.question_type != 'long_division':
+            raise UserError(self.env._("This question does not exist anymore."))
+        student._get_practice_skill(question.skill_id.id)
+        return question._check_division_step(index, values)
+
+    @api.model
     def _clean_duration(self, duration):
         """ Return the seconds spent on a question, as the practice screen sent them, as a
         number of seconds the answer can keep. """
@@ -363,6 +374,8 @@ class SchoolStudent(models.Model):
             'zone_results': question._zone_results(answer)
                 if question.question_type in MAP_TYPES else [],
             'ideas': question._idea_results(answer) if question.question_type == 'explain' else [],
+            'division_solution': question._division_steps()
+                if question.question_type == 'long_division' else [],
             'model_answer': question.model_answer or "",
             'review_state': question.question_type == 'explain' and not is_correct and 'pending',
             'progress': progress._format_countdown(),

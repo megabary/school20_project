@@ -28,4 +28,11 @@
         <field name="color">0</field>
         <field name="icon">public</field>
     </record>
+    <record id="subject_science" model="school.subject">
+        <field name="name">Science</field>
+        <field name="code">SC</field>
+        <field name="sequence">50</field>
+        <field name="color">4</field>
+        <field name="icon">science</field>
+    </record>
 </odoo>
