@@ -14,6 +14,12 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.js:0
+msgid "%s right answers at least to master it"
+msgstr "%s إجابات صحيحة على الأقل لإتقانها"
+
+#. module: smart_school
 #: model:ir.model.constraint,message:smart_school.constraint_school_question_zone_check_position
 msgid "A spot must be placed on the image."
 msgstr "يجب أن تكون النقطة على الصورة."
@@ -104,6 +110,12 @@ msgid "Answer Idea"
 msgstr "فكرة الإجابة"
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Answered in this skill"
+msgstr "أجبت في هذه المهارة"
+
+#. module: smart_school
 #: model:ir.actions.act_window,name:smart_school.school_answer_action
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__answer_count
 #: model:ir.model.fields,field_description:smart_school.field_school_student__answer_ids
@@ -159,6 +171,12 @@ msgstr "أعلى درجة"
 #: model:ir.model.fields,field_description:smart_school.field_school_student__birthdate
 msgid "Birthdate"
 msgstr "تاريخ الميلاد"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "By subject"
+msgstr "حسب المادة"
 
 #. module: smart_school
 #. odoo-javascript
@@ -342,7 +360,9 @@ msgstr "البعد عن أعلى الصورة بالنسبة المئوية."
 msgid ""
 "Drag each country into its place on the map, or tap a country then tap its "
 "place. Tap a country on the map to take it back."
-msgstr "اسحب كل دولة إلى مكانها على الخريطة، أو المس الدولة ثم المس مكانها. المس دولة على الخريطة لتعيدها."
+msgstr ""
+"اسحب كل دولة إلى مكانها على الخريطة، أو المس الدولة ثم المس مكانها. المس "
+"دولة على الخريطة لتعيدها."
 
 #. module: smart_school
 #. odoo-javascript
@@ -593,6 +613,12 @@ msgid "Image"
 msgstr "صورة"
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "In progress"
+msgstr "قيد التعلّم"
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__message_is_follower
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__message_is_follower
 #: model:ir.model.fields,field_description:smart_school.field_school_student__message_is_follower
@@ -711,6 +737,11 @@ msgid "Mastered"
 msgstr "متقنة"
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__mastered_date
+msgid "Mastered On"
+msgstr "تاريخ الإتقان"
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_student__mastered_count
 msgid "Mastered Skills"
 msgstr "المهارات المتقنة"
@@ -720,6 +751,12 @@ msgstr "المهارات المتقنة"
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Mastered skills"
 msgstr "المهارات المتقنة"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_student__mastered_progress_ids
+#: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_form
+msgid "Mastery Record"
+msgstr "سجل الإتقان"
 
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_class__activity_type_icon
@@ -782,6 +819,12 @@ msgstr "سؤال الاختيار من متعدد \"%s\" يحتاج خيارين
 #: model:ir.model.fields,field_description:smart_school.field_school_student__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "My profile"
+msgstr "ملفي"
 
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__name
@@ -852,6 +895,13 @@ msgstr "لا توجد أنشطة لمرحلتك حتى الآن."
 #: model_terms:ir.actions.act_window,help:smart_school.school_answer_review_action
 msgid "No answer is waiting for you"
 msgstr "لا توجد إجابات بانتظارك"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid ""
+"No skill mastered yet: reach a SmartScore of 100 in a skill to master it."
+msgstr "لم تتقن أي مهارة بعد: صِل إلى درجة إتقان 100 في مهارة لتتقنها."
 
 #. module: smart_school
 #. odoo-javascript
@@ -1101,6 +1151,12 @@ msgid "Right Answers"
 msgstr "الإجابات الصحيحة"
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Right answers left to master it"
+msgstr "إجابات صحيحة بقيت للإتقان"
+
+#. module: smart_school
 #: model:res.groups.privilege,name:smart_school.res_groups_privilege_school
 msgid "School"
 msgstr "المدرسة"
@@ -1188,6 +1244,16 @@ msgstr "أتقنت المهارة! +50 نقطة"
 #: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_form
 msgid "Skills"
 msgstr "المهارات"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_student__skills_left
+msgid "Skills Left"
+msgstr "المهارات الباقية"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_student__skill_count
+msgid "Skills of the Stage"
+msgstr "مهارات المرحلة"
 
 #. module: smart_school
 #: model:ir.module.module,shortdesc:base.module_smart_school
@@ -1397,6 +1463,16 @@ msgid "The right name of the spot, e.g. Nile."
 msgstr "الاسم الصحيح للنقطة، مثل: النيل."
 
 #. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_student__skills_left
+msgid "The skills of the student's stage not mastered yet."
+msgstr "مهارات مرحلة الطالب التي لم يتقنها بعد."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_student__skill_count
+msgid "The skills of the student's stage that have questions."
+msgstr "مهارات مرحلة الطالب التي فيها أسئلة."
+
+#. module: smart_school
 #: model:ir.model.constraint,message:smart_school.constraint_school_stage_code_uniq
 msgid "The stage code must be unique."
 msgstr "رمز المرحلة يجب ألا يتكرر."
@@ -1438,6 +1514,12 @@ msgstr "هذا التدريب"
 #: code:addons/smart_school/models/school_student.py:0
 msgid "This question does not exist anymore."
 msgstr "هذا السؤال لم يعد موجوداً."
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "This skill"
+msgstr "هذه المهارة"
 
 #. module: smart_school
 #: model:ir.model.constraint,message:smart_school.constraint_school_student_user_uniq
@@ -1527,6 +1609,11 @@ msgid "Waiting for Review"
 msgstr "بانتظار المراجعة"
 
 #. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_skill_progress__mastered_date
+msgid "When the score first reached 100."
+msgstr "أول مرة وصلت فيها الدرجة إلى 100."
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_search
 msgid "Without Login"
 msgstr "بدون حساب دخول"
@@ -1550,6 +1637,14 @@ msgstr "اكتب إجابتك: لأن…"
 #: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_search
 msgid "Wrong Answers"
 msgstr "الإجابات الخاطئة"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.js:0
+msgid ""
+"You mastered %(mastered)s of the %(total)s skills of your grade: %(left)s "
+"left."
+msgstr "أتقنت %(mastered)s من %(total)s مهارة في صفك، وبقي لك %(left)s."
 
 #. module: smart_school
 #. odoo-javascript

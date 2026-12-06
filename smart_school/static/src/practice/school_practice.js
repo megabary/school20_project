@@ -1,4 +1,5 @@
 import { Component, onWillDestroy, onWillStart, proxy, useProps } from "@odoo/owl";
+import { deserializeDate, formatDate } from "@web/core/l10n/dates";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { Mutex } from "@web/core/utils/concurrency";
@@ -25,6 +26,7 @@ export class SchoolPractice extends Component {
             home: null,
             subjectId: 0,
             practice: null,
+            profile: null,
             result: null,
             answerText: "",
             error: "",
@@ -179,6 +181,7 @@ export class SchoolPractice extends Component {
                 );
             }
             this.state.practice.smart_score = result.smart_score;
+            this.state.practice.progress = result.progress;
             this.state.home.student = result.student;
         });
     }
@@ -199,6 +202,37 @@ export class SchoolPractice extends Component {
         this.state.practice = null;
         this.state.result = null;
         await this.loadHome();
+    }
+
+    async openProfile() {
+        stopSpeaking();
+        this.state.profile = await this.orm.call("school.student", "get_practice_profile", []);
+    }
+
+    async closeProfile() {
+        this.state.profile = null;
+        await this.loadHome();
+    }
+
+    dateLabel(date) {
+        return date ? formatDate(deserializeDate(date)) : "";
+    }
+
+    percent(part, total) {
+        return total ? Math.round((100 * part) / total) : 0;
+    }
+
+    profileSummary() {
+        const { mastered, total, left } = this.state.profile;
+        return _t("You mastered %(mastered)s of the %(total)s skills of your grade: %(left)s left.", {
+            mastered,
+            total,
+            left,
+        });
+    }
+
+    toMasteryLabel(left) {
+        return _t("%s right answers at least to master it", left);
     }
 
     acceptedNewsLabel() {

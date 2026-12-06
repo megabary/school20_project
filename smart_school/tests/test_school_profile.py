@@ -100,3 +100,12 @@ class TestSchoolProfile(SchoolCommon):
         self.env['school.skill.progress']._fill_mastered_dates()
         self.assertEqual(progress.mastered_date,
                          fields.Datetime.to_datetime('2026-03-16 10:00:00'))
+
+    def test_teacher_counts(self):
+        self._answer(times=16)
+        self._practice().submit_practice_answer(self.map_q.id, {})
+        profile = self._practice().get_practice_profile()
+        student = self.student.with_user(self.teacher)
+        self.assertEqual((student.skill_count, student.skills_left),
+                         (profile['total'], profile['left']))
+        self.assertEqual(student.mastered_progress_ids.skill_id, self.skill)

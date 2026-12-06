@@ -6,6 +6,7 @@
                 <div class="container py-3">
                     <div t-if="this.state.error" class="alert alert-warning" t-out="this.state.error"/>
                     <t t-elif="this.state.practice" t-call="smart_school.PracticeQuestion"/>
+                    <t t-elif="this.state.profile" t-call="smart_school.PracticeProfile"/>
                     <t t-elif="this.state.home" t-call="smart_school.PracticeHome"/>
                 </div>
             </Layout>
@@ -43,7 +44,12 @@
                 <h2 class="mb-0">Hello, <t t-out="home.student.name"/>!</h2>
                 <div class="text-muted" t-out="home.student.stage"/>
             </div>
-            <t t-call="smart_school.PracticeStats"/>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="o_school_profile_button btn btn-outline-primary rounded-pill" t-on-click="() => this.openProfile()">
+                    <i class="oi" data-icon="person" role="img" aria-hidden="true"/> My profile
+                </button>
+                <t t-call="smart_school.PracticeStats"/>
+            </div>
         </div>
         <div t-if="home.review_news and home.review_news.accepted" class="o_school_news alert alert-success d-flex align-items-center gap-2" role="status">
             <i class="oi" data-icon="verified" role="img" aria-hidden="true"/>
@@ -81,13 +87,101 @@
         </t>
     </t>
 
+    <t t-name="smart_school.PracticeProfile">
+        <t t-set="profile" t-value="this.state.profile"/>
+        <div class="o_school_profile">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <button type="button" class="btn btn-light" t-on-click="() => this.closeProfile()">
+                    <i class="oi oi-chevron-left" role="img" aria-hidden="true"/> Activities
+                </button>
+                <t t-call="smart_school.PracticeStats"/>
+            </div>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="mb-1" t-out="profile.student.name"/>
+                    <div class="text-muted mb-3">
+                        <t t-out="profile.student.stage"/><t t-if="profile.student.class"> · <t t-out="profile.student.class"/></t>
+                    </div>
+                    <p class="o_school_profile_summary fs-5 mb-2" t-out="this.profileSummary()"/>
+                    <div class="progress o_school_profile_total" role="progressbar" t-att-aria-valuenow="this.percent(profile.mastered, profile.total)" aria-valuemin="0" aria-valuemax="100" aria-label="Mastered skills">
+                        <div class="progress-bar bg-success" t-att-style="'width: ' + this.percent(profile.mastered, profile.total) + '%'"/>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-12 col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4>By subject</h4>
+                            <div t-foreach="profile.subjects" t-as="subject" t-key="subject_index" class="o_school_profile_subject mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span><i class="oi" t-att-data-icon="subject.icon" role="img" aria-hidden="true"/> <t t-out="subject.name"/></span>
+                                    <span class="text-muted"><t t-out="subject.mastered"/> / <t t-out="subject.total"/></span>
+                                </div>
+                                <div class="progress" role="progressbar" t-att-aria-valuenow="this.percent(subject.mastered, subject.total)" aria-valuemin="0" aria-valuemax="100" t-att-aria-label="subject.name">
+                                    <div class="progress-bar" t-att-style="'width: ' + this.percent(subject.mastered, subject.total) + '%; background-color: ' + this.subjectColor(subject)"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-7">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4>Mastered skills</h4>
+                            <p t-if="!profile.record.length" class="text-muted mb-0">No skill mastered yet: reach a SmartScore of 100 in a skill to master it.</p>
+                            <ul t-else="" class="o_school_profile_record list-unstyled mb-0">
+                                <li t-foreach="profile.record" t-as="row" t-key="row_index" class="d-flex align-items-center gap-2 py-2 border-bottom">
+                                    <i class="oi o_school_medal" data-icon="workspace_premium" role="img" aria-hidden="true"/>
+                                    <span class="flex-fill"><span class="text-muted" t-out="row.code"/> <t t-out="row.name"/> <small class="text-muted">(<t t-out="row.subject"/>)</small></span>
+                                    <span class="text-muted text-nowrap" t-out="this.dateLabel(row.date)"/>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div t-if="profile.in_progress.length" class="card">
+                        <div class="card-body">
+                            <h4>In progress</h4>
+                            <ul class="o_school_profile_in_progress list-unstyled mb-0">
+                                <li t-foreach="profile.in_progress" t-as="row" t-key="row_index" class="py-2 border-bottom">
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <span><span class="text-muted" t-out="row.code"/> <t t-out="row.name"/></span>
+                                        <strong t-out="row.score"/>
+                                    </div>
+                                    <div class="progress my-1" role="progressbar" t-att-aria-valuenow="row.score" aria-valuemin="0" aria-valuemax="100" aria-label="SmartScore">
+                                        <div class="progress-bar o_school_progress_bar" t-att-style="'width: ' + row.score + '%'"/>
+                                    </div>
+                                    <small class="text-muted" t-out="this.toMasteryLabel(row.left)"/>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
     <t t-name="smart_school.PracticePanel">
         <t t-set="session" t-value="this.state.session"/>
         <aside class="o_school_panel card" aria-label="This practice">
-            <div class="o_school_panel_items card-body d-flex flex-row flex-lg-column justify-content-around gap-3 text-center">
+            <div class="o_school_panel_items card-body d-flex flex-row flex-wrap flex-lg-column justify-content-around gap-3 text-center">
                 <div class="o_school_panel_item o_school_panel_answered">
                     <div class="o_school_panel_label">Questions answered</div>
                     <div class="o_school_panel_value" t-out="session.answered"/>
+                </div>
+                <div class="o_school_panel_item o_school_panel_skill_answers">
+                    <div class="o_school_panel_label">Answered in this skill</div>
+                    <div class="o_school_panel_value" t-out="practice.progress.answer_count"/>
+                </div>
+                <div class="o_school_panel_item o_school_panel_to_mastery">
+                    <t t-if="practice.progress.is_mastered">
+                        <div class="o_school_panel_label">This skill</div>
+                        <div class="o_school_panel_value text-success"><i class="oi" data-icon="workspace_premium" role="img" aria-hidden="true"/> <span class="fs-6">Mastered</span></div>
+                    </t>
+                    <t t-else="">
+                        <div class="o_school_panel_label">Right answers left to master it</div>
+                        <div class="o_school_panel_value" t-out="practice.progress.to_mastery"/>
+                    </t>
                 </div>
                 <div class="o_school_panel_item o_school_panel_time">
                     <div class="o_school_panel_label">Time</div>

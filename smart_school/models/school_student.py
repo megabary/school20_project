@@ -45,8 +45,17 @@ class SchoolStudent(models.Model):
     last_practice_date = fields.Date(readonly=True, copy=False)
     progress_ids = fields.One2many('school.skill.progress', 'student_id', string="Progress")
     answer_ids = fields.One2many('school.answer', 'student_id', string="Answers")
+    mastered_progress_ids = fields.One2many(
+        'school.skill.progress', 'student_id', string="Mastery Record",
+        domain=[('is_mastered', '=', True)])
     mastered_count = fields.Integer(
         string="Mastered Skills", compute='_compute_progress_counts')
+    skill_count = fields.Integer(
+        string="Skills of the Stage", compute='_compute_skills_left',
+        help="The skills of the student's stage that have questions.")
+    skills_left = fields.Integer(
+        string="Skills Left", compute='_compute_skills_left',
+        help="The skills of the student's stage not mastered yet.")
     practiced_count = fields.Integer(
         string="Practiced Skills", compute='_compute_progress_counts')
     pending_count = fields.Integer(
@@ -91,6 +100,18 @@ class SchoolStudent(models.Model):
         for student in self:
             student.practiced_count = practiced.get(student._origin, 0)
             student.mastered_count = mastered.get(student._origin, 0)
+
+    @api.depends('stage_id', 'progress_ids.is_mastered')
+    def _compute_skills_left(self):
+        for student in self:
+            if not student.id:
+                student.skill_count = student.skills_left = 0
+                continue
+            skills = student._practice_skills()
+            mastered = student.progress_ids.filtered(
+                lambda progress: progress.is_mastered and progress.skill_id in skills)
+            student.skill_count = len(skills)
+            student.skills_left = len(skills) - len(mastered)
 
     @api.constrains('class_id', 'stage_id')
     def _check_class_stage(self):

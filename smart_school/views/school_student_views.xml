@@ -38,6 +38,8 @@
                         <group>
                             <field name="practiced_count"/>
                             <field name="mastered_count"/>
+                            <field name="skill_count"/>
+                            <field name="skills_left"/>
                             <field name="last_practice_date"/>
                         </group>
                     </group>
@@ -51,7 +53,19 @@
                                     <field name="answer_count"/>
                                     <field name="accuracy"/>
                                     <field name="is_mastered"/>
+                                    <field name="mastered_date"/>
                                     <field name="last_date"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Mastery Record" name="mastery">
+                            <field name="mastered_progress_ids" readonly="1">
+                                <list default_order="mastered_date desc" no_open="1">
+                                    <field name="mastered_date"/>
+                                    <field name="subject_id"/>
+                                    <field name="skill_id"/>
+                                    <field name="smart_score" widget="progressbar"/>
+                                    <field name="answer_count"/>
                                 </list>
                             </field>
                         </page>
