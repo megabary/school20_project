@@ -32,6 +32,8 @@ class SchoolSkillProgress(models.Model):
         aggregator='avg', digits=(16, 1))
     is_mastered = fields.Boolean(string="Mastered", readonly=True, index=True)
     last_date = fields.Datetime(string="Last Practice", readonly=True)
+    mastered_date = fields.Datetime(
+        string="Mastered On", readonly=True, help="When the score first reached 100.")
 
     _student_skill_uniq = models.Constraint(
         'UNIQUE(student_id, skill_id)', "A student has one progress per skill.")
@@ -65,6 +67,36 @@ class SchoolSkillProgress(models.Model):
                 return min(100, score + won) if is_correct else max(0, score - lost)
         return score
 
+    def _right_answers_to_mastery(self):
+        """ Return the fewest right answers that bring the score to 100. """
+        self.ensure_one()
+        if self.is_mastered:
+            return 0
+        score, count = self.smart_score, 0
+        while score < 100:
+            score = self._next_score(score, True)
+            count += 1
+        return count
+
+    def _format_countdown(self):
+        self.ensure_one()
+        return {
+            'answer_count': self.answer_count,
+            'to_mastery': self._right_answers_to_mastery(),
+            'is_mastered': self.is_mastered,
+        }
+
+    @api.model
+    def _fill_mastered_dates(self):
+        """ Give their mastery date to the skills mastered before it was kept: the date of
+        the first answer that brought the score to 100, else of the last practice. """
+        for progress in self.search([('is_mastered', '=', True), ('mastered_date', '=', False)]):
+            first = self.env['school.answer'].search([
+                ('student_id', '=', progress.student_id.id),
+                ('skill_id', '=', progress.skill_id.id), ('score_after', '=', 100),
+            ], order='id', limit=1)
+            progress.mastered_date = first.create_date or progress.last_date
+
     def _replay_answers(self):
         """ Compute the score again from the student's answers on the skill, in order, as
         when one of them was accepted by the teacher. """
@@ -74,11 +106,14 @@ class SchoolSkillProgress(models.Model):
             order='id')
         score = best = correct = 0
         mastered = self.is_mastered
+        mastered_date = self.mastered_date
         for answer in answers:
             score = self._next_score(score, answer.is_correct)
             best = max(best, score)
             correct += answer.is_correct
             mastered = mastered or score == 100
+            if score == 100 and not mastered_date:
+                mastered_date = answer.create_date
             if answer.score_after != score:
                 answer.score_after = score
         self.write({
@@ -87,6 +122,7 @@ class SchoolSkillProgress(models.Model):
             'answer_count': len(answers),
             'correct_count': correct,
             'is_mastered': mastered,
+            'mastered_date': mastered_date,
         })
 
     def _register_answer(self, is_correct, duration=0):
@@ -100,4 +136,5 @@ class SchoolSkillProgress(models.Model):
             'total_duration': self.total_duration + duration,
             'is_mastered': self.is_mastered or score == 100,
             'last_date': fields.Datetime.now(),
+            'mastered_date': self.mastered_date or (score == 100 and fields.Datetime.now()),
         })

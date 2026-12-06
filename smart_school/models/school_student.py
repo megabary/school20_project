@@ -204,10 +204,7 @@ class SchoolStudent(models.Model):
     def get_practice_home(self):
         """ Return the subjects and skills of the current student's stage, with the scores. """
         student = self._get_current_student()
-        skills = self.env['school.skill'].sudo().search([
-            ('stage_id', '=', student.stage_id.id), ('question_ids', '!=', False),
-            ('subject_id.active', '=', True),
-        ])
+        skills = student._practice_skills()
         Progress = self.env['school.skill.progress'].sudo()
         progress = Progress.search([('student_id', '=', student.id)]).grouped('skill_id')
         subjects = []
@@ -250,6 +247,7 @@ class SchoolStudent(models.Model):
         return {
             'skill': {'id': skill.id, 'code': skill.code or "", 'name': skill.name},
             'smart_score': progress.smart_score,
+            'progress': progress._format_countdown(),
             'question': payload,
         }
 
@@ -301,7 +299,62 @@ class SchoolStudent(models.Model):
             'ideas': question._idea_results(answer) if question.question_type == 'explain' else [],
             'model_answer': question.model_answer or "",
             'review_state': question.question_type == 'explain' and not is_correct and 'pending',
+            'progress': progress._format_countdown(),
             'student': student._format_student(),
+        }
+
+    def _practice_skills(self):
+        """ Return the skills the student can practice: those of their stage with questions. """
+        self.ensure_one()
+        return self.env['school.skill'].sudo().search([
+            ('stage_id', '=', self.stage_id.id), ('question_ids', '!=', False),
+            ('subject_id.active', '=', True),
+        ])
+
+    @api.model
+    def get_practice_profile(self):
+        """ Return where the current student stands: mastered skills with their date, the
+        skills left in their stage and those in progress. """
+        student = self._get_current_student()
+        skills = student._practice_skills()
+        progress = self.env['school.skill.progress'].sudo().search(
+            [('student_id', '=', student.id), ('skill_id', 'in', skills.ids)])
+        mastered = progress.filtered('is_mastered')
+        mastered_skills = mastered.skill_id
+
+        def day(value):
+            return fields.Date.to_string(fields.Datetime.context_timestamp(student, value).date())
+
+        return {
+            'student': {
+                **student._format_student(),
+                'class': student.class_id.name or "",
+            },
+            'total': len(skills),
+            'mastered': len(mastered),
+            'left': len(skills) - len(mastered),
+            'subjects': [{
+                'name': subject.name,
+                'icon': subject.icon or 'school',
+                'color': subject.color,
+                'total': len(subject_skills),
+                'mastered': len(subject_skills & mastered_skills),
+            } for subject, subject_skills in skills.grouped('subject_id').items()],
+            'record': [{
+                'date': day(row.mastered_date) if row.mastered_date else "",
+                'code': row.skill_id.code or "",
+                'name': row.skill_id.name,
+                'subject': row.subject_id.name,
+            } for row in mastered.sorted(
+                lambda row: (row.mastered_date or row.last_date or fields.Datetime.now(), row.id),
+                reverse=True)],
+            'in_progress': [{
+                'code': row.skill_id.code or "",
+                'name': row.skill_id.name,
+                'score': row.smart_score,
+                'left': row._right_answers_to_mastery(),
+            } for row in (progress - mastered).filtered('answer_count').sorted(
+                lambda row: (row.last_date or fields.Datetime.now(), row.id), reverse=True)],
         }
 
     def _register_practice(self, xp):
