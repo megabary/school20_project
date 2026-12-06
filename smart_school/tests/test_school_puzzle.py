@@ -3,6 +3,8 @@ import json
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 
+from odoo.addons.smart_school.sample_content import create_puzzle_content
+
 from .common import PNG_1PX, SchoolCommon
 
 
@@ -74,3 +76,42 @@ class TestSchoolPuzzle(SchoolCommon):
         self.assertEqual([zone['label'] for zone in wrong['zone_results'] if not zone['is_correct']],
                          ["مصر", "السودان"])
         self.assertFalse(self._submit({str(egypt.id): "مصر"})['is_correct'])
+
+    # ------------------------------------------------------------
+    # SAMPLE CONTENT
+    # ------------------------------------------------------------
+
+    def test_puzzle_sample(self):
+        skill = self.env['school.skill'].search([('code', '=', 'S.4')])
+        self.assertEqual(skill.with_context(lang='ar_001').name, "دول الوطن العربي")
+        self.assertEqual(skill.stage_id, self.env.ref('smart_school.stage_grade_5'))
+        questions = skill.question_ids
+        self.assertEqual(len(questions), 5)
+        self.assertEqual(set(questions.mapped('question_type')), {'map_puzzle'})
+        self.assertEqual(set(questions.mapped('difficulty')), {'1', '2', '3'})
+        self.assertTrue(all(questions.zone_ids.mapped('piece_image')))
+        self.assertTrue(all(
+            0 <= zone.pos_x <= 100 and 0 <= zone.pos_y <= 100 and 0 < zone.piece_width <= 100
+            for zone in questions.zone_ids))
+        full = questions.filtered(lambda question: question.difficulty == '3')
+        self.assertEqual(len(full.zone_ids), 15)
+        self.assertNotIn("فلسطين", full.zone_ids.mapped('label'))
+        self.assertIn("فلسطين", questions.zone_ids.mapped('label'))
+
+    def test_relief_sample(self):
+        skill = self.env['school.skill'].search([('code', '=', 'S.5')])
+        self.assertEqual(skill.with_context(lang='ar_001').name, "تضاريس الوطن العربي")
+        types = set(skill.question_ids.mapped('question_type'))
+        self.assertTrue({'map_label', 'choice', 'explain'} <= types)
+        self.assertTrue(all(
+            0 <= zone.pos_x <= 100 and 0 <= zone.pos_y <= 100
+            for zone in skill.question_ids.zone_ids))
+        for question in skill.question_ids.filtered(lambda q: q.question_type == 'explain'):
+            with self.subTest(question=question.prompt):
+                self.assertTrue(question._check_given_answer(question.model_answer))
+                self.assertFalse(question._check_given_answer("لا أعرف"))
+
+    def test_puzzle_sample_idempotent(self):
+        count = self.env['school.question'].search_count([])
+        create_puzzle_content(self.env)
+        self.assertEqual(self.env['school.question'].search_count([]), count)

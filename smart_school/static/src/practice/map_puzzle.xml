@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="smart_school.MapPuzzle">
+        <div class="o_school_puzzle">
+            <div class="o_school_map" t-att-class="{ o_school_puzzle_targeting: this.state.selected !== null }" t-ref="this.mapRef" t-on-click="(ev) => this.onMapClick(ev)">
+                <img class="o_school_map_image" t-att-src="this.props.question.image" alt="Map" draggable="false"/>
+                <t t-foreach="this.zones()" t-as="zone" t-key="zone.id">
+                    <t t-set="piece" t-value="this.pieceOf(zone)"/>
+                    <button t-if="piece" type="button" class="o_school_puzzle_placed" t-att-class="this.placedClass(zone)"
+                            t-att-style="this.placedStyle(zone, piece)" t-att-title="piece.label" t-att-aria-label="piece.label"
+                            t-att-aria-disabled="!!this.props.result" t-on-click.stop="() => this.onPlacedClick(zone)">
+                        <img t-att-src="piece.image" alt="" draggable="false"/>
+                    </button>
+                    <t t-set="zoneResult" t-value="this.zoneResult(zone)"/>
+                    <span t-if="zoneResult" class="o_school_puzzle_label" t-att-class="zoneResult.is_correct ? 'text-success' : 'text-danger'"
+                          dir="auto" t-att-style="this.labelStyle(zone)" t-out="zoneResult.label"/>
+                </t>
+            </div>
+            <p t-if="!this.props.result" class="text-muted text-center my-2">Drag each country into its place on the map, or tap a country then tap its place.</p>
+            <div class="o_school_puzzle_tray d-flex flex-wrap justify-content-center align-items-end gap-3 my-3">
+                <button t-foreach="this.freePieces()" t-as="piece" t-key="piece.index" type="button"
+                        class="o_school_puzzle_piece btn" dir="auto"
+                        t-att-class="this.state.selected === piece.index ? 'btn-primary' : 'btn-outline-primary'"
+                        t-att-aria-pressed="this.state.selected === piece.index"
+                        t-on-pointerdown="(ev) => this.onPiecePointerDown(ev, piece)"
+                        t-on-pointermove="(ev) => this.onPiecePointerMove(ev)"
+                        t-on-pointerup="(ev) => this.onPiecePointerUp(ev, piece)"
+                        t-on-pointercancel="() => this.onPiecePointerCancel()">
+                    <img t-att-src="piece.image" t-att-style="this.trayStyle(piece)" alt="" draggable="false"/>
+                    <span class="d-block fw-bold" t-out="piece.label"/>
+                </button>
+            </div>
+            <img t-if="this.state.drag and this.state.drag.moved" class="o_school_puzzle_drag" t-att-src="this.state.drag.image" t-att-style="this.dragStyle()" alt=""/>
+            <div t-if="!this.props.result" class="text-center">
+                <button type="button" class="btn btn-primary btn-lg" t-att-disabled="!this.isComplete()" t-on-click="() => this.submit()">Check</button>
+            </div>
+        </div>
+    </t>
+</templates>

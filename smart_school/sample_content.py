@@ -7,15 +7,20 @@ the list of choices with the right one first, a boolean, or the accepted texts.
 A map labelling question is (type, difficulty, prompt, spots, explanation, extra names), a
 spot being (name, longitude, latitude) on the blank map of the Arab world. An explained
 question is (type, difficulty, prompt, model answer, ideas), an idea being (name, keywords).
+A country puzzle is (type, difficulty, prompt, puzzle key, explanation), the key naming a
+puzzle of data/puzzle/puzzles.json, drawn by tools/make_arab_puzzles.py.
 """
+import json
+
 from odoo.tools.binary import BinaryBytes
 from odoo.tools.misc import file_open
 
-C, TF, IN, MAP, EX = 'choice', 'true_false', 'input', 'map_label', 'explain'
+C, TF, IN, MAP, EX, PUZZLE = 'choice', 'true_false', 'input', 'map_label', 'explain', 'map_puzzle'
 
 # the area drawn by tools/make_arab_world_map.py: longitude min, max, latitude min, max
 MAP_BOUNDS = (-18, 60, -5, 40)
 MAP_IMAGE = 'smart_school/data/arab_world_map.png'
+PUZZLE_DIR = 'smart_school/data/puzzle'
 
 
 def _counting():
@@ -237,6 +242,105 @@ EXPLAIN_SKILLS = [
 ]
 
 
+PUZZLE_SKILLS = [
+    ('subject_social', 'stage_grade_5', "S.4", "Countries of the Arab world", "دول الوطن العربي", [
+        (PUZZLE, 1, "ضع كل دولة من دول المغرب العربي في مكانها على الخريطة", 'maghreb',
+         "دول المغرب العربي في شمال غرب إفريقيا: المغرب والجزائر وتونس وليبيا وموريتانيا."),
+        (PUZZLE, 1, "ضع كل دولة من دول الشام والعراق في مكانها على الخريطة", 'levant',
+         "تطل لبنان وسوريا وفلسطين على البحر المتوسط، والأردن والعراق شرقها."),
+        (PUZZLE, 2, "ضع كل دولة من دول وادي النيل والقرن الإفريقي في مكانها", 'nile',
+         "يجري النيل في مصر والسودان، وتقع الصومال وجيبوتي في القرن الإفريقي، وجزر القمر في "
+         "المحيط الهندي."),
+        (PUZZLE, 2, "ضع كل دولة من دول شبه الجزيرة العربية في مكانها على الخريطة", 'peninsula',
+         "السعودية أكبر دول شبه الجزيرة العربية، والبحرين جزيرة في الخليج العربي."),
+        (PUZZLE, 3, "أكمل خريطة الوطن العربي: ضع كل دولة في مكانها", 'full',
+         "يمتد الوطن العربي من المحيط الأطلسي غرباً إلى الخليج العربي شرقاً."),
+    ]),
+    ('subject_social', 'stage_grade_5', "S.5", "Relief of the Arab world", "تضاريس الوطن العربي", [
+        (MAP, 1, "ضع اسم كل هضبة في مكانها على خريطة الوطن العربي", [
+            ("هضبة إفريقيا الشمالية", 8, 28), ("هضبة نجد", 44.5, 24.5),
+            ("هضبة حضرموت", 49, 15.5), ("هضبة بادية الشام", 39, 33),
+        ], "الهضاب أكثر مظاهر السطح انتشاراً في الوطن العربي، وأكبرها هضبة إفريقيا الشمالية.",
+         ""),
+        (MAP, 2, "ضع اسم كل سهل أو مرتفع في مكانه على الخريطة", [
+            ("سهول نهر النيل", 32.6, 25.7), ("سهول دجلة والفرات", 45, 32.5),
+            ("جبال طوروس", 35, 37.6), ("مرتفعات اليمن", 44, 15),
+        ], "كوّنت الأنهار السهول الفيضية في مصر والسودان والعراق، وترتفع جبال اليمن في جنوب "
+           "غرب شبه الجزيرة العربية.", ""),
+        (MAP, 3, "ضع اسم كل واحة أو وادٍ أو جبل في مكانه على الخريطة", [
+            ("واحة سيوة", 25.5, 29.2), ("واحة عين صالح", 2.5, 27.2),
+            ("وادي العلاقي", 33.5, 22.5), ("وادي الدواسر", 45.5, 20.5),
+            ("جبال أطلس", -5.5, 32),
+        ], "سيوة واحة في صحراء مصر الغربية، وعين صالح في صحراء الجزائر، والعلاقي وادٍ جاف "
+           "في جنوب مصر، والدواسر في السعودية.", "جبال الألب"),
+        (C, 1, "أكثر مظاهر السطح انتشاراً في الوطن العربي:", ["الهضاب", "الجبال", "السهول"],
+         "تغطي الهضاب معظم مساحة الوطن العربي."),
+        (C, 1, "أرض منخفضة وسط الصحراء، فيها مياه جوفية يعيش حولها الناس:",
+         ["الواحة", "الكثبان الرملية", "الوادي الجاف"],
+         "الواحة أرض منخفضة يصل إليها الماء الجوفي فيزرعها السكان."),
+        (TF, 1, "تقع هضبة نجد في وسط شبه الجزيرة العربية.", True,
+         "نعم، هضبة نجد في الوسط، وبادية الشام في الشمال، وحضرموت في الجنوب."),
+        (C, 2, "ما المصطلح: نحت الصخور ونقلها وإرسابها بفعل المياه؟",
+         ["التعرية المائية", "التعرية الهوائية", "الحركات الالتوائية"],
+         "التعرية المائية تقوم بها المياه، والهوائية تقوم بها الرياح."),
+        (C, 2, "ما المصطلح: نحت الصخور ونقلها وإرسابها بفعل الرياح؟",
+         ["التعرية الهوائية", "التعرية المائية", "الحركات الانكسارية"],
+         "الرياح تنحت الصخور وتنقل الرمال، فتكوّن الكثبان الرملية."),
+        (C, 2, "مجرى كانت تملؤه المياه قديماً ثم جفّ:", ["الوادي الجاف", "النهر", "المضيق"],
+         "مثل وادي العلاقي في مصر ووادي الدواسر في السعودية."),
+        (TF, 2, "نشأت جبال أطلس بفعل الحركات الانكسارية.", False,
+         "جبال أطلس التوائية، أما جبال البحر الأحمر فانكسارية."),
+        (C, 3, "سهول كوّنتها الأنهار بما ترسبه من طمي:",
+         ["السهول الفيضية", "السهول الساحلية", "السهول الصحراوية"],
+         "مثل سهول النيل في مصر والسودان، ودجلة والفرات في العراق."),
+        (C, 3, "أكبر هضاب الوطن العربي مساحة:",
+         ["هضبة إفريقيا الشمالية", "هضبة نجد", "هضبة حضرموت"],
+         "تمتد من البحر الأحمر شرقاً إلى المحيط الأطلسي غرباً."),
+        (IN, 3, "اكتب المصطلح: تجمعات من الرمال الخفيفة كوّنتها الرياح",
+         "كثبان رملية|الكثبان الرملية|كثبان|الكثبان",
+         "الكثبان الرملية تنتشر في الصحاري، مثل بحر الرمال العظيم بين مصر وليبيا."),
+        (EX, 1, "بمَ تفسّر: قيام الزراعة في الواحات؟",
+         "لوجود المياه الجوفية التي يروي بها السكان أرضهم.",
+         [("وجود المياه الجوفية", "جوفي|ابار|بئر|عيون|مياه|ماء")]),
+        (EX, 2, "علّل: أهمية الأودية الجافة.",
+         "لأنها تُستخدم طرقاً للنقل والمواصلات، ويُستخرج منها الماء الجوفي.",
+         [("طرق للنقل", "طرق|طريق|نقل|مواصلات"), ("استخراج المياه الجوفية", "جوفي|مياه|ماء|ابار|بئر")]),
+        (EX, 2, "علّل: أهمية السهول الفيضية في الوطن العربي.",
+         "لأن تربتها خصبة من رواسب الأنهار، فتصلح للزراعة ويتركز فيها السكان.",
+         [("خصوبة التربة", "خصب|خصوب|تربه|طمي|رواسب"), ("الزراعة وتركز السكان", "زراع|سكان|يتركز|تركز")]),
+        (EX, 3, "ما النتائج المترتبة على حدوث الحركات الالتوائية في الوطن العربي؟",
+         "نشأت الجبال الالتوائية، مثل جبال أطلس.",
+         [("نشأة جبال", "جبال|جبل"), ("مثال: جبال أطلس", "اطلس|طوروس|زاجروس")]),
+        (EX, 3, "ما النتائج المترتبة على حدوث الحركات الانكسارية في الوطن العربي؟",
+         "نشأت الجبال الانكسارية، مثل سلاسل جبال البحر الأحمر.",
+         [("نشأة جبال", "جبال|جبل"), ("مثال: جبال البحر الأحمر", "الاحمر")]),
+    ]),
+]
+
+
+def _puzzle_question_vals(difficulty, prompt, key, explanation):
+    with file_open(f'{PUZZLE_DIR}/puzzles.json') as file:
+        puzzle = json.load(file)[key]
+
+    def read(name):
+        with file_open(f'{PUZZLE_DIR}/{name}', 'rb') as file:
+            return BinaryBytes(file.read())
+
+    return {
+        'question_type': PUZZLE,
+        'difficulty': str(difficulty),
+        'prompt': prompt,
+        'explanation': explanation,
+        'image': read(puzzle['map']),
+        'zone_ids': [
+            (0, 0, {'label': piece['label'], 'sequence': index, 'pos_x': piece['x'],
+                    'pos_y': piece['y'], 'piece_width': piece['width'],
+                    'piece_image': read(piece['file'])})
+            for index, piece in enumerate(puzzle['pieces'])
+        ],
+    }
+
+
 def _explain_question_vals(difficulty, prompt, model_answer, ideas):
     return {
         'question_type': EX,
@@ -300,6 +404,8 @@ def _create_skills(env, skills, first_sequence=0):
                 question_vals.append(_map_question_vals(*question, image))
             elif question_type == EX:
                 question_vals.append(_explain_question_vals(*question))
+            elif question_type == PUZZLE:
+                question_vals.append(_puzzle_question_vals(*question))
             else:
                 question_vals.append(_question_vals(question_type, *question))
         skill = Skill.create({
@@ -327,7 +433,16 @@ def create_explain_content(env):
     _create_skills(env, EXPLAIN_SKILLS, first_sequence=len(SKILLS) + len(SOCIAL_SKILLS))
 
 
+def create_puzzle_content(env):
+    """ Create the country puzzles and the relief lesson, added in 1.4.0, unless they exist. """
+    if env['school.skill'].with_context(active_test=False).search_count([('code', '=', 'S.4')]):
+        return
+    _create_skills(env, PUZZLE_SKILLS, first_sequence=len(SKILLS) + len(SOCIAL_SKILLS)
+                   + len(EXPLAIN_SKILLS))
+
+
 def create_sample_content(env):
     _create_skills(env, SKILLS)
     create_social_studies_content(env)
     create_explain_content(env)
+    create_puzzle_content(env)

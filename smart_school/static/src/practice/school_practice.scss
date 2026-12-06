@@ -203,3 +203,72 @@
     /*rtl:ignore*/
     transform: translate(-50%, -50%);
 }
+
+.o_school_puzzle {
+    container-type: inline-size;
+}
+
+.o_school_puzzle_targeting {
+    cursor: crosshair;
+}
+
+.o_school_puzzle_placed {
+    position: absolute;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    /*rtl:ignore*/
+    transform: translate(-50%, -50%);
+
+    img {
+        display: block;
+        width: 100%;
+        filter: drop-shadow(0 1px 2px rgba($black, 0.4));
+    }
+
+    &.o_school_puzzle_right img {
+        filter: drop-shadow(0 0 3px $success) drop-shadow(0 0 2px $success);
+    }
+
+    &.o_school_puzzle_wrong img {
+        opacity: 0.75;
+        filter: drop-shadow(0 0 3px $danger) drop-shadow(0 0 2px $danger);
+    }
+}
+
+.o_school_puzzle_label {
+    position: absolute;
+    padding: 0.1rem 0.4rem;
+    border-radius: $border-radius;
+    background-color: rgba($white, 0.9);
+    font-weight: bold;
+    white-space: nowrap;
+    pointer-events: none;
+    /*rtl:ignore*/
+    transform: translate(-50%, -50%);
+}
+
+.o_school_puzzle_piece {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    touch-action: none;
+
+    img {
+        display: block;
+        min-width: 0.75rem;
+        margin: 0 auto 0.25rem;
+        pointer-events: none;
+    }
+}
+
+.o_school_puzzle_drag {
+    position: fixed;
+    z-index: $zindex-tooltip;
+    min-width: 0.75rem;
+    pointer-events: none;
+    opacity: 0.85;
+    /*rtl:ignore*/
+    transform: translate(-50%, -50%);
+}

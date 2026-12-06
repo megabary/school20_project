@@ -133,7 +133,7 @@
                     </button>
                     <p class="o_school_prompt mb-0 flex-fill" dir="auto" t-out="question.prompt"/>
                 </div>
-                <img t-if="question.image and question.type !== 'map_label'" class="o_school_question_image img-fluid mb-4" t-att-src="question.image" alt="Question image"/>
+                <img t-if="question.image and question.type !== 'map_label' and question.type !== 'map_puzzle'" class="o_school_question_image img-fluid mb-4" t-att-src="question.image" alt="Question image"/>
                 <div t-if="question.type === 'choice'" class="o_school_answers d-grid gap-2" t-att-class="{ o_school_answers_done: result }">
                     <div t-foreach="question.choices" t-as="choice" t-key="choice.id" class="d-flex gap-2">
                         <button type="button" class="o_school_answer btn btn-lg flex-fill" dir="auto" t-att-class="this.choiceClass(choice)" t-att-aria-disabled="!!result" t-on-click="() => this.answer(choice.id)" t-out="choice.text"/>
@@ -147,6 +147,7 @@
                     <button type="button" class="o_school_answer btn btn-lg flex-fill" t-att-class="this.booleanClass(false)" t-att-aria-disabled="!!result" t-on-click="() => this.answer(false)">False</button>
                 </div>
                 <SchoolMapLabel t-elif="question.type === 'map_label'" t-key="question.id" question="question" result="result || undefined" onSubmit="(answer) => this.answer(answer)" onRead="(text) => this.readCard(text)"/>
+                <SchoolMapPuzzle t-elif="question.type === 'map_puzzle'" t-key="question.id" question="question" result="result || undefined" onSubmit="(answer) => this.answer(answer)" onRead="(text) => this.readCard(text)"/>
                 <form t-elif="question.type === 'explain'" class="o_school_answers d-grid gap-2" t-on-submit.prevent="() => this.submitText()">
                     <textarea dir="auto" rows="4" class="o_school_explain form-control form-control-lg" aria-label="Your answer" placeholder="Write your answer: because…" t-att-value="this.state.answerText" t-att-disabled="!!result" t-on-input="(ev) => (this.state.answerText = ev.target.value)"/>
                     <button type="submit" class="btn btn-primary btn-lg" t-att-disabled="!!result or !this.state.answerText.trim()">Check</button>
@@ -177,7 +178,7 @@
                             <i class="oi" data-icon="hourglass_top" role="img" aria-hidden="true"/> Your teacher will read your answer: if its meaning is right, you get your 10 points.
                         </p>
                     </t>
-                    <p t-if="!result.is_correct and question.type !== 'map_label' and question.type !== 'explain'" class="mb-1">The right answer: <strong dir="auto" t-out="result.correct_answer"/></p>
+                    <p t-if="!result.is_correct and question.type !== 'map_label' and question.type !== 'map_puzzle' and question.type !== 'explain'" class="mb-1">The right answer: <strong dir="auto" t-out="result.correct_answer"/></p>
                     <p t-if="result.explanation" class="mb-3" dir="auto">
                         <button t-if="this.canSpeak(result.explanation)" type="button" class="o_school_listen btn btn-sm btn-light me-1" title="Listen" aria-label="Listen" t-on-click="() => this.read(result.explanation)">
                             <i class="oi" data-icon="volume_up" role="img" aria-hidden="true"/>

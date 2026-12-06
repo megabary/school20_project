@@ -6,6 +6,7 @@ import { useService } from "@web/core/utils/hooks";
 import { Layout } from "@web/search/layout";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { SchoolMapLabel } from "./map_label";
+import { SchoolMapPuzzle } from "./map_puzzle";
 import { canSpeak, loadVoices, playEffect, speak, stopSpeaking } from "./school_speech";
 
 const SETTINGS_KEY = "smart_school.sound";
@@ -13,7 +14,7 @@ const SUBJECT_COLORS = ["#2e7d32", "#c62828", "#ef6c00", "#f9a825", "#1565c0", "
 
 export class SchoolPractice extends Component {
     static template = "smart_school.Practice";
-    static components = { Layout, SchoolMapLabel };
+    static components = { Layout, SchoolMapLabel, SchoolMapPuzzle };
 
     props = useProps(standardActionServiceProps);
 
