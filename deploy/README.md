@@ -34,3 +34,30 @@ password later from Odoo itself.
 
 Two named volumes: `school-db` (PostgreSQL) and `school-data` (Odoo filestore
 and sessions). Removing the stack with its volumes deletes the school data.
+
+## Moving an existing database
+
+To move a local database (e.g. `school20`) with its files to the server:
+
+1. On the development machine, from the workspace:
+   `ai_school_project/tools/export_for_server.sh school20`
+   It writes `~/odoo20_backups/school20_transfer_<date>.zip` (database + filestore).
+2. Copy the zip to the server host, then into the Odoo container's data
+   volume, named after `ODOO_DB`:
+   ```bash
+   scp ~/odoo20_backups/school20_transfer_<date>.zip user@server:/tmp/school20.zip
+   # on the server (find the container name with: docker ps)
+   docker exec <odoo-container> mkdir -p /var/lib/odoo/restore
+   docker cp /tmp/school20.zip <odoo-container>:/var/lib/odoo/restore/school20.zip
+   rm /tmp/school20.zip
+   ```
+3. If the stack already created an empty database, set the stack variable
+   `ODOO_RESTORE_REPLACE=yes` (this deletes the server's database).
+4. Restart the `odoo` container. On start it restores the zip, renames it to
+   `school20.restored-<date>.zip`, sets the `admin` password to
+   `ODOO_ADMIN_PASSWORD`, upgrades `smart_school` and serves.
+5. Set `ODOO_RESTORE_REPLACE` back to `no`, and delete the restored zip:
+   `docker exec <odoo-container> rm /var/lib/odoo/restore/school20.restored-*.zip`
+
+Other users keep the passwords they had locally: change any test passwords
+before the server is public.
