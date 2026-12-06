@@ -1,0 +1,291 @@
+{
+ "maghreb": {
+  "name": "المغرب العربي",
+  "map": "maghreb.png",
+  "pieces": [
+   {
+    "label": "المغرب",
+    "file": "maghreb_mar.png",
+    "x": 24.76,
+    "y": 27.33,
+    "width": 27.9
+   },
+   {
+    "label": "الجزائر",
+    "file": "maghreb_dza.png",
+    "x": 44.65,
+    "y": 42.69,
+    "width": 47.36
+   },
+   {
+    "label": "تونس",
+    "file": "maghreb_tun.png",
+    "x": 62.55,
+    "y": 19.26,
+    "width": 9.6
+   },
+   {
+    "label": "ليبيا",
+    "file": "maghreb_lby.png",
+    "x": 80.06,
+    "y": 49.63,
+    "width": 36.43
+   },
+   {
+    "label": "موريتانيا",
+    "file": "maghreb_mrt.png",
+    "x": 16.05,
+    "y": 71.36,
+    "width": 28.26
+   }
+  ]
+ },
+ "nile": {
+  "name": "وادي النيل والقرن الإفريقي",
+  "map": "nile.png",
+  "pieces": [
+   {
+    "label": "مصر",
+    "file": "nile_egy.png",
+    "x": 31.08,
+    "y": 16.0,
+    "width": 39.1
+   },
+   {
+    "label": "السودان",
+    "file": "nile_sdn.png",
+    "x": 29.28,
+    "y": 48.08,
+    "width": 53.77
+   },
+   {
+    "label": "الصومال",
+    "file": "nile_som.png",
+    "x": 79.94,
+    "y": 77.07,
+    "width": 33.6
+   },
+   {
+    "label": "جيبوتي",
+    "file": "nile_dji.png",
+    "x": 68.54,
+    "y": 58.24,
+    "width": 5.73
+   },
+   {
+    "label": "جزر القمر",
+    "file": "nile_com.png",
+    "x": 91.45,
+    "y": 93.8,
+    "width": 11.87
+   }
+  ]
+ },
+ "levant": {
+  "name": "الشام والعراق",
+  "map": "levant.png",
+  "pieces": [
+   {
+    "label": "لبنان",
+    "file": "levant_lbn.png",
+    "x": 17.25,
+    "y": 43.4,
+    "width": 9.38
+   },
+   {
+    "label": "سوريا",
+    "file": "levant_syr.png",
+    "x": 36.74,
+    "y": 33.62,
+    "width": 40.4
+   },
+   {
+    "label": "فلسطين",
+    "file": "levant_pse.png",
+    "x": 12.39,
+    "y": 68.98,
+    "width": 10.64
+   },
+   {
+    "label": "الأردن",
+    "file": "levant_jor.png",
+    "x": 24.98,
+    "y": 70.73,
+    "width": 26.73
+   },
+   {
+    "label": "العراق",
+    "file": "levant_irq.png",
+    "x": 64.6,
+    "y": 50.33,
+    "width": 59.67
+   }
+  ]
+ },
+ "peninsula": {
+  "name": "شبه الجزيرة العربية",
+  "map": "peninsula.png",
+  "pieces": [
+   {
+    "label": "السعودية",
+    "file": "peninsula_sau.png",
+    "x": 41.99,
+    "y": 39.3,
+    "width": 79.75
+   },
+   {
+    "label": "الكويت",
+    "file": "peninsula_kwt.png",
+    "x": 50.9,
+    "y": 15.16,
+    "width": 7.65
+   },
+   {
+    "label": "البحرين",
+    "file": "peninsula_bhr.png",
+    "x": 62.4,
+    "y": 30.82,
+    "width": 1.04
+   },
+   {
+    "label": "قطر",
+    "file": "peninsula_qat.png",
+    "x": 64.84,
+    "y": 34.0,
+    "width": 3.65
+   },
+   {
+    "label": "الإمارات",
+    "file": "peninsula_are.png",
+    "x": 75.39,
+    "y": 38.82,
+    "width": 18.62
+   },
+   {
+    "label": "عُمان",
+    "file": "peninsula_omn.png",
+    "x": 82.68,
+    "y": 52.36,
+    "width": 30.08
+   },
+   {
+    "label": "اليمن",
+    "file": "peninsula_yem.png",
+    "x": 54.83,
+    "y": 80.19,
+    "width": 45.54
+   }
+  ]
+ },
+ "full": {
+  "name": "الوطن العربي",
+  "map": "full.png",
+  "pieces": [
+   {
+    "label": "المغرب",
+    "file": "full_mar.png",
+    "x": 13.96,
+    "y": 18.17,
+    "width": 15.89
+   },
+   {
+    "label": "الجزائر",
+    "file": "full_dza.png",
+    "x": 25.18,
+    "y": 26.58,
+    "width": 26.92
+   },
+   {
+    "label": "تونس",
+    "file": "full_tun.png",
+    "x": 35.29,
+    "y": 13.81,
+    "width": 5.6
+   },
+   {
+    "label": "ليبيا",
+    "file": "full_lby.png",
+    "x": 45.17,
+    "y": 30.37,
+    "width": 20.74
+   },
+   {
+    "label": "موريتانيا",
+    "file": "full_mrt.png",
+    "x": 9.03,
+    "y": 42.19,
+    "width": 16.11
+   },
+   {
+    "label": "مصر",
+    "file": "full_egy.png",
+    "x": 62.55,
+    "y": 29.29,
+    "width": 16.05
+   },
+   {
+    "label": "السودان",
+    "file": "full_sdn.png",
+    "x": 61.82,
+    "y": 54.6,
+    "width": 21.94
+   },
+   {
+    "label": "الصومال",
+    "file": "full_som.png",
+    "x": 82.28,
+    "y": 77.46,
+    "width": 13.77
+   },
+   {
+    "label": "سوريا",
+    "file": "full_syr.png",
+    "x": 73.16,
+    "y": 11.55,
+    "width": 8.89
+   },
+   {
+    "label": "الأردن",
+    "file": "full_jor.png",
+    "x": 70.67,
+    "y": 19.39,
+    "width": 5.99
+   },
+   {
+    "label": "العراق",
+    "file": "full_irq.png",
+    "x": 79.05,
+    "y": 15.08,
+    "width": 12.92
+   },
+   {
+    "label": "السعودية",
+    "file": "full_sau.png",
+    "x": 80.94,
+    "y": 35.0,
+    "width": 27.38
+   },
+   {
+    "label": "الإمارات",
+    "file": "full_are.png",
+    "x": 92.27,
+    "y": 34.79,
+    "width": 6.61
+   },
+   {
+    "label": "عُمان",
+    "file": "full_omn.png",
+    "x": 94.76,
+    "y": 41.11,
+    "width": 10.48
+   },
+   {
+    "label": "اليمن",
+    "file": "full_yem.png",
+    "x": 85.29,
+    "y": 54.09,
+    "width": 15.76
+   }
+  ]
+ }
+}
