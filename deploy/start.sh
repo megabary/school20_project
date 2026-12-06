@@ -43,7 +43,8 @@ fi
 
 wait-for-psql.py --timeout=60
 
-db_exists=$(python3 - <<'PY'
+db_exists() {
+    python3 - <<'PY'
 import os
 import psycopg2
 conn = psycopg2.connect(host=os.environ['DB_HOST'], port=os.environ['DB_PORT'],
@@ -54,19 +55,47 @@ with conn, conn.cursor() as cr:
     print('yes' if cr.fetchone() else 'no')
 conn.close()
 PY
-)
+}
 
-if [[ "$db_exists" == "no" ]]; then
-    : "${ODOO_ADMIN_PASSWORD:?Set ODOO_ADMIN_PASSWORD to create the database}"
-    echo "Creating database ${ODOO_DB} with smart_school..."
-    odoo -d "$ODOO_DB" -i smart_school --load-language "$ODOO_LANG" --stop-after-init
-    # A new database's admin password is "admin": replace it at once.
+set_admin_password() {
+    : "${ODOO_ADMIN_PASSWORD:?Set ODOO_ADMIN_PASSWORD}"
     odoo shell -d "$ODOO_DB" --no-http <<'PY'
 import os
 admin = env.ref('base.user_admin')
-admin.write({'password': os.environ['ODOO_ADMIN_PASSWORD'], 'lang': os.environ['ODOO_LANG']})
+vals = {'password': os.environ['ODOO_ADMIN_PASSWORD']}
+if os.environ.get('SET_ADMIN_LANG'):
+    vals['lang'] = os.environ['ODOO_LANG']
+admin.write(vals)
 env.cr.commit()
 PY
+}
+
+# Restore a dump made by tools/export_for_server.sh, if one was copied to
+# /var/lib/odoo/restore/<ODOO_DB>.zip. An existing database is replaced only
+# when ODOO_RESTORE_REPLACE=yes.
+restore_dir=/var/lib/odoo/restore
+mkdir -p "$restore_dir"
+restore_file="$restore_dir/${ODOO_DB}.zip"
+if [[ -f "$restore_file" ]]; then
+    if [[ "$(db_exists)" == "yes" && "${ODOO_RESTORE_REPLACE:-}" != "yes" ]]; then
+        echo "WARNING: $restore_file found but database ${ODOO_DB} exists;" \
+             "set ODOO_RESTORE_REPLACE=yes to replace it. Skipping restore." >&2
+    else
+        echo "Restoring ${ODOO_DB} from $restore_file..."
+        odoo db -c "$ODOO_RC" load --force --move "$ODOO_DB" "$restore_file"
+        mv "$restore_file" "$restore_dir/${ODOO_DB}.restored-$(date +%Y%m%d_%H%M%S).zip"
+        # The local admin password must not reach a public server.
+        set_admin_password
+        echo "Restore done."
+    fi
+fi
+
+if [[ "$(db_exists)" == "no" ]]; then
+    echo "Creating database ${ODOO_DB} with smart_school..."
+    : "${ODOO_ADMIN_PASSWORD:?Set ODOO_ADMIN_PASSWORD to create the database}"
+    odoo -d "$ODOO_DB" -i smart_school --load-language "$ODOO_LANG" --stop-after-init
+    # A new database's admin password is "admin": replace it at once.
+    SET_ADMIN_LANG=1 set_admin_password
 fi
 
 # Upgrade the module to the code in this image, then serve.
