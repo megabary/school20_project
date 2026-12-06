@@ -6,14 +6,22 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 03:01+0000\n"
-"PO-Revision-Date: 2026-12-06 03:01+0000\n"
+"POT-Creation-Date: 2026-12-06 03:21+0000\n"
+"PO-Revision-Date: 2026-12-06 03:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.js:0
+msgid ""
+"%(count)s steps were wrong on the first try. To count, every step must be "
+"right the first time."
+msgstr ""
 
 #. module: smart_school
 #. odoo-python
@@ -201,10 +209,17 @@ msgstr ""
 
 #. module: smart_school
 #. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.xml:0
 #: code:addons/smart_school/static/src/practice/map_label.xml:0
 #: code:addons/smart_school/static/src/practice/map_puzzle.xml:0
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Check"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.xml:0
+msgid "Check step"
 msgstr ""
 
 #. module: smart_school
@@ -615,6 +630,18 @@ msgid "Hello,"
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.xml:0
+msgid "Hint"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.js:0
+msgid "How many times does %(divisor)s go into %(partial)s?"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_answer__id
 #: model:ir.model.fields,field_description:smart_school.field_school_class__id
 #: model:ir.model.fields,field_description:smart_school.field_school_question__id
@@ -912,6 +939,12 @@ msgid ""
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.js:0
+msgid "Multiply %(digit)s × %(divisor)s"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__my_activity_date_deadline
 #: model:ir.model.fields,field_description:smart_school.field_school_student__my_activity_date_deadline
 msgid "My Activity Deadline"
@@ -1025,6 +1058,12 @@ msgstr ""
 
 #. module: smart_school
 #. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.xml:0
+msgid "Not quite: try again."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.js:0
 msgid "Not started"
 msgstr ""
@@ -1071,6 +1110,14 @@ msgstr ""
 #: model:ir.model.fields,help:smart_school.field_school_skill__message_has_error_counter
 #: model:ir.model.fields,help:smart_school.field_school_student__message_has_error_counter
 msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.js:0
+msgid ""
+"One step was wrong on the first try. To count, every step must be right the "
+"first time."
 msgstr ""
 
 #. module: smart_school
@@ -1543,6 +1590,12 @@ msgid "Subjects"
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.js:0
+msgid "Subtract %(product)s from %(partial)s"
+msgstr ""
+
+#. module: smart_school
 #: model:res.groups,name:smart_school.school_group_teacher
 msgid "Teacher"
 msgstr ""
@@ -1593,6 +1646,14 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.js:0
 msgid "The practice could not be loaded."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.js:0
+msgid ""
+"The remainder is what is left after the last subtraction: it is smaller than"
+" %(divisor)s."
 msgstr ""
 
 #. module: smart_school
@@ -1767,6 +1828,30 @@ msgstr ""
 msgid ""
 "Words that show the idea, separated by |: one of them in the answer is "
 "enough. Prefer the root of the word: «مطر» also finds «الأمطار»."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.js:0
+msgid "Write the difference"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.js:0
+msgid "Write the next digit of the quotient"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.js:0
+msgid "Write the product"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/long_division.js:0
+msgid "Write the remainder"
 msgstr ""
 
 #. module: smart_school

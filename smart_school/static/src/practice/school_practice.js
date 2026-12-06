@@ -6,6 +6,7 @@ import { Mutex } from "@web/core/utils/concurrency";
 import { useService } from "@web/core/utils/hooks";
 import { Layout } from "@web/search/layout";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+import { SchoolLongDivision } from "./long_division";
 import { SchoolMapLabel } from "./map_label";
 import { SchoolMapPuzzle } from "./map_puzzle";
 import { canSpeak, loadVoices, playEffect, speak, stopSpeaking } from "./school_speech";
@@ -15,7 +16,7 @@ const SUBJECT_COLORS = ["#2e7d32", "#c62828", "#ef6c00", "#f9a825", "#1565c0", "
 
 export class SchoolPractice extends Component {
     static template = "smart_school.Practice";
-    static components = { Layout, SchoolMapLabel, SchoolMapPuzzle };
+    static components = { Layout, SchoolLongDivision, SchoolMapLabel, SchoolMapPuzzle };
 
     props = useProps(standardActionServiceProps);
 
@@ -184,6 +185,14 @@ export class SchoolPractice extends Component {
             this.state.practice.progress = result.progress;
             this.state.home.student = result.student;
         });
+    }
+
+    checkDivisionStep(index, values) {
+        return this.orm.call("school.student", "check_division_step", [
+            this.state.practice.question.id,
+            index,
+            values,
+        ]);
     }
 
     submitText() {

@@ -268,3 +268,103 @@
     /*rtl:ignore*/
     transform: translate(-50%, -50%);
 }
+
+// long division, laid out as in the exercise book
+.o_school_division_paper {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+.o_school_division_grid {
+    display: grid;
+    grid-auto-rows: 1.6em;
+    row-gap: 0.15em;
+    padding: 0.5em 1em;
+    font-family: $font-family-monospace;
+    font-size: 2rem;
+    line-height: 1.6em;
+}
+
+.o_school_division_cell {
+    position: relative;
+    text-align: center;
+}
+
+.o_school_division_quotient {
+    color: $primary;
+    font-weight: bold;
+}
+
+.o_school_division_divisor {
+    padding-inline-end: 0.3em;
+    border-inline-end: 3px solid $body-color;
+    /*rtl:ignore*/
+    border-bottom-right-radius: 0.6em;
+    font-weight: bold;
+}
+
+.o_school_division_dividend {
+    border-top: 3px solid $body-color;
+}
+
+.o_school_division_product {
+    border-bottom: 2px solid $body-color;
+}
+
+.o_school_division_minus::before {
+    content: "−";
+    position: absolute;
+    /*rtl:ignore*/
+    left: -0.7em;
+    color: $text-muted;
+}
+
+.o_school_division_found {
+    animation: o_school_division_found 0.8s ease-out;
+}
+
+.o_school_division_faded {
+    opacity: 0.35;
+}
+
+.o_school_division_drop {
+    color: $info;
+    animation: o_school_division_drop 0.7s ease-out;
+}
+
+.o_school_division_input {
+    position: relative;
+    height: 1.6em;
+    padding: 0 0.15em;
+    font-family: inherit;
+    font-size: inherit;
+    /*rtl:ignore*/
+    text-align: right;
+    letter-spacing: 0.15em;
+    border: 2px dashed $primary;
+    overflow: visible;
+
+    &.is-invalid {
+        padding-inline-end: 0.15em;
+        background-image: none;
+    }
+}
+
+.o_school_division_remainder {
+    max-width: 8rem;
+    font-family: $font-family-monospace;
+}
+
+@keyframes o_school_division_drop {
+    from {
+        opacity: 0;
+        transform: translateY(-3em);
+    }
+}
+
+@keyframes o_school_division_found {
+    from {
+        background-color: rgba($success, 0.4);
+    }
+}
