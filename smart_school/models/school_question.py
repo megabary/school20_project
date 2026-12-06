@@ -22,6 +22,7 @@ def normalize_answer(text):
 
 
 MAP_TYPES = ('map_label', 'map_puzzle')
+MAX_DIVIDEND = 9_999_999
 
 class SchoolQuestion(models.Model):
     _name = 'school.question'
@@ -41,6 +42,7 @@ class SchoolQuestion(models.Model):
         ('map_label', "Map Labelling"),
         ('map_puzzle', "Country Puzzle"),
         ('explain', "Explained Answer"),
+        ('long_division', "Long Division"),
     ], string="Type", required=True, default='choice')
     prompt = fields.Text(string="Question", required=True)
     image = fields.Image(max_width=1024, max_height=1024)
@@ -60,6 +62,8 @@ class SchoolQuestion(models.Model):
         help="Names given to the student that belong to no spot, separated by |.")
     model_answer = fields.Text(help="Shown to the student after they answered.")
     idea_ids = fields.One2many('school.question.idea', 'question_id', string="Ideas")
+    dividend = fields.Integer(help="For a long division: the number divided.")
+    divisor = fields.Integer(help="For a long division: the number it is divided by, 1 to 999.")
     correct_bool = fields.Boolean(string="The Statement is True")
     answer_text = fields.Char(
         string="Accepted Answers",
@@ -67,6 +71,15 @@ class SchoolQuestion(models.Model):
              "ignores the case, the Arabic diacritics and the forms of alef.")
     explanation = fields.Text(help="Shown to the student after the answer.")
     active = fields.Boolean(default=True)
+
+    @api.constrains('question_type', 'dividend', 'divisor')
+    def _check_division(self):
+        for question in self.filtered(lambda q: q.question_type == 'long_division'):
+            if not (1 <= question.divisor <= 999
+                    and question.divisor <= question.dividend <= MAX_DIVIDEND):
+                raise ValidationError(self.env._(
+                    "Long division \"%s\" needs a divisor from 1 to 999 and a dividend from "
+                    "the divisor to 9,999,999.", question.prompt))
 
     @api.constrains('question_type', 'choice_ids', 'answer_text', 'zone_ids', 'image',
                     'model_answer', 'idea_ids')
@@ -145,7 +158,66 @@ class SchoolQuestion(models.Model):
         if self.question_type in MAP_TYPES:
             results = self._zone_results(answer)
             return bool(results) and all(zone['is_correct'] for zone in results)
+        if self.question_type == 'long_division':
+            return self._check_division_answer(answer)
         return isinstance(answer, str) and normalize_answer(answer) in self._accepted_answers()
+
+    def _division_steps(self):
+        """ Return the steps of the long division, as written on paper: for each digit of
+        the quotient, the partial dividend, the digit, the product and the difference, and
+        the column of the dividend's last digit used. """
+        self.ensure_one()
+        digits = str(self.dividend)
+        end = 0
+        while int(digits[:end + 1]) < self.divisor:
+            end += 1
+        partial = int(digits[:end + 1])
+        steps = []
+        while True:
+            digit = partial // self.divisor
+            product = digit * self.divisor
+            steps.append({'partial': partial, 'digit': digit, 'product': product,
+                          'difference': partial - product, 'end_col': end})
+            if end + 1 == len(digits):
+                return steps
+            end += 1
+            partial = (partial - product) * 10 + int(digits[end])
+
+    @api.model
+    def _parse_number(self, value):
+        """ Return the number a student typed, or None. """
+        if isinstance(value, bool) or not isinstance(value, (str, int)):
+            return None
+        text = normalize_answer(str(value))
+        return int(text) if text.isdigit() else None
+
+    def _check_division_step(self, index, values):
+        """ Return which of the values typed for step ``index`` are right. """
+        self.ensure_one()
+        steps = self._division_steps()
+        fields_ = ('digit', 'product', 'difference')
+        if not isinstance(index, int) or not 0 <= index < len(steps) or not isinstance(values, dict):
+            return dict.fromkeys(fields_, False)
+        return {name: self._parse_number(values.get(name)) == steps[index][name] for name in fields_}
+
+    def _check_division_answer(self, answer):
+        if not isinstance(answer, dict) or not isinstance(answer.get('steps'), list):
+            return False
+        mistakes = answer.get('mistakes')
+        if isinstance(mistakes, bool) or not isinstance(mistakes, int) or mistakes:
+            return False
+        steps = self._division_steps()
+        given = answer['steps']
+        return (
+            len(given) == len(steps)
+            and all(all(self._check_division_step(index, values).values())
+                    for index, values in enumerate(given))
+            and self._parse_number(answer.get('remainder')) == steps[-1]['difference']
+        )
+
+    def _format_division_result(self, quotient, remainder):
+        return self.env._("Quotient %(quotient)s, remainder %(remainder)s",
+                          quotient=quotient, remainder=remainder)
 
     def _idea_results(self, answer):
         """ Return, for each idea of an explained question, whether ``answer`` shows it. """
@@ -200,6 +272,15 @@ class SchoolQuestion(models.Model):
                 [given.get(zone.id, "-") for zone in self.zone_ids])[:200]
         if self.question_type == 'explain':
             return answer[:1000] if isinstance(answer, str) else ""
+        if self.question_type == 'long_division':
+            answer = answer if isinstance(answer, dict) else {}
+            steps = answer.get('steps') if isinstance(answer.get('steps'), list) else []
+            digits = [self._parse_number(step.get('digit')) if isinstance(step, dict) else None
+                      for step in steps]
+            quotient = "".join("?" if digit is None else str(digit) for digit in digits).lstrip("0")
+            remainder = self._parse_number(answer.get('remainder'))
+            return self._format_division_result(
+                quotient or "0", "?" if remainder is None else remainder)[:200]
         return str(answer or "")[:200]
 
     def _format_correct_answer(self):
@@ -210,6 +291,9 @@ class SchoolQuestion(models.Model):
             return self.env._("True") if self.correct_bool else self.env._("False")
         if self.question_type in MAP_TYPES:
             return self._format_zone_labels(self.zone_ids.mapped('label'))
+        if self.question_type == 'long_division':
+            return self._format_division_result(
+                self.dividend // self.divisor, self.dividend % self.divisor)
         if self.question_type == 'explain':
             return self.model_answer
         return self.answer_text.split("|")[0].strip()
@@ -247,4 +331,10 @@ class SchoolQuestion(models.Model):
             'zones': zones,
             'cards': cards,
             'pieces': pieces,
+            # the layout only: the digits are checked by the server, step by step
+            'division': {
+                'dividend': str(self.dividend),
+                'divisor': str(self.divisor),
+                'steps': [{'end_col': step['end_col']} for step in self._division_steps()],
+            } if self.question_type == 'long_division' else {},
         }

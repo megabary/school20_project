@@ -379,6 +379,16 @@ msgid "Distance from the top of the image, in percent."
 msgstr "البعد عن أعلى الصورة بالنسبة المئوية."
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__dividend
+msgid "Dividend"
+msgstr "المقسوم"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__divisor
+msgid "Divisor"
+msgstr "المقسوم عليه"
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/map_puzzle.xml:0
 msgid ""
@@ -511,6 +521,16 @@ msgstr "لبازل الدول: صورة القطعة بصيغة PNG، شفافة
 msgid ""
 "For a country puzzle: the width of the piece, in percent of the map width."
 msgstr "لبازل الدول: عرض القطعة بالنسبة المئوية من عرض الخريطة."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__dividend
+msgid "For a long division: the number divided."
+msgstr "في القسمة المطوّلة: العدد المقسوم."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__divisor
+msgid "For a long division: the number it is divided by, 1 to 999."
+msgstr "في القسمة المطوّلة: العدد المقسوم عليه، من 1 إلى 999."
 
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_skill_progress__smart_score
@@ -745,6 +765,19 @@ msgstr "من اليسار (%)"
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Listen"
 msgstr "استمع"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__long_division
+msgid "Long Division"
+msgstr "قسمة مطوّلة"
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid ""
+"Long division \"%s\" needs a divisor from 1 to 999 and a dividend from the "
+"divisor to 9,999,999."
+msgstr "القسمة المطوّلة \"%s\" تحتاج مقسوماً عليه من 1 إلى 999، ومقسوماً من المقسوم عليه حتى 9,999,999."
 
 #. module: smart_school
 #: model:res.groups,comment:smart_school.school_group_teacher
@@ -1191,6 +1224,12 @@ msgid "Questions answered"
 msgstr "أسئلة أجبتها"
 
 #. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid "Quotient %(quotient)s, remainder %(remainder)s"
+msgstr "الناتج %(quotient)s، والباقي %(remainder)s"
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Read aloud"
@@ -1275,6 +1314,11 @@ msgstr "المرحلة الدراسية"
 #: model:ir.model,name:smart_school.model_school_subject
 msgid "School Subject"
 msgstr "المادة الدراسية"
+
+#. module: smart_school
+#: model:school.subject,name:smart_school.subject_science
+msgid "Science"
+msgstr "العلوم"
 
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_answer__duration

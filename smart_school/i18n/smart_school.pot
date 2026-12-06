@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 02:15+0000\n"
-"PO-Revision-Date: 2026-12-06 02:15+0000\n"
+"POT-Creation-Date: 2026-12-06 03:01+0000\n"
+"PO-Revision-Date: 2026-12-06 03:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -381,6 +381,16 @@ msgid "Distance from the top of the image, in percent."
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__dividend
+msgid "Dividend"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__divisor
+msgid "Divisor"
+msgstr ""
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/map_puzzle.xml:0
 msgid ""
@@ -506,6 +516,16 @@ msgstr ""
 #: model:ir.model.fields,help:smart_school.field_school_question_zone__piece_width
 msgid ""
 "For a country puzzle: the width of the piece, in percent of the map width."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__dividend
+msgid "For a long division: the number divided."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__divisor
+msgid "For a long division: the number it is divided by, 1 to 999."
 msgstr ""
 
 #. module: smart_school
@@ -738,6 +758,19 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Listen"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__long_division
+msgid "Long Division"
+msgstr ""
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid ""
+"Long division \"%s\" needs a divisor from 1 to 999 and a dividend from the "
+"divisor to 9,999,999."
 msgstr ""
 
 #. module: smart_school
@@ -1183,6 +1216,12 @@ msgid "Questions answered"
 msgstr ""
 
 #. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid "Quotient %(quotient)s, remainder %(remainder)s"
+msgstr ""
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Read aloud"
@@ -1266,6 +1305,11 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model,name:smart_school.model_school_subject
 msgid "School Subject"
+msgstr ""
+
+#. module: smart_school
+#: model:school.subject,name:smart_school.subject_science
+msgid "Science"
 msgstr ""
 
 #. module: smart_school
