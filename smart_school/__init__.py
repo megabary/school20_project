@@ -1,4 +1,4 @@
-from . import models
+from . import controllers, models
 from .sample_content import create_sample_content
 
 

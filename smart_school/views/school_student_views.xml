@@ -7,6 +7,8 @@
             <form string="Student">
                 <header>
                     <button name="action_create_user" type="object" string="Create Login" class="btn-primary" invisible="user_id or not id" groups="smart_school.school_group_admin"/>
+                    <button name="action_create_guardian_user" type="object" string="Create Guardian Account" invisible="has_guardian_user or not id" groups="smart_school.school_group_teacher"/>
+                    <field name="has_guardian_user" invisible="1"/>
                 </header>
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
@@ -28,6 +30,7 @@
                             <field name="birthdate"/>
                             <field name="guardian_name"/>
                             <field name="guardian_phone" widget="phone"/>
+                            <field name="guardian_ids" widget="many2many_tags"/>
                         </group>
                     </group>
                     <group string="Practice">

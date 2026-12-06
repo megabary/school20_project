@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_breadcrumbs" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'school_children'" class="breadcrumb-item active">My Children</li>
+            <li t-if="page_name == 'school_child'" class="breadcrumb-item"><a href="/my/children">My Children</a></li>
+            <li t-if="page_name == 'school_child'" class="breadcrumb-item active" t-out="child['student']['name']"/>
+        </xpath>
+    </template>
+
+    <template id="portal_my_children" name="My Children">
+        <t t-call="portal.portal_layout">
+            <h3 class="mt-3">My Children</h3>
+            <div t-if="not children" class="alert alert-info">No child is linked to your account yet: ask the school.</div>
+            <div class="row g-3">
+                <div t-foreach="children" t-as="child" class="col-12 col-md-6">
+                    <a t-attf-href="/my/children/{{ child['id'] }}" class="o_school_portal_child card h-100 text-reset text-decoration-none">
+                        <div class="card-body">
+                            <h4 class="mb-1" t-out="child['student']['name']"/>
+                            <div class="text-muted mb-2">
+                                <t t-out="child['student']['stage']"/><t t-if="child['student']['class']"> · <t t-out="child['student']['class']"/></t>
+                            </div>
+                            <div class="mb-2" t-out="'⭐ ' + child['points_label']"/>
+                            <div t-out="child['card_summary']"/>
+                            <div class="progress mt-2" role="progressbar" aria-label="Mastered skills">
+                                <div class="progress-bar bg-success" t-attf-style="width: {{ child['total'] and round(100 * child['mastered'] / child['total']) or 0 }}%"/>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_child" name="My Child">
+        <t t-call="portal.portal_layout">
+            <t t-set="student" t-value="child['student']"/>
+            <div class="card mt-3 mb-3">
+                <div class="card-body">
+                    <h3 class="mb-1" t-out="student['name']"/>
+                    <div class="text-muted mb-3">
+                        <t t-out="student['stage']"/><t t-if="student['class']"> · <t t-out="student['class']"/></t>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        <span t-out="'⭐ ' + child['points_label']"/>
+                        <span t-out="'🔥 ' + child['streak_label']"/>
+                        <span t-out="'📅 ' + child['last_practice_label']"/>
+                    </div>
+                    <p class="fs-5 mb-2" t-out="child['summary']"/>
+                    <div class="progress" role="progressbar" aria-label="Mastered skills">
+                        <div class="progress-bar bg-success" t-attf-style="width: {{ child['total'] and round(100 * child['mastered'] / child['total']) or 0 }}%"/>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-12 col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4>By subject</h4>
+                            <div t-foreach="child['subjects']" t-as="subject" class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span t-out="subject['name']"/>
+                                    <span class="text-muted"><t t-out="subject['mastered']"/> / <t t-out="subject['total']"/></span>
+                                </div>
+                                <div class="progress" role="progressbar" t-att-aria-label="subject['name']">
+                                    <div class="progress-bar" t-attf-style="width: {{ subject['total'] and round(100 * subject['mastered'] / subject['total']) or 0 }}%"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-7">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4>Mastered skills</h4>
+                            <p t-if="not child['record']" class="text-muted mb-0">No skill mastered yet.</p>
+                            <ul t-else="" class="list-unstyled mb-0">
+                                <li t-foreach="child['record']" t-as="row" class="d-flex gap-2 py-2 border-bottom">
+                                    <span aria-hidden="true" t-out="'🏅'"/>
+                                    <span class="flex-fill"><span class="text-muted" t-out="row['code']"/> <t t-out="row['name']"/> <small class="text-muted">(<t t-out="row['subject']"/>)</small></span>
+                                    <span class="text-muted text-nowrap" t-out="row['date']"/>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div t-if="child['in_progress']" class="card">
+                        <div class="card-body">
+                            <h4>In progress</h4>
+                            <ul class="list-unstyled mb-0">
+                                <li t-foreach="child['in_progress']" t-as="row" class="py-2 border-bottom">
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <span><span class="text-muted" t-out="row['code']"/> <t t-out="row['name']"/></span>
+                                        <strong>SmartScore <t t-out="row['score']"/></strong>
+                                    </div>
+                                    <div class="progress my-1" role="progressbar" aria-label="SmartScore">
+                                        <div class="progress-bar" t-attf-style="width: {{ row['score'] }}%"/>
+                                    </div>
+                                    <small class="text-muted" t-out="row['left_label']"/>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

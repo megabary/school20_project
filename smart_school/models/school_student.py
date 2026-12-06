@@ -2,7 +2,7 @@ import random
 from datetime import timedelta
 
 from odoo import Command, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .school_question import MAP_TYPES
 
@@ -37,6 +37,12 @@ class SchoolStudent(models.Model):
     birthdate = fields.Date()
     guardian_name = fields.Char(string="Guardian")
     guardian_phone = fields.Char(string="Guardian Phone")
+    guardian_ids = fields.Many2many(
+        'res.partner', 'school_student_guardian_rel', 'student_id', 'partner_id',
+        string="Guardians",
+        help="The contacts who follow the student from the portal. Brothers and sisters "
+             "share the same guardian.")
+    has_guardian_user = fields.Boolean(compute='_compute_has_guardian_user')
     image_128 = fields.Image(string="Photo", max_width=128, max_height=128)
     notes = fields.Text()
     active = fields.Boolean(default=True, tracking=True)
@@ -101,6 +107,11 @@ class SchoolStudent(models.Model):
             student.practiced_count = practiced.get(student._origin, 0)
             student.mastered_count = mastered.get(student._origin, 0)
 
+    @api.depends('guardian_ids.user_ids')
+    def _compute_has_guardian_user(self):
+        for student in self:
+            student.has_guardian_user = bool(student.guardian_ids[:1].sudo().user_ids)
+
     @api.depends('stage_id', 'progress_ids.is_mastered')
     def _compute_skills_left(self):
         for student in self:
@@ -148,6 +159,40 @@ class SchoolStudent(models.Model):
             'type': 'ir.actions.act_window',
             'res_model': 'res.users',
             'res_id': self.user_id.id,
+            'views': [(False, 'form')],
+        }
+
+    def action_create_guardian_user(self):
+        """ Create the portal user the guardian follows the student with, then open it to
+        set a password. The first guardian of the student gets it, else a new contact made
+        from the guardian name and phone. """
+        self.ensure_one()
+        # users are created as superuser: only the school staff may ask for one
+        if not self.env.user.has_group('smart_school.school_group_teacher'):
+            raise AccessError(self.env._("Only the teachers create guardian accounts."))
+        self.check_access('write')
+        guardian = self.guardian_ids[:1]
+        if guardian.user_ids:
+            raise UserError(self.env._(
+                "The guardian of %s already has a user.", self.name))
+        if not guardian:
+            if not (self.guardian_name or "").strip():
+                raise UserError(self.env._(
+                    "Fill in the guardian's name of %s first.", self.name))
+            guardian = self.env['res.partner'].sudo().create({
+                'name': self.guardian_name.strip(),
+                'phone': self.guardian_phone,
+            })
+            self.guardian_ids = [Command.link(guardian.id)]
+        user = self.env['res.users'].sudo().with_context(no_reset_password=True).create({
+            'partner_id': guardian.id,
+            'login': self.env['ir.sequence'].sudo().next_by_code('school.guardian').lower(),
+            'group_ids': [Command.set([self.env.ref('base.group_portal').id])],
+        })
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'res.users',
+            'res_id': user.id,
             'views': [(False, 'form')],
         }
 
@@ -336,7 +381,12 @@ class SchoolStudent(models.Model):
     def get_practice_profile(self):
         """ Return where the current student stands: mastered skills with their date, the
         skills left in their stage and those in progress. """
-        student = self._get_current_student()
+        return self._get_current_student()._profile_data()
+
+    def _profile_data(self):
+        """ Return where the student stands, for their profile and their guardians. """
+        self.ensure_one()
+        student = self
         skills = student._practice_skills()
         progress = self.env['school.skill.progress'].sudo().search(
             [('student_id', '=', student.id), ('skill_id', 'in', skills.ids)])
@@ -350,6 +400,7 @@ class SchoolStudent(models.Model):
             'student': {
                 **student._format_student(),
                 'class': student.class_id.name or "",
+                'last_practice': fields.Date.to_string(student.last_practice_date) or "",
             },
             'total': len(skills),
             'mastered': len(mastered),

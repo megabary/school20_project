@@ -6,4 +6,10 @@
         <field name="prefix">STU</field>
         <field name="padding">4</field>
     </record>
+    <record id="seq_school_guardian" model="ir.sequence">
+        <field name="name">Guardian</field>
+        <field name="code">school.guardian</field>
+        <field name="prefix">PAR</field>
+        <field name="padding">4</field>
+    </record>
 </odoo>

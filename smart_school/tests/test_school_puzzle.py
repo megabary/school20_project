@@ -1,5 +1,3 @@
-import json
-
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 
@@ -60,8 +58,8 @@ class TestSchoolPuzzle(SchoolCommon):
             self.assertTrue(piece['image'].startswith("data:image/png;base64,"))
         self.assertEqual(sorted(piece['width'] for piece in question['pieces']), [20, 25])
         self.assertEqual(question['cards'], [])
-        zone_ids = {str(zone.id) for zone in self.puzzle_q.zone_ids}
-        self.assertFalse(any(zone_id in json.dumps(question['pieces']) for zone_id in zone_ids))
+        # the pieces tell nothing of their zone but their shape: no id, no position
+        self.assertFalse(any(set(piece) & {'id', 'zone_id', 'x', 'y'} for piece in question['pieces']))
 
     def test_map_label_has_no_pieces(self):
         self.assertEqual(self.map_q._format_for_practice()['pieces'], [])

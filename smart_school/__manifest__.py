@@ -2,10 +2,10 @@
     'name': "Smart School",
     'summary': "Students, classes and adaptive practice activities that assess each student by stage",
     'category': 'Education',
-    'version': '1.5.0',
+    'version': '1.6.0',
     'author': "Smart School",
     'license': 'LGPL-3',
-    'depends': ['mail', 'web'],
+    'depends': ['mail', 'portal', 'web'],
     'data': [
         'security/smart_school_security.xml',
         'security/ir.access.csv',
@@ -22,6 +22,8 @@
         'views/school_answer_views.xml',
         'views/school_client_actions.xml',
         'views/smart_school_menus.xml',
+        'views/school_portal_templates.xml',
+        'data/portal_entry_data.xml',
     ],
     'assets': {
         'web.assets_backend': [

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="portal_school_children" model="portal.entry">
+        <field name="name">My Children</field>
+        <field name="description">Follow the skills your children practice and master</field>
+        <field name="url">/my/children</field>
+        <field name="image" type="bytes" file="smart_school/static/description/icon.png"/>
+        <field name="placeholder_count">school_children_count</field>
+        <field name="sequence" eval="10"/>
+    </record>
+</odoo>

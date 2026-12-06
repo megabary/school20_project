@@ -14,6 +14,18 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/controllers/portal.py:0
+msgid "%s days in a row"
+msgstr "%s أيام متتالية"
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/controllers/portal.py:0
+msgid "%s points"
+msgstr "%s نقطة"
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.js:0
 msgid "%s right answers at least to master it"
@@ -151,6 +163,12 @@ msgid "Archived"
 msgstr "مؤرشف"
 
 #. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/controllers/portal.py:0
+msgid "At least %s right answers left to master it"
+msgstr "بقي %s إجابات صحيحة على الأقل لإتقانها"
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__message_attachment_count
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__message_attachment_count
 #: model:ir.model.fields,field_description:smart_school.field_school_student__message_attachment_count
@@ -175,6 +193,7 @@ msgstr "تاريخ الميلاد"
 #. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_my_child
 msgid "By subject"
 msgstr "حسب المادة"
 
@@ -265,6 +284,11 @@ msgstr "الدولة"
 #: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__map_puzzle
 msgid "Country Puzzle"
 msgstr "بازل الدول"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_form
+msgid "Create Guardian Account"
+msgstr "إنشاء حساب ولي الأمر"
 
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_form
@@ -452,6 +476,17 @@ msgid "False"
 msgstr "خطأ"
 
 #. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_student.py:0
+msgid "Fill in the guardian's name of %s first."
+msgstr "اكتب اسم ولي أمر %s أولاً."
+
+#. module: smart_school
+#: model:portal.entry,description:smart_school.portal_school_children
+msgid "Follow the skills your children practice and master"
+msgstr "تابع المهارات التي يتدرّب عليها أبناؤك ويتقنونها"
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__message_follower_ids
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__message_follower_ids
 #: model:ir.model.fields,field_description:smart_school.field_school_student__message_follower_ids
@@ -537,10 +572,20 @@ msgid "Guardian Phone"
 msgstr "هاتف ولي الأمر"
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_student__guardian_ids
+msgid "Guardians"
+msgstr "أولياء الأمور"
+
+#. module: smart_school
 #: model:ir.model.fields.selection,name:smart_school.selection__school_question__difficulty__3
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_search
 msgid "Hard"
 msgstr "صعب"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_student__has_guardian_user
+msgid "Has Guardian User"
+msgstr "لولي الأمر حساب"
 
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__has_message
@@ -602,8 +647,11 @@ msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك �
 
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_class__message_has_error
+#: model:ir.model.fields,help:smart_school.field_school_class__message_has_sms_error
 #: model:ir.model.fields,help:smart_school.field_school_skill__message_has_error
+#: model:ir.model.fields,help:smart_school.field_school_skill__message_has_sms_error
 #: model:ir.model.fields,help:smart_school.field_school_student__message_has_error
+#: model:ir.model.fields,help:smart_school.field_school_student__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
 
@@ -615,6 +663,7 @@ msgstr "صورة"
 #. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_my_child
 msgid "In progress"
 msgstr "قيد التعلّم"
 
@@ -681,6 +730,12 @@ msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
 #. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/controllers/portal.py:0
+msgid "Last practice: %s"
+msgstr "آخر تدريب: %s"
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__pos_x
 msgid "Left (%)"
 msgstr "من اليسار (%)"
@@ -737,6 +792,19 @@ msgid "Mastered"
 msgstr "متقنة"
 
 #. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/controllers/portal.py:0
+msgid "Mastered %(mastered)s of %(total)s skills"
+msgstr "أتقن %(mastered)s من %(total)s مهارة"
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/controllers/portal.py:0
+msgid ""
+"Mastered %(mastered)s of the %(total)s skills of the grade: %(left)s left."
+msgstr "أتقن %(mastered)s من %(total)s مهارة في صفه، وبقي له %(left)s."
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__mastered_date
 msgid "Mastered On"
 msgstr "تاريخ الإتقان"
@@ -749,6 +817,8 @@ msgstr "المهارات المتقنة"
 #. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_my_child
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_my_children
 msgid "Mastered skills"
 msgstr "المهارات المتقنة"
 
@@ -819,6 +889,13 @@ msgstr "سؤال الاختيار من متعدد \"%s\" يحتاج خيارين
 #: model:ir.model.fields,field_description:smart_school.field_school_student__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
+
+#. module: smart_school
+#: model:portal.entry,name:smart_school.portal_school_children
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_my_children
+msgid "My Children"
+msgstr "أبنائي"
 
 #. module: smart_school
 #. odoo-javascript
@@ -897,6 +974,16 @@ msgid "No answer is waiting for you"
 msgstr "لا توجد إجابات بانتظارك"
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_my_children
+msgid "No child is linked to your account yet: ask the school."
+msgstr "لم يُربط أي ابن بحسابك بعد: تواصل مع المدرسة."
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_my_child
+msgid "No skill mastered yet."
+msgstr "لم يتقن أي مهارة بعد."
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid ""
@@ -970,6 +1057,12 @@ msgstr "لا تُقبل إلا الإجابات التي تنتظر المراج
 #: code:addons/smart_school/models/school_answer.py:0
 msgid "Only the answers waiting for review can be rejected."
 msgstr "لا تُرفض إلا الإجابات التي تنتظر المراجعة."
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_student.py:0
+msgid "Only the teachers create guardian accounts."
+msgstr "المعلمون وحدهم ينشئون حسابات أولياء الأمور."
 
 #. module: smart_school
 #. odoo-python
@@ -1157,6 +1250,13 @@ msgid "Right answers left to master it"
 msgstr "إجابات صحيحة بقيت للإتقان"
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_class__message_has_sms_error
+#: model:ir.model.fields,field_description:smart_school.field_school_skill__message_has_sms_error
+#: model:ir.model.fields,field_description:smart_school.field_school_student__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في إرسال الرسالة النصية"
+
+#. module: smart_school
 #: model:res.groups.privilege,name:smart_school.res_groups_privilege_school
 msgid "School"
 msgstr "المدرسة"
@@ -1265,6 +1365,7 @@ msgstr "المدرسة الذكية"
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__smart_score
+#: model_terms:ir.ui.view,arch_db:smart_school.portal_my_child
 msgid "SmartScore"
 msgstr "درجة الإتقان"
 
@@ -1444,6 +1545,19 @@ msgstr "التسجيل الصوتي للسؤال \"%s\" أكبر من 2 ميغا
 #: code:addons/smart_school/models/school_question.py:0
 msgid "The audio of question \"%s\" must be an mp3, ogg, wav or m4a file."
 msgstr "التسجيل الصوتي للسؤال \"%s\" يجب أن يكون ملف mp3 أو ogg أو wav أو m4a."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_student__guardian_ids
+msgid ""
+"The contacts who follow the student from the portal. Brothers and sisters "
+"share the same guardian."
+msgstr "جهات الاتصال التي تتابع الطالب من البوابة. الإخوة يشتركون في ولي الأمر نفسه."
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_student.py:0
+msgid "The guardian of %s already has a user."
+msgstr "لولي أمر %s حساب بالفعل."
 
 #. module: smart_school
 #. odoo-javascript

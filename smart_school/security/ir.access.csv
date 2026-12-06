@@ -20,3 +20,4 @@ school_answer_teacher,school.answer: teacher,school.answer,school_group_teacher,
 school_answer_admin,school.answer: administrator,school.answer,school_group_admin,d,
 school_question_zone_teacher,school.question.zone: teacher,school.question.zone,school_group_teacher,crud,
 school_question_idea_teacher,school.question.idea: teacher,school.question.idea,school_group_teacher,crud,
+school_student_guardian,"school.student: guardian, own children",school.student,base.group_portal,r,"[('guardian_ids', 'in', user.partner_id.ids)]"
