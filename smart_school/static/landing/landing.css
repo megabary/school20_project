@@ -1,0 +1,614 @@
+/* Smart School public page: an exercise book. Squared paper, a red margin, ink-blue
+   writing and the teacher's red-pen ticks. Served as is, outside the asset bundles. */
+
+@font-face {
+    font-family: "Tajawal";
+    font-weight: 400;
+    font-display: swap;
+    src: url("/web/static/fonts/google/Tajawal/Tajawal-Regular.ttf") format("truetype");
+}
+@font-face {
+    font-family: "Tajawal";
+    font-weight: 700;
+    font-display: swap;
+    src: url("/web/static/fonts/google/Tajawal/Tajawal-Bold.ttf") format("truetype");
+}
+@font-face {
+    font-family: "Tajawal";
+    font-weight: 900;
+    font-display: swap;
+    src: url("/web/static/fonts/google/Tajawal/Tajawal-Black.ttf") format("truetype");
+}
+
+:root {
+    --paper: #fbfcff;
+    --grid: #dce6f3;
+    --ink: #1f3c88;
+    --red: #d3263c;
+    --pencil: #f5b700;
+    --text: #23262d;
+    --muted: #5b6272;
+    --square: 24px;
+    --margin: clamp(28px, 7vw, 88px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.o_landing {
+    margin: 0;
+    color: var(--text);
+    font-family: "Tajawal", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: var(--square) var(--square);
+}
+
+/* the red margin line of the exercise book, on the side the writing starts from */
+body.o_landing::before {
+    content: "";
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: var(--margin);
+    width: 2px;
+    background: var(--red);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.o_landing main,
+.o_landing_bar,
+.o_landing_footer {
+    padding-inline: calc(var(--margin) + clamp(20px, 4vw, 56px)) clamp(20px, 5vw, 64px);
+}
+
+.o_landing h1,
+.o_landing h2,
+.o_landing h3 {
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+.o_landing h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 900;
+}
+
+.o_landing h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.o_landing p {
+    margin: 0;
+}
+
+.o_landing a {
+    color: var(--ink);
+}
+
+.o_landing a:focus-visible {
+    outline: 3px solid var(--pencil);
+    outline-offset: 3px;
+}
+
+/* top bar */
+.o_landing_bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 18px;
+}
+
+.o_landing_brand {
+    white-space: nowrap;
+    font-weight: 900;
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.o_landing_nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.o_landing_button {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 12px 28px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #fff !important;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 3px 0 #13265a;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.o_landing_button:hover {
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 #13265a;
+}
+
+.o_landing_button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.o_landing_button_small {
+    padding: 6px 18px;
+}
+
+.o_landing_link {
+    font-weight: 700;
+    text-decoration-color: var(--pencil);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+/* hero */
+.o_landing_hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+    padding-block: clamp(32px, 7vw, 96px) clamp(48px, 8vw, 112px);
+}
+
+.o_landing h1 {
+    font-size: clamp(3rem, 8vw, 6.25rem);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
+.o_landing_lead {
+    max-width: 30ch;
+    margin-block: 20px 12px !important;
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.o_landing_sub {
+    max-width: 46ch;
+    color: var(--muted);
+}
+
+.o_landing_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-block: 32px;
+}
+
+.o_landing_counts {
+    display: flex;
+    gap: 40px;
+    margin: 0;
+}
+
+.o_landing_counts div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.o_landing_counts dt {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.o_landing_counts dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+/* the sheet with the long division writing itself */
+.o_landing_sheet {
+    margin: 0;
+    padding: 24px 28px 20px;
+    background: #fff;
+    border: 1px solid var(--grid);
+    border-radius: 2px;
+    box-shadow: 0 1px 0 var(--grid), 0 18px 40px -24px rgba(31, 60, 136, 0.45);
+    transform: rotate(-1.5deg);
+}
+
+[dir="rtl"] .o_landing_sheet {
+    transform: rotate(1.5deg);
+}
+
+.o_landing_division {
+    display: grid;
+    grid-template-columns: repeat(6, 48px);
+    grid-auto-rows: 48px;
+    justify-content: center;
+    color: var(--ink);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 48px;
+    text-align: center;
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.o_landing_division span {
+    position: relative;
+    animation: o_landing_write 0.35s ease-out var(--d, 0s) both;
+}
+
+.o_landing_division .o_landing_static,
+.o_landing_division .o_landing_divisor {
+    animation: none;
+}
+
+.o_landing_divisor {
+    border-right: 4px solid var(--text);
+    border-bottom-right-radius: 18px;
+    color: var(--text);
+}
+
+.o_landing_top {
+    border-top: 4px solid var(--text);
+    color: var(--text);
+}
+
+.o_landing_q {
+    color: var(--red);
+}
+
+.o_landing_under {
+    border-bottom: 3px solid var(--ink);
+}
+
+.o_landing_minus::before {
+    content: "−";
+    position: absolute;
+    left: -0.55em;
+    color: var(--muted);
+}
+
+.o_landing_division .o_landing_drop {
+    color: var(--muted);
+    animation-name: o_landing_drop;
+    animation-duration: 0.5s;
+}
+
+.o_landing_tick {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.o_landing_tick path {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: o_landing_tick 0.5s ease-out 6.1s forwards;
+}
+
+.o_landing_sheet figcaption {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+@keyframes o_landing_write {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+}
+
+@keyframes o_landing_drop {
+    from {
+        opacity: 0;
+        transform: translateY(-96px);
+    }
+}
+
+@keyframes o_landing_tick {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* vision and mission, written in the margin of the page */
+.o_landing_notes {
+    display: grid;
+    gap: 40px;
+    padding-block: 56px;
+    border-block: 2px solid var(--ink);
+    background: rgba(251, 252, 255, 0.85);
+}
+
+.o_landing_note h2 {
+    position: relative;
+    font-size: 1.125rem;
+    color: var(--red);
+}
+
+/* the heading sits on the red margin line, like a note in the margin */
+.o_landing_note h2::before {
+    content: "";
+    position: absolute;
+    top: 0.45em;
+    inset-inline-start: calc(-1 * clamp(20px, 4vw, 56px) - 7px);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--red);
+}
+
+.o_landing_note p {
+    max-width: 40ch;
+    margin-top: 8px;
+    color: var(--ink);
+    font-size: clamp(1.375rem, 2.3vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* the triangle */
+.o_landing_triangle {
+    padding-block: clamp(56px, 8vw, 104px);
+}
+
+.o_landing_intro {
+    max-width: 56ch;
+    margin-top: 12px !important;
+    color: var(--muted);
+}
+
+.o_landing_triangle_figure {
+    display: block;
+    width: min(420px, 100%);
+    margin: 40px auto 8px;
+}
+
+.o_landing_triangle_figure polygon {
+    fill: rgba(245, 183, 0, 0.12);
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-dasharray: 10 8;
+}
+
+.o_landing_triangle_figure circle {
+    stroke: #fff;
+    stroke-width: 5;
+}
+
+.o_landing_vertex_student {
+    fill: var(--red);
+}
+
+.o_landing_vertex_teacher {
+    fill: var(--ink);
+}
+
+.o_landing_vertex_guardian {
+    fill: var(--pencil);
+}
+
+.o_landing_triangle_center {
+    fill: var(--ink);
+    font-family: "Tajawal", system-ui, sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    text-anchor: middle;
+}
+
+.o_landing_roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 32px;
+}
+
+.o_landing_role h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid currentColor;
+}
+
+.o_landing_role h3::before {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.o_landing_role_student h3 {
+    color: var(--red);
+}
+
+.o_landing_role_teacher h3 {
+    color: var(--ink);
+}
+
+.o_landing_role_guardian h3 {
+    color: #a37800;
+}
+
+.o_landing_role ul {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.o_landing_role li {
+    position: relative;
+    padding-inline-start: 30px;
+    margin-bottom: 12px;
+}
+
+/* each goal ticked in red pen */
+.o_landing_role li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 2px;
+    top: 0.35em;
+    width: 8px;
+    height: 15px;
+    border: solid var(--red);
+    border-width: 0 3px 3px 0;
+    transform: rotate(40deg);
+}
+
+/* the steps: a real sequence, numbered */
+.o_landing_steps {
+    padding-block: clamp(56px, 8vw, 104px);
+    border-top: 2px solid var(--ink);
+}
+
+.o_landing_steps ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.o_landing_steps li {
+    counter-increment: step;
+}
+
+.o_landing_steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    border: 3px solid var(--red);
+    border-radius: 50%;
+    color: var(--red);
+    font-size: 1.75rem;
+    font-weight: 900;
+}
+
+.o_landing_steps li:last-child::before {
+    content: "100";
+    background: var(--red);
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.o_landing_steps p {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+/* the question types */
+.o_landing_types {
+    padding-block: clamp(56px, 8vw, 104px);
+    border-top: 2px solid var(--ink);
+}
+
+.o_landing_type_list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 48px;
+    margin-top: 40px;
+}
+
+.o_landing_type_list p {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+/* closing */
+.o_landing_end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 56px;
+    border-block: 2px solid var(--ink);
+    background: var(--pencil);
+    background: rgba(245, 183, 0, 0.9);
+}
+
+.o_landing_footer {
+    padding-block: 28px 40px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+    .o_landing_hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .o_landing_roles,
+    .o_landing_type_list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .o_landing_steps ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .o_landing_division {
+        grid-template-columns: repeat(6, 40px);
+        grid-auto-rows: 40px;
+        background-size: 40px 40px;
+        font-size: 1.875rem;
+        line-height: 40px;
+    }
+}
+
+@media (max-width: 520px) {
+    .o_landing_steps ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .o_landing_counts {
+        gap: 24px;
+    }
+
+    .o_landing_nav a:not(.o_landing_button) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .o_landing_division span,
+    .o_landing_tick path {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+}

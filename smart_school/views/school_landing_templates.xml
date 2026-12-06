@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="landing_page" name="Smart School: public page">
+        <t t-out="doctype"/>
+        <html t-att-lang="html_lang" t-att-dir="direction">
+        <head>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <title t-out="page_title"/>
+            <meta name="description" content="Adaptive practice from kindergarten to grade six: every child practises at their own pace and moves on once the skill is mastered."/>
+            <link rel="icon" href="/smart_school/static/description/icon.png"/>
+            <link rel="stylesheet" href="/smart_school/static/landing/landing.css"/>
+        </head>
+        <body class="o_landing">
+            <header class="o_landing_bar">
+                <a class="o_landing_brand" href="/smart-school">Smart School</a>
+                <nav class="o_landing_nav" aria-label="Page">
+                    <a t-att-href="switch_url" t-att-lang="'ar' if direction == 'ltr' else 'en'" t-out="switch_label"/>
+                    <a class="o_landing_button o_landing_button_small" href="/web/login">Log in</a>
+                </nav>
+            </header>
+
+            <main>
+                <section class="o_landing_hero">
+                    <div class="o_landing_hero_text">
+                        <h1>Smart School</h1>
+                        <p class="o_landing_lead">Every child practises at their own pace, and moves on once the skill is mastered.</p>
+                        <p class="o_landing_sub">Adaptive practice from kindergarten to grade six, in Arabic, English, mathematics, social studies and science.</p>
+                        <div class="o_landing_actions">
+                            <a class="o_landing_button" href="/web/login">Log in</a>
+                            <a class="o_landing_link" href="#how">See how a skill is mastered</a>
+                        </div>
+                        <dl class="o_landing_counts">
+                            <div><dt>Subjects</dt><dd t-att-data-count="counts['subjects']" t-out="counts['subjects']"/></div>
+                            <div><dt>Skills</dt><dd t-att-data-count="counts['skills']" t-out="counts['skills']"/></div>
+                            <div><dt>Questions</dt><dd t-att-data-count="counts['questions']" t-out="counts['questions']"/></div>
+                        </dl>
+                    </div>
+                    <figure class="o_landing_sheet">
+                        <div class="o_landing_division" dir="ltr" role="img" t-translation="off" aria-label="875 divided by 7 is 125, solved step by step as in the exercise book">
+                            <span style="grid-area: 1 / 2; --d: 0.6s" class="o_landing_q">1</span>
+                            <span style="grid-area: 1 / 3; --d: 2.6s" class="o_landing_q">2</span>
+                            <span style="grid-area: 1 / 4; --d: 4.6s" class="o_landing_q">5</span>
+                            <span style="grid-area: 2 / 1" class="o_landing_divisor">7</span>
+                            <span style="grid-area: 2 / 2" class="o_landing_top o_landing_static">8</span>
+                            <span style="grid-area: 2 / 3" class="o_landing_top o_landing_static">7</span>
+                            <span style="grid-area: 2 / 4" class="o_landing_top o_landing_static">5</span>
+                            <span style="grid-area: 3 / 2; --d: 1.1s" class="o_landing_minus o_landing_under">7</span>
+                            <span style="grid-area: 4 / 2; --d: 1.6s">1</span>
+                            <span style="grid-area: 4 / 3; --d: 2s" class="o_landing_drop">7</span>
+                            <span style="grid-area: 5 / 2; --d: 3.1s" class="o_landing_minus o_landing_under">1</span>
+                            <span style="grid-area: 5 / 3; --d: 3.1s" class="o_landing_under">4</span>
+                            <span style="grid-area: 6 / 3; --d: 3.6s">3</span>
+                            <span style="grid-area: 6 / 4; --d: 4s" class="o_landing_drop">5</span>
+                            <span style="grid-area: 7 / 3; --d: 5.1s" class="o_landing_minus o_landing_under">3</span>
+                            <span style="grid-area: 7 / 4; --d: 5.1s" class="o_landing_under">5</span>
+                            <span style="grid-area: 8 / 4; --d: 5.6s">0</span>
+                            <svg style="grid-area: 6 / 5 / 9 / 7" class="o_landing_tick" viewBox="0 0 60 50" aria-hidden="true">
+                                <path d="M6 28 L22 44 L54 6" pathLength="1"/>
+                            </svg>
+                        </div>
+                        <figcaption>Long division, worked as on paper: each step is checked as soon as it is written.</figcaption>
+                    </figure>
+                </section>
+
+                <section class="o_landing_notes">
+                    <div class="o_landing_note">
+                        <h2>Our vision</h2>
+                        <p>A school where no child falls behind, and no child waits for the others.</p>
+                    </div>
+                    <div class="o_landing_note">
+                        <h2>Our mission</h2>
+                        <p>Give every child daily practice that fits their level, every teacher a clear view of each student, and every family a close look at their children's progress.</p>
+                    </div>
+                </section>
+
+                <section class="o_landing_triangle" aria-labelledby="o_landing_triangle_title">
+                    <h2 id="o_landing_triangle_title">Three people around one child</h2>
+                    <p class="o_landing_intro">The student learns, the teacher guides and the family follows: each one sees what helps them.</p>
+                    <svg class="o_landing_triangle_figure" viewBox="0 0 420 300" aria-hidden="true">
+                        <polygon points="210,40 50,260 370,260"/>
+                        <circle cx="210" cy="40" r="30" class="o_landing_vertex_student"/>
+                        <!-- the teacher's corner is on the side of the teacher's column -->
+                        <circle cx="50" cy="260" r="30" t-att-class="'o_landing_vertex_teacher' if direction == 'ltr' else 'o_landing_vertex_guardian'"/>
+                        <circle cx="370" cy="260" r="30" t-att-class="'o_landing_vertex_guardian' if direction == 'ltr' else 'o_landing_vertex_teacher'"/>
+                        <text x="210" y="178" class="o_landing_triangle_center">Progress</text>
+                    </svg>
+                    <div class="o_landing_roles">
+                        <article class="o_landing_role o_landing_role_student">
+                            <h3>The student</h3>
+                            <ul>
+                                <li>Practises skill by skill, with questions that get harder as they improve.</li>
+                                <li>Learns at once why an answer is right or wrong.</li>
+                                <li>Collects points, keeps a streak of days and watches the list of mastered skills grow.</li>
+                            </ul>
+                        </article>
+                        <article class="o_landing_role o_landing_role_teacher">
+                            <h3>The teacher</h3>
+                            <ul>
+                                <li>Writes the questions once: the system gives each student the one that fits.</li>
+                                <li>Sees who mastered each skill and who needs help.</li>
+                                <li>Reviews the explained answers and accepts those whose meaning is right.</li>
+                            </ul>
+                        </article>
+                        <article class="o_landing_role o_landing_role_guardian">
+                            <h3>The guardian</h3>
+                            <ul>
+                                <li>Follows every child from home, with an account of their own.</li>
+                                <li>Sees the mastered skills, the points and the last practice.</li>
+                                <li>Knows how many skills are left before the end of the grade.</li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+
+                <section id="how" class="o_landing_steps" aria-labelledby="o_landing_steps_title">
+                    <h2 id="o_landing_steps_title">How a skill is mastered</h2>
+                    <ol>
+                        <li><h3>Choose a skill</h3><p>From the subjects of their grade.</p></li>
+                        <li><h3>Answer</h3><p>Each question matches their SmartScore: easy first, harder later.</p></li>
+                        <li><h3>Climb to 100</h3><p>Right answers raise the score; mistakes bring it down a little.</p></li>
+                        <li><h3>Master it</h3><p>At 100 the skill joins the list of mastered skills, with 50 bonus points.</p></li>
+                    </ol>
+                </section>
+
+                <section class="o_landing_types" aria-labelledby="o_landing_types_title">
+                    <h2 id="o_landing_types_title">Questions that look like the lesson</h2>
+                    <div class="o_landing_type_list">
+                        <div><h3>Country puzzle</h3><p>Drag each country, in its own shape, to its place on the map.</p></div>
+                        <div><h3>Long division</h3><p>Step by step, as on paper, with a hint when needed.</p></div>
+                        <div><h3>Explain why</h3><p>A sentence in the student's own words, read by the teacher when the keywords are not enough.</p></div>
+                        <div><h3>Label the map</h3><p>Put each name on its number.</p></div>
+                        <div><h3>Listen</h3><p>Every question can be read aloud for the youngest.</p></div>
+                        <div><h3>The classics</h3><p>Multiple choice, true or false, and typed answers.</p></div>
+                    </div>
+                </section>
+
+                <section class="o_landing_end">
+                    <h2>Ready for today's practice?</h2>
+                    <a class="o_landing_button" href="/web/login">Log in</a>
+                </section>
+            </main>
+
+            <footer class="o_landing_footer">
+                <p>Smart School, built on Odoo.</p>
+            </footer>
+        </body>
+        </html>
+    </template>
+</odoo>
