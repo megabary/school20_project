@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 03:21+0000\n"
-"PO-Revision-Date: 2026-12-06 03:21+0000\n"
+"POT-Creation-Date: 2026-12-06 03:43+0000\n"
+"PO-Revision-Date: 2026-12-06 03:43+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -39,6 +39,24 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.js:0
 msgid "%s right answers at least to master it"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "<text x=\"210\" y=\"178\" class=\"o_landing_triangle_center\">Progress</text>"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"A school where no child falls behind, and no child waits for the others."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"A sentence in the student's own words, read by the teacher when the keywords"
+" are not enough."
 msgstr ""
 
 #. module: smart_school
@@ -127,6 +145,18 @@ msgid "Activity Type Icon"
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"Adaptive practice from kindergarten to grade six, in Arabic, English, "
+"mathematics, social studies and science."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Answer"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model,name:smart_school.model_school_question_idea
 msgid "Answer Idea"
 msgstr ""
@@ -170,6 +200,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_form
 #: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_search
 msgid "Archived"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"At 100 the skill joins the list of mastered skills, with 50 bonus points."
 msgstr ""
 
 #. module: smart_school
@@ -228,6 +264,11 @@ msgid "Choices"
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Choose a skill"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model,name:smart_school.model_school_class
 #: model:ir.model.fields,field_description:smart_school.field_school_answer__class_id
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__class_id
@@ -264,10 +305,22 @@ msgid "Click on the map to add a spot; drag a spot to move it."
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Climb to 100"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__code
 #: model:ir.model.fields,field_description:smart_school.field_school_stage__code
 #: model:ir.model.fields,field_description:smart_school.field_school_subject__code
 msgid "Code"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"Collects points, keeps a streak of days and watches the list of mastered "
+"skills grow."
 msgstr ""
 
 #. module: smart_school
@@ -300,6 +353,11 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__map_puzzle
 msgid "Country Puzzle"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Country puzzle"
 msgstr ""
 
 #. module: smart_school
@@ -414,6 +472,11 @@ msgid ""
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Drag each country, in its own shape, to its place on the map."
+msgstr ""
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/map_label.xml:0
 msgid ""
@@ -423,6 +486,11 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_answer__duration
 msgid "Duration (s)"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Each question matches their SmartScore: easy first, harder later."
 msgstr ""
 
 #. module: smart_school
@@ -442,9 +510,26 @@ msgid "English"
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"Every child practises at their own pace, and moves on once the skill is "
+"mastered."
+msgstr ""
+
+#. module: smart_school
 #. odoo-python
 #: code:addons/smart_school/models/school_question.py:0
 msgid "Every piece of puzzle \"%s\" needs its image."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Every question can be read aloud for the youngest."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Explain why"
 msgstr ""
 
 #. module: smart_school
@@ -522,6 +607,11 @@ msgid "Followers (Partners)"
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Follows every child from home, with an account of their own."
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_question_zone__piece_image
 msgid ""
 "For a country puzzle: the PNG of the piece, transparent around the shape."
@@ -551,8 +641,21 @@ msgid ""
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "From the subjects of their grade."
+msgstr ""
+
+#. module: smart_school
 #: model:res.groups,comment:smart_school.school_group_admin
 msgid "Full access, including the stages, the subjects and the classes."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"Give every child daily practice that fits their level, every teacher a clear"
+" view of each student, and every family a close look at their children's "
+"progress."
 msgstr ""
 
 #. module: smart_school
@@ -633,6 +736,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/long_division.xml:0
 msgid "Hint"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "How a skill is mastered"
 msgstr ""
 
 #. module: smart_school
@@ -726,8 +834,18 @@ msgid "Kindergarten"
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Knows how many skills are left before the end of the grade."
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__label
 msgid "Label"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Label the map"
 msgstr ""
 
 #. module: smart_school
@@ -777,6 +895,11 @@ msgid "Last practice: %s"
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Learns at once why an answer is right or wrong."
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__pos_x
 msgid "Left (%)"
 msgstr ""
@@ -784,7 +907,13 @@ msgstr ""
 #. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid "Listen"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Log in"
 msgstr ""
 
 #. module: smart_school
@@ -793,11 +922,23 @@ msgid "Long Division"
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Long division"
+msgstr ""
+
+#. module: smart_school
 #. odoo-python
 #: code:addons/smart_school/models/school_question.py:0
 msgid ""
 "Long division \"%s\" needs a divisor from 1 to 999 and a dividend from the "
 "divisor to 9,999,999."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"Long division, worked as on paper: each step is checked as soon as it is "
+"written."
 msgstr ""
 
 #. module: smart_school
@@ -834,6 +975,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/map_zones/map_zones_field.js:0
 msgid "Map spots"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Master it"
 msgstr ""
 
 #. module: smart_school
@@ -936,6 +1082,11 @@ msgstr ""
 msgid ""
 "Multiple choice question \"%s\" needs at least two choices, one of them "
 "correct."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Multiple choice, true or false, and typed answers."
 msgstr ""
 
 #. module: smart_school
@@ -1145,6 +1296,21 @@ msgid "Only the teachers review the answers."
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Our mission"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Our vision"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Page"
+msgstr ""
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Pending"
@@ -1219,8 +1385,19 @@ msgid "Practices the activities of their stage and sees their own progress."
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"Practises skill by skill, with questions that get harder as they improve."
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_student__progress_ids
 msgid "Progress"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Put each name on its number."
 msgstr ""
 
 #. module: smart_school
@@ -1250,6 +1427,7 @@ msgstr ""
 #: model:ir.actions.act_window,name:smart_school.school_question_action
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__question_ids
 #: model:ir.ui.menu,name:smart_school.school_question_menu
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_list
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_search
 #: model_terms:ir.ui.view,arch_db:smart_school.school_skill_view_form
@@ -1263,6 +1441,11 @@ msgid "Questions answered"
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Questions that look like the lesson"
+msgstr ""
+
+#. module: smart_school
 #. odoo-python
 #: code:addons/smart_school/models/school_question.py:0
 msgid "Quotient %(quotient)s, remainder %(remainder)s"
@@ -1272,6 +1455,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Read aloud"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Ready for today's practice?"
 msgstr ""
 
 #. module: smart_school
@@ -1317,6 +1505,12 @@ msgid "Review Seen"
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"Reviews the explained answers and accepts those whose meaning is right."
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__correct_count
 msgid "Right Answers"
 msgstr ""
@@ -1325,6 +1519,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Right answers left to master it"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Right answers raise the score; mistakes bring it down a little."
 msgstr ""
 
 #. module: smart_school
@@ -1362,6 +1561,21 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_answer__duration
 msgid "Seconds the student spent on the question."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "See how a skill is mastered"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Sees the mastered skills, the points and the last practice."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Sees who mastered each skill and who needs help."
 msgstr ""
 
 #. module: smart_school
@@ -1422,6 +1636,7 @@ msgstr ""
 #: model:ir.actions.act_window,name:smart_school.school_skill_action
 #: model:ir.model.fields,field_description:smart_school.field_school_subject__skill_ids
 #: model:ir.ui.menu,name:smart_school.school_skill_menu
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 #: model_terms:ir.ui.view,arch_db:smart_school.school_skill_view_list
 #: model_terms:ir.ui.view,arch_db:smart_school.school_skill_view_search
 #: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_form
@@ -1439,9 +1654,17 @@ msgid "Skills of the Stage"
 msgstr ""
 
 #. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/controllers/landing.py:0
 #: model:ir.module.module,shortdesc:base.module_smart_school
 #: model:ir.ui.menu,name:smart_school.school_menu_root
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid "Smart School"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Smart School, built on Odoo."
 msgstr ""
 
 #. module: smart_school
@@ -1511,6 +1734,11 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Step by step, as on paper, with a hint when needed."
 msgstr ""
 
 #. module: smart_school
@@ -1585,6 +1813,7 @@ msgstr ""
 #. module: smart_school
 #: model:ir.actions.act_window,name:smart_school.school_subject_action
 #: model:ir.ui.menu,name:smart_school.school_subject_menu
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 #: model_terms:ir.ui.view,arch_db:smart_school.school_subject_view_list
 msgid "Subjects"
 msgstr ""
@@ -1630,10 +1859,20 @@ msgid "The audio of question \"%s\" must be an mp3, ogg, wav or m4a file."
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "The classics"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_student__guardian_ids
 msgid ""
 "The contacts who follow the student from the portal. Brothers and sisters "
 "share the same guardian."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "The guardian"
 msgstr ""
 
 #. module: smart_school
@@ -1683,8 +1922,20 @@ msgid "The stage code must be unique."
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "The student"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.constraint,message:smart_school.constraint_school_student_code_uniq
 msgid "The student code must be unique."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"The student learns, the teacher guides and the family follows: each one sees"
+" what helps them."
 msgstr ""
 
 #. module: smart_school
@@ -1695,6 +1946,11 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.constraint,message:smart_school.constraint_school_subject_code_uniq
 msgid "The subject code must be unique."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "The teacher"
 msgstr ""
 
 #. module: smart_school
@@ -1729,6 +1985,11 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.constraint,message:smart_school.constraint_school_student_user_uniq
 msgid "This user is already linked to another student."
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid "Three people around one child"
 msgstr ""
 
 #. module: smart_school
@@ -1858,6 +2119,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Write your answer: because…"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.landing_page
+msgid ""
+"Writes the questions once: the system gives each student the one that fits."
 msgstr ""
 
 #. module: smart_school
