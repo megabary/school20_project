@@ -200,6 +200,21 @@ export class SchoolPractice extends Component {
         await this.loadHome();
     }
 
+    acceptedNewsLabel() {
+        const news = this.state.home.review_news;
+        return _t("Your teacher accepted %(count)s of your answers: +%(points)s points!", {
+            count: news.accepted,
+            points: news.xp,
+        });
+    }
+
+    rejectedNewsLabel() {
+        return _t(
+            "Your teacher did not accept %(count)s of your answers: read the model answers again.",
+            { count: this.state.home.review_news.rejected }
+        );
+    }
+
     elapsedLabel() {
         const seconds = this.state.session.elapsed;
         const pad = (value) => String(value).padStart(2, "0");

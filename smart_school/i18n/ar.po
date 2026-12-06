@@ -29,6 +29,16 @@ msgid "Academic Year"
 msgstr "العام الدراسي"
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_list_review
+msgid "Accept"
+msgstr "قبول"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_answer__review_state__accepted
+msgid "Accepted"
+msgstr "مقبولة"
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question__answer_text
 msgid "Accepted Answers"
 msgstr "الإجابات المقبولة"
@@ -89,13 +99,30 @@ msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
 #. module: smart_school
+#: model:ir.model,name:smart_school.model_school_question_idea
+msgid "Answer Idea"
+msgstr "فكرة الإجابة"
+
+#. module: smart_school
 #: model:ir.actions.act_window,name:smart_school.school_answer_action
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__answer_count
+#: model:ir.model.fields,field_description:smart_school.field_school_student__answer_ids
 #: model:ir.ui.menu,name:smart_school.school_answer_menu
 #: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_list
 #: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_search
 msgid "Answers"
 msgstr "الإجابات"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_student__pending_count
+msgid "Answers Waiting for Review"
+msgstr "إجابات بانتظار المراجعة"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_class__pending_review_count
+#: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_list_review
+msgid "Answers to Review"
+msgstr "إجابات للمراجعة"
 
 #. module: smart_school
 #: model:school.subject,name:smart_school.subject_arabic
@@ -220,6 +247,7 @@ msgstr "إنشاء حساب دخول"
 #: model:ir.model.fields,field_description:smart_school.field_school_class__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__create_uid
+#: model:ir.model.fields,field_description:smart_school.field_school_question_idea__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__create_uid
@@ -234,6 +262,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:smart_school.field_school_class__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__create_date
+#: model:ir.model.fields,field_description:smart_school.field_school_question_idea__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__create_date
@@ -245,6 +274,7 @@ msgstr "أنشئ في"
 
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_list
+#: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_list_review
 msgid "Date"
 msgstr "التاريخ"
 
@@ -275,6 +305,7 @@ msgstr "الصعوبة"
 #: model:ir.model.fields,field_description:smart_school.field_school_class__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_question__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__display_name
+#: model:ir.model.fields,field_description:smart_school.field_school_question_idea__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__display_name
@@ -321,6 +352,37 @@ msgstr "التعليم"
 #: model:school.subject,name:smart_school.subject_english
 msgid "English"
 msgstr "اللغة الإنجليزية"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__explain
+msgid "Explained Answer"
+msgstr "إجابة مفسَّرة"
+
+#. module: smart_school
+#: model_terms:ir.actions.act_window,help:smart_school.school_answer_review_action
+msgid ""
+"Explained answers that the keywords refused come here: accept those whose "
+"meaning is right, and the student gets their points."
+msgstr "هنا إجابات «علّل» التي لم تقبلها الكلمات المفتاحية: اقبل ما كان معناه صحيحاً، فيحصل الطالب على نقاطه."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_answer__review_state
+msgid ""
+"Explained answers the keywords refused wait for the teacher, who may accept "
+"them."
+msgstr "الإجابات المفسَّرة التي لم تقبلها الكلمات المفتاحية تنتظر المعلم، وله أن يقبلها."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_student__pending_count
+msgid ""
+"Explained answers the keywords refused, that a teacher has not reviewed yet."
+msgstr "إجابات مفسَّرة لم تقبلها الكلمات المفتاحية ولم يراجعها معلم بعد."
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid "Explained question \"%s\" needs a model answer and ideas with keywords."
+msgstr "السؤال المفسَّر \"%s\" يحتاج إلى نموذج إجابة وأفكار لها كلمات مفتاحية."
 
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question__explanation
@@ -437,6 +499,7 @@ msgstr "أهلاً،"
 #: model:ir.model.fields,field_description:smart_school.field_school_class__id
 #: model:ir.model.fields,field_description:smart_school.field_school_question__id
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__id
+#: model:ir.model.fields,field_description:smart_school.field_school_question_idea__id
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__id
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__id
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__id
@@ -458,6 +521,16 @@ msgstr "الأيقونة"
 #: model:ir.model.fields,help:smart_school.field_school_student__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_idea__name
+msgid "Idea"
+msgstr "الفكرة"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__idea_ids
+msgid "Ideas"
+msgstr "الأفكار"
 
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_class__message_needaction
@@ -486,6 +559,11 @@ msgid "Is Follower"
 msgstr "متابع"
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_idea__keywords
+msgid "Keywords"
+msgstr "الكلمات المفتاحية"
+
+#. module: smart_school
 #: model:school.stage,name:smart_school.stage_kg
 msgid "Kindergarten"
 msgstr "الروضة"
@@ -510,6 +588,7 @@ msgstr "تاريخ آخر تدريب"
 #: model:ir.model.fields,field_description:smart_school.field_school_class__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__write_uid
+#: model:ir.model.fields,field_description:smart_school.field_school_question_idea__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__write_uid
@@ -524,6 +603,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:smart_school.field_school_class__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__write_date
+#: model:ir.model.fields,field_description:smart_school.field_school_question_idea__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__write_date
@@ -631,6 +711,18 @@ msgid "Messages"
 msgstr "الرسائل"
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_answer__model_answer
+#: model:ir.model.fields,field_description:smart_school.field_school_question__model_answer
+msgid "Model Answer"
+msgstr "نموذج الإجابة"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Model answer:"
+msgstr "نموذج الإجابة:"
+
+#. module: smart_school
 #: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__choice
 msgid "Multiple Choice"
 msgstr "اختيار من متعدد"
@@ -715,6 +807,11 @@ msgid "No activity is available for your stage yet."
 msgstr "لا توجد أنشطة لمرحلتك حتى الآن."
 
 #. module: smart_school
+#: model_terms:ir.actions.act_window,help:smart_school.school_answer_review_action
+msgid "No answer is waiting for you"
+msgstr "لا توجد إجابات بانتظارك"
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Not quite"
@@ -771,6 +868,47 @@ msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
 
 #. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_answer.py:0
+msgid "Only the answers waiting for review can be accepted."
+msgstr "لا تُقبل إلا الإجابات التي تنتظر المراجعة."
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_answer.py:0
+msgid "Only the answers waiting for review can be rejected."
+msgstr "لا تُرفض إلا الإجابات التي تنتظر المراجعة."
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_answer.py:0
+msgid "Only the teachers review the answers."
+msgstr "المعلمون وحدهم يراجعون الإجابات."
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Pending"
+msgstr "معلّقة"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_student__pending_xp
+msgid "Pending Points"
+msgstr "النقاط المعلّقة"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Pending points"
+msgstr "نقاط معلّقة"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Pending points: your teacher has not reviewed these answers yet"
+msgstr "نقاط معلّقة: لم يراجع معلمك هذه الإجابات بعد"
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_student__image_128
 msgid "Photo"
 msgstr "الصورة"
@@ -790,6 +928,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_student__xp
 msgid "Points"
 msgstr "النقاط"
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_student__pending_xp
+msgid "Points the student gets if the teachers accept their answers."
+msgstr "النقاط التي يحصل عليها الطالب إن قبل المعلمون إجاباته."
 
 #. module: smart_school
 #: model:ir.actions.client,name:smart_school.school_practice_action
@@ -818,6 +961,7 @@ msgstr "التقدّم"
 #: model:ir.model.fields,field_description:smart_school.field_school_answer__question_id
 #: model:ir.model.fields,field_description:smart_school.field_school_question__prompt
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__question_id
+#: model:ir.model.fields,field_description:smart_school.field_school_question_idea__question_id
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__question_id
 #: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_search
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
@@ -863,6 +1007,16 @@ msgid "Recorded Audio"
 msgstr "تسجيل صوتي"
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_list_review
+msgid "Reject"
+msgstr "رفض"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_answer__review_state__rejected
+msgid "Rejected"
+msgstr "مرفوضة"
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__activity_user_id
 #: model:ir.model.fields,field_description:smart_school.field_school_student__activity_user_id
 msgid "Responsible User"
@@ -878,6 +1032,16 @@ msgstr "المستخدم المسؤول"
 #: model_terms:ir.ui.view,arch_db:smart_school.school_skill_progress_view_search
 msgid "Results"
 msgstr "النتائج"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_answer__review_state
+msgid "Review"
+msgstr "المراجعة"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_answer__review_seen
+msgid "Review Seen"
+msgstr "رأى الطالب نتيجة المراجعة"
 
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__correct_count
@@ -912,6 +1076,7 @@ msgstr "عدد الثواني التي قضاها الطالب في السؤال
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__sequence
+#: model:ir.model.fields,field_description:smart_school.field_school_question_idea__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_stage__sequence
@@ -928,6 +1093,17 @@ msgstr "رمز قصير يظهر للطلاب، مثل A.1."
 #: model:ir.model.fields,help:smart_school.field_school_question__explanation
 msgid "Shown to the student after the answer."
 msgstr "يظهر للطالب بعد الإجابة."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_answer__model_answer
+#: model:ir.model.fields,help:smart_school.field_school_question__model_answer
+msgid "Shown to the student after they answered."
+msgstr "يظهر للطالب بعد أن يجيب."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_idea__name
+msgid "Shown to the student when the answer misses it."
+msgstr "تظهر للطالب إذا لم تذكرها إجابته."
 
 #. module: smart_school
 #: model:ir.model,name:smart_school.model_school_skill
@@ -1077,6 +1253,11 @@ msgid "Student name"
 msgstr "اسم الطالب"
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_list_review
+msgid "Student's Answer"
+msgstr "إجابة الطالب"
+
+#. module: smart_school
 #: model:ir.actions.act_window,name:smart_school.school_student_action
 #: model:ir.model.fields,field_description:smart_school.field_school_class__student_ids
 #: model:ir.ui.menu,name:smart_school.school_student_menu
@@ -1174,6 +1355,11 @@ msgid "The student code must be unique."
 msgstr "رقم الطالب يجب ألا يتكرر."
 
 #. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_answer__review_seen
+msgid "The student was told of the review."
+msgstr "أُبلغ الطالب بنتيجة المراجعة."
+
+#. module: smart_school
 #: model:ir.model.constraint,message:smart_school.constraint_school_subject_code_uniq
 msgid "The subject code must be unique."
 msgstr "رمز المادة يجب ألا يتكرر."
@@ -1211,6 +1397,11 @@ msgstr "هذا الحساب مرتبط بطالب آخر."
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Time"
 msgstr "الوقت"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_class_view_form
+msgid "To Review"
+msgstr "للمراجعة"
 
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__pos_y
@@ -1270,9 +1461,36 @@ msgid "User"
 msgstr "المستخدم"
 
 #. module: smart_school
+#: model:ir.actions.act_url,name:smart_school.school_guide_action
+#: model:ir.ui.menu,name:smart_school.school_guide_menu
+msgid "User Guide"
+msgstr "دليل الاستخدام"
+
+#. module: smart_school
+#: model:ir.actions.act_window,name:smart_school.school_answer_review_action
+#: model:ir.model.fields.selection,name:smart_school.selection__school_answer__review_state__pending
+#: model:ir.ui.menu,name:smart_school.school_review_menu
+#: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_search
+msgid "Waiting for Review"
+msgstr "بانتظار المراجعة"
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_student_view_search
 msgid "Without Login"
 msgstr "بدون حساب دخول"
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_idea__keywords
+msgid ""
+"Words that show the idea, separated by |: one of them in the answer is "
+"enough. Prefer the root of the word: «مطر» also finds «الأمطار»."
+msgstr "كلمات تدل على الفكرة، مفصولة بـ |: تكفي واحدة منها في الإجابة. اكتب جذر الكلمة: «مطر» تجد «الأمطار» أيضاً."
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid "Write your answer: because…"
+msgstr "اكتب إجابتك: لأن…"
 
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_search
@@ -1284,6 +1502,28 @@ msgstr "الإجابات الخاطئة"
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Your answer"
 msgstr "إجابتك"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.js:0
+msgid "Your teacher accepted %(count)s of your answers: +%(points)s points!"
+msgstr "قبِل معلمك %(count)s من إجاباتك: +%(points)s نقطة!"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.js:0
+msgid ""
+"Your teacher did not accept %(count)s of your answers: read the model "
+"answers again."
+msgstr "لم يقبل معلمك %(count)s من إجاباتك: اقرأ نماذج الإجابات مرة أخرى."
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/school_practice.xml:0
+msgid ""
+"Your teacher will read your answer: if its meaning is right, you get your 10"
+" points."
+msgstr "سيقرأ معلمك إجابتك: إن كان معناها صحيحاً تحصل على نقاطك العشر."
 
 #. module: smart_school
 #. odoo-python
@@ -1322,6 +1562,11 @@ msgid "e.g. Atlas Mountains|Lake Nasser"
 msgstr "مثال: جبال أطلس|بحيرة ناصر"
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "e.g. Because the climate is dry and the rain is scarce."
+msgstr "مثال: لأن المناخ جاف والأمطار قليلة."
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_skill_view_form
 msgid "e.g. M.2"
 msgstr "مثلاً M.2"
@@ -1331,3 +1576,13 @@ msgstr "مثلاً M.2"
 #: code:addons/smart_school/static/src/map_zones/map_zones_field.xml:0
 msgid "e.g. Nile"
 msgstr "مثال: النيل"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "e.g. Scarce rain"
+msgstr "مثال: قلة الأمطار"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "e.g. مطر|أمطار|جفاف"
+msgstr "مثال: مطر|أمطار|جفاف"

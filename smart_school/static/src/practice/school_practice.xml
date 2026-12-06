@@ -47,11 +47,11 @@
         </div>
         <div t-if="home.review_news and home.review_news.accepted" class="o_school_news alert alert-success d-flex align-items-center gap-2" role="status">
             <i class="oi" data-icon="verified" role="img" aria-hidden="true"/>
-            <span>Your teacher accepted <t t-out="home.review_news.accepted"/> of your answers: +<t t-out="home.review_news.xp"/> points!</span>
+            <span t-out="this.acceptedNewsLabel()"/>
         </div>
         <div t-if="home.review_news and home.review_news.rejected" class="o_school_news alert alert-warning d-flex align-items-center gap-2" role="status">
             <i class="oi" data-icon="info" role="img" aria-hidden="true"/>
-            <span>Your teacher did not accept <t t-out="home.review_news.rejected"/> of your answers: read the model answers again.</span>
+            <span t-out="this.rejectedNewsLabel()"/>
         </div>
         <div t-if="!home.subjects.length" class="alert alert-info">No activity is available for your stage yet.</div>
         <t t-else="">

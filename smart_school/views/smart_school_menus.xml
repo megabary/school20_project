@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="school_guide_action" model="ir.actions.act_url">
+        <field name="name">User Guide</field>
+        <field name="url">/smart_school/static/description/index.html</field>
+        <field name="target">new</field>
+    </record>
+
     <menuitem id="school_menu_root" name="Smart School" sequence="65" web_icon="smart_school,static/description/icon.png" groups="school_group_student,school_group_teacher">
         <menuitem id="school_practice_menu" action="school_practice_action" sequence="10" groups="school_group_student"/>
         <menuitem id="school_student_menu" action="school_student_action" sequence="20" groups="school_group_teacher"/>
@@ -13,6 +19,7 @@
             <menuitem id="school_skill_menu" action="school_skill_action" sequence="10"/>
             <menuitem id="school_question_menu" action="school_question_action" sequence="20"/>
         </menuitem>
+        <menuitem id="school_guide_menu" name="User Guide" action="school_guide_action" sequence="95"/>
         <menuitem id="school_config_menu" name="Configuration" sequence="90" groups="school_group_admin">
             <menuitem id="school_stage_menu" action="school_stage_action" sequence="10"/>
             <menuitem id="school_subject_menu" action="school_subject_action" sequence="20"/>
