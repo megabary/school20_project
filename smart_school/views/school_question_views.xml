@@ -56,6 +56,49 @@
                             <field name="pos_y"/>
                         </list>
                     </field>
+                    <div invisible="question_type != 'lab'">
+                        <separator string="Experiment Bench"/>
+                        <field name="lab_vessel_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="kind"/>
+                                <field name="content"/>
+                                <field name="label" placeholder="e.g. Jar 1"/>
+                            </list>
+                        </field>
+                        <separator string="Actions, in Order"/>
+                        <field name="lab_action_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="action"/>
+                                <field name="vessel_ids" widget="many2many_tags"
+                                       domain="[('question_id', '=', parent.id)]"
+                                       placeholder="All the vessels it can be done on"/>
+                            </list>
+                        </field>
+                        <separator string="Prediction (before the experiment, not graded)"/>
+                        <group>
+                            <field name="lab_prediction" required="question_type == 'lab'" placeholder="e.g. In which jar will the candle burn brighter?"/>
+                        </group>
+                        <field name="lab_prediction_choice_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="text"/>
+                                <field name="is_correct"/>
+                            </list>
+                        </field>
+                        <separator string="Conclusion (after the experiment, graded)"/>
+                        <group>
+                            <field name="lab_conclusion" required="question_type == 'lab'" placeholder="e.g. Which gas helps burning?"/>
+                        </group>
+                        <field name="lab_conclusion_choice_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="text"/>
+                                <field name="is_correct"/>
+                            </list>
+                        </field>
+                    </div>
                     <field name="zone_ids" invisible="question_type != 'map_puzzle'">
                         <list editable="bottom">
                             <field name="sequence" widget="handle"/>

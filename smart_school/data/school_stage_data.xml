@@ -35,4 +35,19 @@
         <field name="code">G6</field>
         <field name="sequence">70</field>
     </record>
+    <record id="stage_grade_7" model="school.stage">
+        <field name="name">Grade 7</field>
+        <field name="code">G7</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="stage_grade_8" model="school.stage">
+        <field name="name">Grade 8</field>
+        <field name="code">G8</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="stage_grade_9" model="school.stage">
+        <field name="name">Grade 9</field>
+        <field name="code">G9</field>
+        <field name="sequence">100</field>
+    </record>
 </odoo>

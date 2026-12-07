@@ -18,6 +18,9 @@ class SchoolAnswer(models.Model):
     class_id = fields.Many2one(related='student_id.class_id', store=True)
     given_answer = fields.Char(readonly=True)
     is_correct = fields.Boolean(string="Correct", readonly=True)
+    prediction_correct = fields.Boolean(
+        string="Right Prediction", readonly=True,
+        help="For an experiment: the student's prediction matched the result.")
     score_after = fields.Integer(string="SmartScore After", readonly=True)
     review_state = fields.Selection([
         ('pending', "Waiting for Review"),

@@ -6,6 +6,7 @@ import { Mutex } from "@web/core/utils/concurrency";
 import { useService } from "@web/core/utils/hooks";
 import { Layout } from "@web/search/layout";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+import { SchoolLab } from "./lab/lab";
 import { SchoolLongDivision } from "./long_division";
 import { SchoolMapLabel } from "./map_label";
 import { SchoolMapPuzzle } from "./map_puzzle";
@@ -16,7 +17,7 @@ const SUBJECT_COLORS = ["#2e7d32", "#c62828", "#ef6c00", "#f9a825", "#1565c0", "
 
 export class SchoolPractice extends Component {
     static template = "smart_school.Practice";
-    static components = { Layout, SchoolLongDivision, SchoolMapLabel, SchoolMapPuzzle };
+    static components = { Layout, SchoolLab, SchoolLongDivision, SchoolMapLabel, SchoolMapPuzzle };
 
     props = useProps(standardActionServiceProps);
 
