@@ -11,3 +11,7 @@ class SchoolQuestionChoice(models.Model):
     sequence = fields.Integer(default=10)
     text = fields.Char(required=True)
     is_correct = fields.Boolean(string="Correct")
+    lab_step = fields.Selection(
+        [('prediction', "Prediction"), ('conclusion', "Conclusion")],
+        string="Experiment Step", required=True, default='conclusion',
+        help="For an experiment: whether the choice answers the prediction or the conclusion.")

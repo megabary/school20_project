@@ -43,6 +43,7 @@ class SchoolQuestion(models.Model):
         ('map_puzzle', "Country Puzzle"),
         ('explain', "Explained Answer"),
         ('long_division', "Long Division"),
+        ('lab', "Experiment"),
     ], string="Type", required=True, default='choice')
     prompt = fields.Text(string="Question", required=True)
     image = fields.Image(max_width=1024, max_height=1024)
@@ -70,6 +71,21 @@ class SchoolQuestion(models.Model):
         help="The answers accepted for a typed question, separated by |. The comparison "
              "ignores the case, the Arabic diacritics and the forms of alef.")
     explanation = fields.Text(help="Shown to the student after the answer.")
+    lab_vessel_ids = fields.One2many(
+        'school.question.lab.vessel', 'question_id', string="Vessels", copy=True)
+    lab_action_ids = fields.One2many(
+        'school.question.lab.action', 'question_id', string="Actions",
+        help="Done in this order: the student does each action on all its vessels.")
+    lab_prediction = fields.Char(
+        string="Prediction Question", help="Asked before the experiment; never graded.")
+    lab_conclusion = fields.Char(
+        string="Conclusion Question", help="Asked after the experiment; the graded answer.")
+    lab_prediction_choice_ids = fields.One2many(
+        'school.question.choice', 'question_id', string="Prediction Choices",
+        domain=[('lab_step', '=', 'prediction')], context={'default_lab_step': 'prediction'})
+    lab_conclusion_choice_ids = fields.One2many(
+        'school.question.choice', 'question_id', string="Conclusion Choices",
+        domain=[('lab_step', '=', 'conclusion')], context={'default_lab_step': 'conclusion'})
     active = fields.Boolean(default=True)
 
     @api.constrains('question_type', 'dividend', 'divisor')
@@ -82,7 +98,9 @@ class SchoolQuestion(models.Model):
                     "the divisor to 9,999,999.", question.prompt))
 
     @api.constrains('question_type', 'choice_ids', 'answer_text', 'zone_ids', 'image',
-                    'model_answer', 'idea_ids')
+                    'model_answer', 'idea_ids', 'lab_vessel_ids', 'lab_action_ids',
+                    'lab_prediction', 'lab_conclusion', 'lab_prediction_choice_ids',
+                    'lab_conclusion_choice_ids')
     def _check_answer(self):
         for question in self:
             if question.question_type == 'choice' and (
@@ -114,6 +132,22 @@ class SchoolQuestion(models.Model):
                 raise ValidationError(self.env._(
                     "Explained question \"%s\" needs a model answer and ideas with keywords.",
                     question.prompt))
+            if question.question_type == 'lab' and not question._lab_is_complete():
+                raise ValidationError(self.env._(
+                    "Experiment \"%s\" needs vessels, actions, a prediction and a conclusion "
+                    "question, each with at least two choices, one of them correct.",
+                    question.prompt))
+
+    def _lab_is_complete(self):
+        self.ensure_one()
+        return bool(
+            self.lab_vessel_ids and self.lab_action_ids
+            and (self.lab_prediction or "").strip() and (self.lab_conclusion or "").strip()
+            and all(
+                len(choices) >= 2 and len(choices.filtered('is_correct')) == 1
+                for choices in (self.lab_prediction_choice_ids, self.lab_conclusion_choice_ids)
+            )
+        )
 
     @api.constrains('audio')
     def _check_audio(self):
