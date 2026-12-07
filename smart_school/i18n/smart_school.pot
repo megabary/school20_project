@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 05:01+0000\n"
-"PO-Revision-Date: 2026-12-06 05:01+0000\n"
+"POT-Creation-Date: 2026-12-07 12:23+0000\n"
+"PO-Revision-Date: 2026-12-07 12:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -39,6 +39,24 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.js:0
 msgid "%s right answers at least to master it"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "1. Predict"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "2. Experiment"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "3. Conclude"
 msgstr ""
 
 #. module: smart_school
@@ -102,10 +120,25 @@ msgid "Accuracy (%)"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__action
+msgid "Action"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__message_needaction
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__message_needaction
 #: model:ir.model.fields,field_description:smart_school.field_school_student__message_needaction
 msgid "Action Needed"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_action_ids
+msgid "Actions"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "Actions, in Order"
 msgstr ""
 
 #. module: smart_school
@@ -156,6 +189,18 @@ msgstr ""
 msgid ""
 "Adaptive practice from kindergarten to grade nine, in Arabic, English, "
 "mathematics, social studies and science."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_action__action__limewater
+msgid "Add limewater and shake"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "All the vessels it can be done on"
 msgstr ""
 
 #. module: smart_school
@@ -210,6 +255,16 @@ msgid "Archived"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__lab_conclusion
+msgid "Asked after the experiment; the graded answer."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__lab_prediction
+msgid "Asked before the experiment; never graded."
+msgstr ""
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid ""
 "At 100 the skill joins the list of mastered skills, with 50 bonus points."
@@ -245,9 +300,27 @@ msgstr ""
 
 #. module: smart_school
 #. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_action__action__blow
+msgid "Blow into the bag"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 #: model_terms:ir.ui.view,arch_db:smart_school.portal_my_child
 msgid "By subject"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__content__carbon_dioxide
+msgid "Carbon Dioxide"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "Carbon dioxide"
 msgstr ""
 
 #. module: smart_school
@@ -307,6 +380,12 @@ msgstr ""
 
 #. module: smart_school
 #. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "Click each vessel that can be used."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
 #: code:addons/smart_school/static/src/map_zones/map_zones_field.xml:0
 msgid "Click on the map to add a spot; drag a spot to move it."
 msgstr ""
@@ -324,6 +403,17 @@ msgid "Code"
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "Collect the gas"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_action__action__collect_gas
+msgid "Collect the gas over water"
+msgstr ""
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid ""
 "Collects points, keeps a streak of days and watches the list of mastered "
@@ -336,8 +426,33 @@ msgid "Color"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_choice__lab_step__conclusion
+msgid "Conclusion"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "Conclusion (after the experiment, graded)"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_conclusion_choice_ids
+msgid "Conclusion Choices"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_conclusion
+msgid "Conclusion Question"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.ui.menu,name:smart_school.school_config_menu
 msgid "Configuration"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__content
+msgid "Content"
 msgstr ""
 
 #. module: smart_school
@@ -383,6 +498,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_question__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_idea__create_uid
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__create_uid
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__create_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__create_uid
@@ -398,6 +515,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_question__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_idea__create_date
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__create_date
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__create_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__create_date
@@ -441,6 +560,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_question__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_question_idea__display_name
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__display_name
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__display_name
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__display_name
@@ -468,6 +589,11 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question__divisor
 msgid "Divisor"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__lab_action_ids
+msgid "Done in this order: the student does each action on all its vessels."
 msgstr ""
 
 #. module: smart_school
@@ -512,6 +638,17 @@ msgid "Education"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__content__empty
+msgid "Empty"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "Empty bag"
+msgstr ""
+
+#. module: smart_school
 #: model:school.subject,name:smart_school.subject_english
 msgid "English"
 msgstr ""
@@ -532,6 +669,39 @@ msgstr ""
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid "Every question can be read aloud for the youngest."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__lab
+msgid "Experiment"
+msgstr ""
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid ""
+"Experiment \"%s\" needs vessels, actions, a prediction and a conclusion "
+"question, each with at least two choices, one of them correct."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model,name:smart_school.model_school_question_lab_action
+msgid "Experiment Action"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "Experiment Bench"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_choice__lab_step
+msgid "Experiment Step"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model,name:smart_school.model_school_question_lab_vessel
+msgid "Experiment Vessel"
 msgstr ""
 
 #. module: smart_school
@@ -641,6 +811,18 @@ msgid "For a long division: the number it is divided by, 1 to 999."
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_answer__prediction_correct
+msgid "For an experiment: the student's prediction matched the result."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_choice__lab_step
+msgid ""
+"For an experiment: whether the choice answers the prediction or the "
+"conclusion."
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_skill_progress__smart_score
 msgid ""
 "From 0 to 100. It rises with the right answers, more slowly as it gets "
@@ -676,6 +858,17 @@ msgid "Given Answer"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__kind__jar
+msgid "Glass Jar"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "Go to the conclusion"
+msgstr ""
+
+#. module: smart_school
 #: model:school.stage,name:smart_school.stage_grade_1
 msgid "Grade 1"
 msgstr ""
@@ -703,6 +896,21 @@ msgstr ""
 #. module: smart_school
 #: model:school.stage,name:smart_school.stage_grade_6
 msgid "Grade 6"
+msgstr ""
+
+#. module: smart_school
+#: model:school.stage,name:smart_school.stage_grade_7
+msgid "Grade 7"
+msgstr ""
+
+#. module: smart_school
+#: model:school.stage,name:smart_school.stage_grade_8
+msgid "Grade 8"
+msgstr ""
+
+#. module: smart_school
+#: model:school.stage,name:smart_school.stage_grade_9
+msgid "Grade 9"
 msgstr ""
 
 #. module: smart_school
@@ -773,6 +981,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_question__id
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__id
 #: model:ir.model.fields,field_description:smart_school.field_school_question_idea__id
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__id
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__id
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__id
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__id
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__id
@@ -847,6 +1057,11 @@ msgid "Keywords"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__kind
+msgid "Kind"
+msgstr ""
+
+#. module: smart_school
 #: model:school.stage,name:smart_school.stage_kg
 msgid "Kindergarten"
 msgstr ""
@@ -857,6 +1072,7 @@ msgid "Knows how many skills are left before the end of the grade."
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__label
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__label
 msgid "Label"
 msgstr ""
@@ -882,6 +1098,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_question__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_idea__write_uid
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__write_uid
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__write_uid
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__write_uid
@@ -897,6 +1115,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_question__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_idea__write_date
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__write_date
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__write_date
 #: model:ir.model.fields,field_description:smart_school.field_school_skill_progress__write_date
@@ -957,6 +1177,19 @@ msgstr ""
 msgid ""
 "Long division, worked as on paper: each step is checked as soon as it is "
 "written."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_action__action__candle
+msgid "Lower a burning candle"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "Make your guess first: it does not cost points."
 msgstr ""
 
 #. module: smart_school
@@ -1187,6 +1420,13 @@ msgid "Next Question"
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__content__nitrogen
+msgid "Nitrogen"
+msgstr ""
+
+#. module: smart_school
 #: model:res.groups.privilege,placeholder:smart_school.res_groups_privilege_school
 msgid "No"
 msgstr ""
@@ -1200,6 +1440,12 @@ msgstr ""
 #. module: smart_school
 #: model_terms:ir.actions.act_window,help:smart_school.school_answer_review_action
 msgid "No answer is waiting for you"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "No change"
 msgstr ""
 
 #. module: smart_school
@@ -1324,6 +1570,13 @@ msgid "Our vision"
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__content__oxygen
+msgid "Oxygen"
+msgstr ""
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid "Page"
 msgstr ""
@@ -1364,6 +1617,11 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__piece_width
 msgid "Piece Width (%)"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__kind__bag
+msgid "Plastic Bag"
 msgstr ""
 
 #. module: smart_school
@@ -1409,6 +1667,32 @@ msgid ""
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_choice__lab_step__prediction
+msgid "Prediction"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "Prediction (before the experiment, not graded)"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_prediction_choice_ids
+msgid "Prediction Choices"
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_prediction
+msgid "Prediction Question"
+msgstr ""
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid "Prediction: %(prediction)s — Conclusion: %(conclusion)s"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_student__progress_ids
 msgid "Progress"
 msgstr ""
@@ -1424,6 +1708,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_question__prompt
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__question_id
 #: model:ir.model.fields,field_description:smart_school.field_school_question_idea__question_id
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__question_id
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__question_id
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__question_id
 #: model_terms:ir.ui.view,arch_db:smart_school.school_answer_view_search
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
@@ -1496,6 +1782,12 @@ msgid "Rejected"
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "Repeat the experiment"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_class__activity_user_id
 #: model:ir.model.fields,field_description:smart_school.field_school_student__activity_user_id
 msgid "Responsible User"
@@ -1534,6 +1826,11 @@ msgid "Right Answers"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_answer__prediction_correct
+msgid "Right Prediction"
+msgstr ""
+
+#. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.xml:0
 msgid "Right answers left to master it"
@@ -1542,6 +1839,17 @@ msgstr ""
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid "Right answers raise the score; mistakes bring it down a little."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__content__room_air
+msgid "Room Air"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "Room air"
 msgstr ""
 
 #. module: smart_school
@@ -1600,6 +1908,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:smart_school.field_school_question__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_question_idea__sequence
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__sequence
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_question_zone__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_skill__sequence
 #: model:ir.model.fields,field_description:smart_school.field_school_stage__sequence
@@ -1626,6 +1936,11 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_question_idea__name
 msgid "Shown to the student when the answer misses it."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_lab_vessel__label
+msgid "Shown under the vessel; the name of its content when empty."
 msgstr ""
 
 #. module: smart_school
@@ -1860,6 +2175,11 @@ msgid "Teacher Guide"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__kind__test_tube
+msgid "Test Tube"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question_choice__text
 msgid "Text"
 msgstr ""
@@ -1867,6 +2187,14 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,field_description:smart_school.field_school_question__correct_bool
 msgid "The Statement is True"
+msgstr ""
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question_lab.py:0
+msgid ""
+"The action \"%(action)s\" of experiment \"%(question)s\" needs vessels of "
+"this experiment it can be done on."
 msgstr ""
 
 #. module: smart_school
@@ -1889,6 +2217,30 @@ msgid "The audio of question \"%s\" must be an mp3, ogg, wav or m4a file."
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The bag filled with the air we breathe out"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The candle burns brighter"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The candle burnt for a while, then went out"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The candle went out at once"
+msgstr ""
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid "The classics"
 msgstr ""
@@ -1901,6 +2253,12 @@ msgid ""
 msgstr ""
 
 #. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The gas filled the jar"
+msgstr ""
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid "The guardian"
 msgstr ""
@@ -1909,6 +2267,24 @@ msgstr ""
 #. odoo-python
 #: code:addons/smart_school/models/school_student.py:0
 msgid "The guardian of %s already has a user."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The limewater stayed almost clear"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The limewater stayed clear"
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The limewater turned milky"
 msgstr ""
 
 #. module: smart_school
@@ -1986,6 +2362,12 @@ msgstr ""
 #. module: smart_school
 #: model:ir.model.fields,help:smart_school.field_school_student__user_id
 msgid "The user the student logs in with to practice."
+msgstr ""
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_lab_action__vessel_ids
+msgid ""
+"The vessels the action is done on; all those it can be done on when empty."
 msgstr ""
 
 #. module: smart_school
@@ -2097,6 +2479,12 @@ msgid "User Guide"
 msgstr ""
 
 #. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_vessel_ids
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__vessel_ids
+msgid "Vessels"
+msgstr ""
+
+#. module: smart_school
 #: model:ir.actions.act_window,name:smart_school.school_answer_review_action
 #: model:ir.model.fields.selection,name:smart_school.selection__school_answer__review_state__pending
 #: model:ir.ui.menu,name:smart_school.school_review_menu
@@ -2178,6 +2566,19 @@ msgstr ""
 
 #. module: smart_school
 #. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid ""
+"Your prediction was different from the result: that is how scientists learn."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "Your prediction was right."
+msgstr ""
+
+#. module: smart_school
+#. odoo-javascript
 #: code:addons/smart_school/static/src/practice/school_practice.js:0
 msgid "Your teacher accepted %(count)s of your answers: +%(points)s points!"
 msgstr ""
@@ -2240,6 +2641,16 @@ msgid "e.g. Because the climate is dry and the rain is scarce."
 msgstr ""
 
 #. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "e.g. In which jar will the candle keep burning?"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "e.g. Jar 1"
+msgstr ""
+
+#. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_skill_view_form
 msgid "e.g. M.2"
 msgstr ""
@@ -2253,6 +2664,11 @@ msgstr ""
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
 msgid "e.g. Scarce rain"
+msgstr ""
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "e.g. Which gas helps burning?"
 msgstr ""
 
 #. module: smart_school

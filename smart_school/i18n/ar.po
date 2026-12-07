@@ -2275,3 +2275,402 @@ msgstr "مثال: قلة الأمطار"
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
 msgid "e.g. مطر|أمطار|جفاف"
 msgstr "مثال: مطر|أمطار|جفاف"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "1. Predict"
+msgstr "١. توقّع"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "2. Experiment"
+msgstr "٢. جرّب"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "3. Conclude"
+msgstr "٣. استنتج"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__action
+msgid "Action"
+msgstr "الفعل"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_action_ids
+msgid "Actions"
+msgstr "الأفعال"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "Actions, in Order"
+msgstr "الأفعال، بالترتيب"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_action__action__limewater
+msgid "Add limewater and shake"
+msgstr "أضف ماء الجير ورجّ"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "All the vessels it can be done on"
+msgstr "كل الأوعية التي يصلح لها"
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__lab_conclusion
+msgid "Asked after the experiment; the graded answer."
+msgstr "يُسأل بعد التجربة؛ وهو الجواب الذي يُقيَّم."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__lab_prediction
+msgid "Asked before the experiment; never graded."
+msgstr "يُسأل قبل التجربة؛ ولا يُقيَّم أبداً."
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_action__action__blow
+msgid "Blow into the bag"
+msgstr "انفخ في الكيس"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__content__carbon_dioxide
+msgid "Carbon Dioxide"
+msgstr "ثاني أكسيد الكربون"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "Carbon dioxide"
+msgstr "ثاني أكسيد الكربون"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "Click each vessel that can be used."
+msgstr "اضغط على كل وعاء متاح."
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "Collect the gas"
+msgstr "اجمع الغاز"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_action__action__collect_gas
+msgid "Collect the gas over water"
+msgstr "اجمع الغاز فوق الماء"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_choice__lab_step__conclusion
+msgid "Conclusion"
+msgstr "الاستنتاج"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "Conclusion (after the experiment, graded)"
+msgstr "الاستنتاج (بعد التجربة، يُقيَّم)"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_conclusion_choice_ids
+msgid "Conclusion Choices"
+msgstr "اختيارات الاستنتاج"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_conclusion
+msgid "Conclusion Question"
+msgstr "سؤال الاستنتاج"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__content
+msgid "Content"
+msgstr "المحتوى"
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question__lab_action_ids
+msgid "Done in this order: the student does each action on all its vessels."
+msgstr "تُنفَّذ بهذا الترتيب: يطبّق الطالب كل فعل على كل أوعيته."
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__content__empty
+msgid "Empty"
+msgstr "فارغ"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "Empty bag"
+msgstr "كيس فارغ"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question__question_type__lab
+msgid "Experiment"
+msgstr "تجربة"
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid ""
+"Experiment \"%s\" needs vessels, actions, a prediction and a conclusion "
+"question, each with at least two choices, one of them correct."
+msgstr "التجربة \"%s\" تحتاج أوعية وأفعالاً وسؤال توقّع وسؤال استنتاج، لكلٍّ منهما اختياران على الأقل، أحدهما صحيح."
+
+#. module: smart_school
+#: model:ir.model,name:smart_school.model_school_question_lab_action
+msgid "Experiment Action"
+msgstr "فعل التجربة"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "Experiment Bench"
+msgstr "طاولة التجربة"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_choice__lab_step
+msgid "Experiment Step"
+msgstr "خطوة التجربة"
+
+#. module: smart_school
+#: model:ir.model,name:smart_school.model_school_question_lab_vessel
+msgid "Experiment Vessel"
+msgstr "وعاء التجربة"
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_answer__prediction_correct
+msgid "For an experiment: the student's prediction matched the result."
+msgstr "في التجربة: توقّع الطالب طابق النتيجة."
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_choice__lab_step
+msgid ""
+"For an experiment: whether the choice answers the prediction or the "
+"conclusion."
+msgstr "في التجربة: هل الاختيار جواب للتوقّع أم للاستنتاج."
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__kind__jar
+msgid "Glass Jar"
+msgstr "وعاء زجاجي"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "Go to the conclusion"
+msgstr "إلى الاستنتاج"
+
+#. module: smart_school
+#: model:school.stage,name:smart_school.stage_grade_7
+msgid "Grade 7"
+msgstr "الصف السابع (أولى إعدادي)"
+
+#. module: smart_school
+#: model:school.stage,name:smart_school.stage_grade_8
+msgid "Grade 8"
+msgstr "الصف الثامن (ثانية إعدادي)"
+
+#. module: smart_school
+#: model:school.stage,name:smart_school.stage_grade_9
+msgid "Grade 9"
+msgstr "الصف التاسع (ثالثة إعدادي)"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_vessel__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_action__action__candle
+msgid "Lower a burning candle"
+msgstr "أنزِل شمعة مشتعلة"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "Make your guess first: it does not cost points."
+msgstr "توقّع أولاً: التوقّع لا يُنقص نقاطك."
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__content__nitrogen
+msgid "Nitrogen"
+msgstr "نيتروجين"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "No change"
+msgstr "لا تغيير"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__content__oxygen
+msgid "Oxygen"
+msgstr "أكسجين"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__kind__bag
+msgid "Plastic Bag"
+msgstr "كيس بلاستيكي"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_choice__lab_step__prediction
+msgid "Prediction"
+msgstr "التوقّع"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "Prediction (before the experiment, not graded)"
+msgstr "التوقّع (قبل التجربة، لا يُقيَّم)"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_prediction_choice_ids
+msgid "Prediction Choices"
+msgstr "اختيارات التوقّع"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_prediction
+msgid "Prediction Question"
+msgstr "سؤال التوقّع"
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question.py:0
+msgid "Prediction: %(prediction)s — Conclusion: %(conclusion)s"
+msgstr "التوقّع: %(prediction)s — الاستنتاج: %(conclusion)s"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "Repeat the experiment"
+msgstr "أعد التجربة"
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_answer__prediction_correct
+msgid "Right Prediction"
+msgstr "توقّع صحيح"
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__content__room_air
+msgid "Room Air"
+msgstr "هواء الغرفة"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "Room air"
+msgstr "هواء الغرفة"
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_lab_vessel__label
+msgid "Shown under the vessel; the name of its content when empty."
+msgstr "يظهر تحت الوعاء؛ وإن تُرك فارغاً يظهر اسم محتواه."
+
+#. module: smart_school
+#: model:ir.model.fields.selection,name:smart_school.selection__school_question_lab_vessel__kind__test_tube
+msgid "Test Tube"
+msgstr "أنبوب اختبار"
+
+#. module: smart_school
+#. odoo-python
+#: code:addons/smart_school/models/school_question_lab.py:0
+msgid ""
+"The action \"%(action)s\" of experiment \"%(question)s\" needs vessels of "
+"this experiment it can be done on."
+msgstr "الفعل \"%(action)s\" في التجربة \"%(question)s\" يحتاج أوعية من هذه التجربة يصلح لها."
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The bag filled with the air we breathe out"
+msgstr "امتلأ الكيس بهواء الزفير"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The candle burns brighter"
+msgstr "اشتعلت الشمعة بشدة أكبر"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The candle burnt for a while, then went out"
+msgstr "اشتعلت الشمعة قليلاً ثم انطفأت"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The candle went out at once"
+msgstr "انطفأت الشمعة فوراً"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The gas filled the jar"
+msgstr "تجمّع الغاز في الوعاء"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The limewater stayed almost clear"
+msgstr "بقي ماء الجير صافياً تقريباً"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The limewater stayed clear"
+msgstr "بقي ماء الجير صافياً"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
+msgid "The limewater turned milky"
+msgstr "تعكّر ماء الجير"
+
+#. module: smart_school
+#: model:ir.model.fields,help:smart_school.field_school_question_lab_action__vessel_ids
+msgid ""
+"The vessels the action is done on; all those it can be done on when empty."
+msgstr "الأوعية التي يُطبَّق عليها الفعل؛ وإن تُركت فارغة فكل الأوعية التي يصلح لها."
+
+#. module: smart_school
+#: model:ir.model.fields,field_description:smart_school.field_school_question__lab_vessel_ids
+#: model:ir.model.fields,field_description:smart_school.field_school_question_lab_action__vessel_ids
+msgid "Vessels"
+msgstr "الأوعية"
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid ""
+"Your prediction was different from the result: that is how scientists learn."
+msgstr "توقّعك كان مختلفاً عن النتيجة: وهكذا يتعلّم العلماء."
+
+#. module: smart_school
+#. odoo-javascript
+#: code:addons/smart_school/static/src/practice/lab/lab.xml:0
+msgid "Your prediction was right."
+msgstr "توقّعك كان صحيحاً."
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "e.g. In which jar will the candle keep burning?"
+msgstr "مثلاً: في أي وعاء ستستمر الشمعة في الاشتعال؟"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "e.g. Jar 1"
+msgstr "مثلاً: الوعاء ١"
+
+#. module: smart_school
+#: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
+msgid "e.g. Which gas helps burning?"
+msgstr "مثلاً: أي غاز يساعد على الاشتعال؟"
