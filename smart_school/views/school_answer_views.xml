@@ -11,6 +11,7 @@
                 <field name="question_id"/>
                 <field name="given_answer"/>
                 <field name="is_correct"/>
+                <field name="prediction_correct" optional="show"/>
                 <field name="score_after"/>
                 <field name="duration"/>
                 <field name="review_state" optional="show" widget="badge" decoration-warning="review_state == 'pending'" decoration-success="review_state == 'accepted'" decoration-danger="review_state == 'rejected'"/>

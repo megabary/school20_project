@@ -1,7 +1,7 @@
 import json
 
 from odoo.exceptions import ValidationError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from .common import SchoolCommon
 
@@ -147,3 +147,27 @@ class TestSchoolLab(SchoolCommon):
         self.assertIn(wrong_c[0].text, answer.given_answer)
         result = Student.submit_practice_answer(self.choice_q.id, self.choice_q.choice_ids[0].id)
         self.assertFalse(result['prediction_correct'])
+
+    def test_lab_form_view(self):
+        with Form(self.env['school.question'].with_user(self.teacher)) as form:
+            form.skill_id = self.lab_skill
+            form.question_type = 'lab'
+            form.prompt = "Breathe into a bag."
+            with form.lab_vessel_ids.new() as vessel:
+                vessel.kind = 'bag'
+                vessel.content = 'empty'
+            with form.lab_action_ids.new() as action:
+                action.action = 'blow'
+            form.lab_prediction = "What fills the bag?"
+            form.lab_conclusion = "What do we breathe out?"
+            for field, texts in (('lab_prediction_choice_ids', ("Exhaled air", "Water")),
+                                 ('lab_conclusion_choice_ids', ("Air", "Sand"))):
+                for index, text in enumerate(texts):
+                    with getattr(form, field).new() as choice:
+                        choice.text = text
+                        choice.is_correct = not index
+        question = form.record
+        self.assertEqual(question.lab_prediction_choice_ids.mapped('lab_step'),
+                         ['prediction', 'prediction'])
+        self.assertEqual(question.lab_conclusion_choice_ids.mapped('text'), ["Air", "Sand"])
+        self.assertEqual(question.lab_action_ids._target_vessels(), question.lab_vessel_ids)
