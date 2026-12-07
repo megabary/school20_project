@@ -40,6 +40,11 @@
                                     <circle cx="80" cy="140" r="5"/>
                                 </g>
                                 <rect x="24" y="124" width="72" height="22" rx="6" class="o_school_lab_liquid"/>
+                                <g t-if="this.formula(vessel)" class="o_school_lab_formulas">
+                                    <t t-foreach="this.formulaSpots" t-as="spot" t-key="spot_index">
+                                        <text t-att-x="spot[0]" t-att-y="spot[1]" text-anchor="middle" direction="ltr" class="o_school_lab_formula" t-att-style="'animation-delay: ' + (2.3 + spot_index * 0.15) + 's, ' + (spot_index * 0.4) + 's'" t-out="this.formula(vessel)"/>
+                                    </t>
+                                </g>
                                 <g class="o_school_lab_candle">
                                     <line x1="60" y1="20" x2="60" y2="88" class="o_school_lab_wire"/>
                                     <rect x="52" y="88" width="16" height="30" rx="2" class="o_school_lab_wax"/>

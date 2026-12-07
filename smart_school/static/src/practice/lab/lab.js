@@ -1,5 +1,5 @@
 import { Component, proxy, t, useProps } from "@odoo/owl";
-import { actionLabel, applyAction, contentLabel, initialState } from "./lab_library";
+import { actionLabel, applyAction, contentLabel, gasFormula, initialState } from "./lab_library";
 
 export class SchoolLab extends Component {
     static template = "smart_school.Lab";
@@ -124,6 +124,15 @@ export class SchoolLab extends Component {
             return "btn-outline-secondary";
         }
         return result.is_correct ? "btn-success" : "btn-danger";
+    }
+
+    // where the gas formula is written, many times, in a jar: [x, y] in the jar drawing
+    formulaSpots = [[36, 50], [80, 56], [36, 68], [34, 86], [84, 92], [40, 116], [78, 124], [60, 138]];
+
+    /** Return the formula written in a jar once its gas is in, i.e. no water is left. */
+    formula(vessel) {
+        const state = this.vesselState(vessel);
+        return state.water ? "" : gasFormula(state.gas);
     }
 
     vesselState(vessel) {

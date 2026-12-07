@@ -21,6 +21,11 @@ export function contentLabel(content) {
     }[content] || "";
 }
 
+/** Return the chemical formula of a gas a jar can hold, or "" for a mixture. */
+export function gasFormula(gas) {
+    return { oxygen: "O₂", nitrogen: "N₂", carbon_dioxide: "CO₂" }[gas] || "";
+}
+
 export function actionLabel(action) {
     return {
         collect_gas: _t("Collect the gas"),
