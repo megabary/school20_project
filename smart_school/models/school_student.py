@@ -310,6 +310,9 @@ class SchoolStudent(models.Model):
         payload = question._format_for_practice()
         if question.question_type == 'choice':
             random.shuffle(payload['choices'])
+        if question.question_type == 'lab':
+            for step in ('prediction', 'conclusion'):
+                random.shuffle(payload['lab'][step]['choices'])
         return {
             'skill': {'id': skill.id, 'code': skill.code or "", 'name': skill.name},
             'smart_score': progress.smart_score,
@@ -349,6 +352,8 @@ class SchoolStudent(models.Model):
         skill = student._get_practice_skill(question.skill_id.id)
         progress = student._get_progress(skill)
         is_correct = question._check_given_answer(answer)
+        prediction_correct = question.question_type == 'lab' \
+            and question._lab_prediction_correct(answer)
         was_mastered = progress.is_mastered
         duration = self._clean_duration(duration)
         progress._register_answer(is_correct, duration)
@@ -360,6 +365,7 @@ class SchoolStudent(models.Model):
             'is_correct': is_correct,
             'score_after': progress.smart_score,
             'duration': duration,
+            'prediction_correct': prediction_correct,
             'review_state': question.question_type == 'explain' and not is_correct and 'pending',
         })
         just_mastered = progress.is_mastered and not was_mastered
@@ -377,6 +383,7 @@ class SchoolStudent(models.Model):
             'division_solution': question._division_steps()
                 if question.question_type == 'long_division' else [],
             'model_answer': question.model_answer or "",
+            'prediction_correct': prediction_correct,
             'review_state': question.question_type == 'explain' and not is_correct and 'pending',
             'progress': progress._format_countdown(),
             'student': student._format_student(),

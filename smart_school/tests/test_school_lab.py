@@ -1,3 +1,5 @@
+import json
+
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 
@@ -86,3 +88,62 @@ class TestSchoolLab(SchoolCommon):
         })
         with self.assertRaises(ValidationError):
             question.question_type = 'lab'
+
+    def _choices(self, question):
+        right_p = question.lab_prediction_choice_ids.filtered('is_correct')
+        right_c = question.lab_conclusion_choice_ids.filtered('is_correct')
+        return (right_p, question.lab_prediction_choice_ids - right_p,
+                right_c, question.lab_conclusion_choice_ids - right_c)
+
+    def test_lab_grading(self):
+        question = self._new_lab()
+        right_p, wrong_p, right_c, _wrong_c = self._choices(question)
+        self.assertTrue(question._check_given_answer(
+            {'prediction': wrong_p[0].id, 'conclusion': right_c.id}))
+        self.assertFalse(question._lab_prediction_correct(
+            {'prediction': wrong_p[0].id, 'conclusion': right_c.id}))
+        self.assertTrue(question._lab_prediction_correct(
+            {'prediction': right_p.id, 'conclusion': right_c.id}))
+        # the right prediction sent as the conclusion is not a conclusion
+        self.assertFalse(question._check_given_answer(
+            {'prediction': right_p.id, 'conclusion': right_p.id}))
+        for answer in ({'prediction': self.choice_q.choice_ids[0].id,
+                        'conclusion': self.choice_q.choice_ids[0].id},
+                       {'prediction': str(right_p.id), 'conclusion': str(right_c.id)},
+                       {'prediction': True, 'conclusion': True}, None, [], "x"):
+            with self.subTest(answer=answer):
+                self.assertFalse(question._check_given_answer(answer))
+                self.assertFalse(question._lab_prediction_correct(answer))
+
+    def test_lab_payload_hides_answers(self):
+        question = self._new_lab()
+        payload = question._format_for_practice()
+        self.assertNotIn('is_correct', json.dumps(payload['lab']))
+        self.assertEqual(payload['choices'], [])
+        lab = payload['lab']
+        self.assertEqual(lab['prediction']['prompt'], question.lab_prediction)
+        self.assertEqual({c['id'] for c in lab['prediction']['choices']},
+                         set(question.lab_prediction_choice_ids.ids))
+        self.assertEqual({c['id'] for c in lab['conclusion']['choices']},
+                         set(question.lab_conclusion_choice_ids.ids))
+        self.assertEqual([v['content'] for v in lab['vessels']],
+                         ['oxygen', 'nitrogen', 'carbon_dioxide'])
+        self.assertEqual([a['action'] for a in lab['actions']], ['collect_gas', 'candle'])
+        self.assertEqual(lab['actions'][1]['vessel_ids'], question.lab_vessel_ids.ids)
+        self.assertEqual(self.choice_q._format_for_practice()['lab'], {})
+
+    def test_lab_submit_records_prediction(self):
+        question = self._new_lab()
+        right_p, _wrong_p, right_c, wrong_c = self._choices(question)
+        Student = self.env['school.student'].with_user(self.student_user)
+        result = Student.submit_practice_answer(
+            question.id, {'prediction': right_p.id, 'conclusion': wrong_c[0].id})
+        self.assertFalse(result['is_correct'])
+        self.assertTrue(result['prediction_correct'])
+        self.assertEqual(result['correct_answer'], right_c.text)
+        answer = self.env['school.answer'].search([('question_id', '=', question.id)])
+        self.assertTrue(answer.prediction_correct)
+        self.assertIn(right_p.text, answer.given_answer)
+        self.assertIn(wrong_c[0].text, answer.given_answer)
+        result = Student.submit_practice_answer(self.choice_q.id, self.choice_q.choice_ids[0].id)
+        self.assertFalse(result['prediction_correct'])

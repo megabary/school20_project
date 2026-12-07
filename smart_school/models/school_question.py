@@ -194,7 +194,25 @@ class SchoolQuestion(models.Model):
             return bool(results) and all(zone['is_correct'] for zone in results)
         if self.question_type == 'long_division':
             return self._check_division_answer(answer)
+        if self.question_type == 'lab':
+            return self._lab_choice_id(answer, 'conclusion') in \
+                self.lab_conclusion_choice_ids.filtered('is_correct').ids
         return isinstance(answer, str) and normalize_answer(answer) in self._accepted_answers()
+
+    def _lab_choice_id(self, answer, step):
+        """ Return the id of the choice ``answer`` gives for the ``step`` of an experiment
+        (``prediction`` or ``conclusion``), or None when it is not one of its choices. """
+        self.ensure_one()
+        choice_id = answer.get(step) if isinstance(answer, dict) else None
+        if isinstance(choice_id, bool) or not isinstance(choice_id, int):
+            return None
+        choices = self.choice_ids.filtered(lambda choice: choice.lab_step == step)
+        return choice_id if choice_id in choices.ids else None
+
+    def _lab_prediction_correct(self, answer):
+        self.ensure_one()
+        return self._lab_choice_id(answer, 'prediction') in \
+            self.lab_prediction_choice_ids.filtered('is_correct').ids
 
     def _division_steps(self):
         """ Return the steps of the long division, as written on paper: for each digit of
@@ -306,6 +324,12 @@ class SchoolQuestion(models.Model):
                 [given.get(zone.id, "-") for zone in self.zone_ids])[:200]
         if self.question_type == 'explain':
             return answer[:1000] if isinstance(answer, str) else ""
+        if self.question_type == 'lab':
+            def text(step):
+                choice_id = self._lab_choice_id(answer, step)
+                return self.choice_ids.filtered(lambda c: c.id == choice_id).text or "-"
+            return self.env._("Prediction: %(prediction)s — Conclusion: %(conclusion)s",
+                              prediction=text('prediction'), conclusion=text('conclusion'))[:200]
         if self.question_type == 'long_division':
             answer = answer if isinstance(answer, dict) else {}
             steps = answer.get('steps') if isinstance(answer.get('steps'), list) else []
@@ -330,12 +354,15 @@ class SchoolQuestion(models.Model):
                 self.dividend // self.divisor, self.dividend % self.divisor)
         if self.question_type == 'explain':
             return self.model_answer
+        if self.question_type == 'lab':
+            return self.lab_conclusion_choice_ids.filtered('is_correct').text
         return self.answer_text.split("|")[0].strip()
 
     def _format_for_practice(self):
         """ Return what the student sees of the question: never the answer. """
         self.ensure_one()
-        choices = [{'id': choice.id, 'text': choice.text} for choice in self.choice_ids]
+        choices = [{'id': choice.id, 'text': choice.text} for choice in self.choice_ids
+                   ] if self.question_type != 'lab' else []
         zones, cards, pieces = [], [], []
         if self.question_type in MAP_TYPES:
             # the spots without their names: the student must not find them in the page
@@ -371,4 +398,22 @@ class SchoolQuestion(models.Model):
                 'divisor': str(self.divisor),
                 'steps': [{'end_col': step['end_col']} for step in self._division_steps()],
             } if self.question_type == 'long_division' else {},
+            'lab': self._format_lab() if self.question_type == 'lab' else {},
+        }
+
+    def _format_lab(self):
+        """ Return the bench of an experiment and its two questions, without the answers. """
+        self.ensure_one()
+
+        def step(prompt, choices):
+            return {'prompt': prompt,
+                    'choices': [{'id': choice.id, 'text': choice.text} for choice in choices]}
+
+        return {
+            'vessels': [{'id': vessel.id, 'kind': vessel.kind, 'content': vessel.content,
+                         'label': vessel.label or ""} for vessel in self.lab_vessel_ids],
+            'actions': [{'action': action.action, 'vessel_ids': action._target_vessels().ids}
+                        for action in self.lab_action_ids],
+            'prediction': step(self.lab_prediction, self.lab_prediction_choice_ids),
+            'conclusion': step(self.lab_conclusion, self.lab_conclusion_choice_ids),
         }
