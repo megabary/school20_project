@@ -187,3 +187,13 @@ class TestSchoolLab(SchoolCommon):
         self.assertEqual(burning.lab_action_ids[0]._target_vessels(), burning.lab_vessel_ids[:1])
         create_lab_content(self.env)
         self.assertEqual(self.env['school.skill'].search_count([('code', '=', 'SC.4')]), 1)
+
+    def test_lab_vessels_changed_after_actions(self):
+        question = self._new_lab()
+        with self.assertRaises(ValidationError):
+            question.write({'lab_vessel_ids': [
+                (1, vessel.id, {'kind': 'bag'}) for vessel in question.lab_vessel_ids]})
+        targeted = self._new_lab()
+        targeted.lab_action_ids[1].vessel_ids = targeted.lab_vessel_ids[:1]
+        with self.assertRaises(ValidationError):
+            targeted.write({'lab_vessel_ids': [(1, targeted.lab_vessel_ids[0].id, {'kind': 'bag'})]})

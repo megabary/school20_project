@@ -142,6 +142,7 @@ class SchoolQuestion(models.Model):
         self.ensure_one()
         return bool(
             self.lab_vessel_ids and self.lab_action_ids
+            and all(action._has_valid_targets() for action in self.lab_action_ids)
             and (self.lab_prediction or "").strip() and (self.lab_conclusion or "").strip()
             and all(
                 len(choices) >= 2 and len(choices.filtered('is_correct')) == 1

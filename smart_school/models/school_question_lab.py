@@ -73,15 +73,18 @@ class SchoolQuestionLabAction(models.Model):
         return self.vessel_ids or self.question_id.lab_vessel_ids.filtered(
             lambda vessel: vessel.kind in ACTION_KINDS[self.action])
 
+    def _has_valid_targets(self):
+        """ Return whether the action can be done on at least one vessel, and only on vessels
+        of its experiment it can be done on. """
+        self.ensure_one()
+        vessels = self._target_vessels()
+        return bool(vessels) and vessels.question_id == self.question_id and all(
+            vessel.kind in ACTION_KINDS[self.action] for vessel in vessels)
+
     @api.constrains('action', 'vessel_ids', 'question_id')
     def _check_vessels(self):
         for action in self:
-            vessels = action._target_vessels()
-            if (
-                not vessels
-                or vessels.question_id != action.question_id
-                or any(vessel.kind not in ACTION_KINDS[action.action] for vessel in vessels)
-            ):
+            if not action._has_valid_targets():
                 raise ValidationError(self.env._(
                     "The action \"%(action)s\" of experiment \"%(question)s\" needs vessels of "
                     "this experiment it can be done on.",
