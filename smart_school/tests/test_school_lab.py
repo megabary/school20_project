@@ -34,7 +34,7 @@ class TestSchoolLab(SchoolCommon):
             'lab_vessel_ids': [(0, 0, {'kind': 'jar', 'content': content})
                                for content in ('oxygen', 'nitrogen', 'carbon_dioxide')],
             'lab_action_ids': [(0, 0, {'action': action}) for action in ('collect_gas', 'candle')],
-            'lab_prediction': "In which jar will the candle keep burning?",
+            'lab_prediction': "In which jar will the candle burn brighter?",
             'lab_conclusion': "Which gas helps burning?",
             'lab_prediction_choice_ids': [
                 (0, 0, {'text': text, 'is_correct': ok, 'lab_step': 'prediction'})

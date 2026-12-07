@@ -2225,7 +2225,7 @@ msgstr ""
 #. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
-msgid "The candle burns brighter"
+msgid "The candle burnt brighter, then went out when the oxygen ran out"
 msgstr ""
 
 #. module: smart_school
@@ -2642,7 +2642,7 @@ msgstr ""
 
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
-msgid "e.g. In which jar will the candle keep burning?"
+msgid "e.g. In which jar will the candle burn brighter?"
 msgstr ""
 
 #. module: smart_school

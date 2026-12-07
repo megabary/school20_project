@@ -127,7 +127,7 @@ export class SchoolLab extends Component {
     }
 
     // where the gas formula is written, many times, in a jar: [x, y] in the jar drawing
-    formulaSpots = [[36, 50], [80, 56], [36, 68], [34, 86], [84, 92], [40, 116], [78, 124], [60, 138]];
+    formulaSpots = [[36, 50], [80, 56], [60, 48], [36, 72], [84, 80], [32, 100], [86, 108], [36, 130], [84, 134]];
     bagFormulaSpots = [[40, 60], [80, 62], [32, 84], [60, 76], [88, 88], [44, 104], [76, 108]];
 
     /** Return the formula written in a vessel once its gas is in, i.e. no water is left. */
@@ -146,7 +146,8 @@ export class SchoolLab extends Component {
             o_school_lab_actionable: this.canAct(vessel),
             o_school_lab_bubbling: state.bubbling,
             o_school_lab_flat: !state.inflated,
-            [`o_school_lab_candle_${state.candle}`]: !!state.candle,
+            // the candle is taken out before the limewater goes in
+            [`o_school_lab_candle_${state.candle}`]: !!state.candle && !state.turbidity,
             [`o_school_lab_turbidity_${state.turbidity}`]: !!state.turbidity,
             o_school_lab_water_down: !state.water,
         };

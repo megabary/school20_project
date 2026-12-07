@@ -62,7 +62,10 @@ export function applyAction(state, action) {
             break;
         case "candle":
             if (state.gas === "oxygen") {
-                return { state: { ...next, candle: "bright" }, caption: _t("The candle burns brighter") };
+                return {
+                    state: { ...next, candle: "bright_out" },
+                    caption: _t("The candle burnt brighter, then went out when the oxygen ran out"),
+                };
             }
             if (["nitrogen", "carbon_dioxide"].includes(state.gas)) {
                 return { state: { ...next, candle: "out" }, caption: _t("The candle went out at once") };

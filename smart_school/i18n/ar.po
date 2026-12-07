@@ -2596,8 +2596,8 @@ msgstr "امتلأ الكيس بهواء الزفير"
 #. module: smart_school
 #. odoo-javascript
 #: code:addons/smart_school/static/src/practice/lab/lab_library.js:0
-msgid "The candle burns brighter"
-msgstr "اشتعلت الشمعة بشدة أكبر"
+msgid "The candle burnt brighter, then went out when the oxygen ran out"
+msgstr "اشتعلت الشمعة بشدة أكبر، ثم انطفأت عندما نفد الأكسجين"
 
 #. module: smart_school
 #. odoo-javascript
@@ -2662,8 +2662,8 @@ msgstr "توقّعك كان صحيحاً."
 
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form
-msgid "e.g. In which jar will the candle keep burning?"
-msgstr "مثلاً: في أي وعاء ستستمر الشمعة في الاشتعال؟"
+msgid "e.g. In which jar will the candle burn brighter?"
+msgstr "مثلاً: في أي وعاء ستشتعل الشمعة بشدة أكبر؟"
 
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.school_question_view_form

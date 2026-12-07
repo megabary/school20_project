@@ -78,7 +78,7 @@
                         </field>
                         <separator string="Prediction (before the experiment, not graded)"/>
                         <group>
-                            <field name="lab_prediction" required="question_type == 'lab'" placeholder="e.g. In which jar will the candle keep burning?"/>
+                            <field name="lab_prediction" required="question_type == 'lab'" placeholder="e.g. In which jar will the candle burn brighter?"/>
                         </group>
                         <field name="lab_prediction_choice_ids">
                             <list editable="bottom">
