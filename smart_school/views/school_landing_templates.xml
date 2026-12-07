@@ -7,7 +7,7 @@
             <meta charset="utf-8"/>
             <meta name="viewport" content="width=device-width, initial-scale=1"/>
             <title t-out="page_title"/>
-            <meta name="description" content="Adaptive practice from kindergarten to grade six: every child practises at their own pace and moves on once the skill is mastered."/>
+            <meta name="description" content="Adaptive practice from kindergarten to grade nine: every child practises at their own pace and moves on once the skill is mastered."/>
             <link rel="icon" href="/smart_school/static/description/icon.png"/>
             <link rel="stylesheet" href="/smart_school/static/landing/landing.css"/>
         </head>
@@ -25,7 +25,7 @@
                     <div class="o_landing_hero_text">
                         <h1>Smart School</h1>
                         <p class="o_landing_lead">Every child practises at their own pace, and moves on once the skill is mastered.</p>
-                        <p class="o_landing_sub">Adaptive practice from kindergarten to grade six, in Arabic, English, mathematics, social studies and science.</p>
+                        <p class="o_landing_sub">Adaptive practice from kindergarten to grade nine, in Arabic, English, mathematics, social studies and science.</p>
                         <div class="o_landing_actions">
                             <a class="o_landing_button" href="/web/login">Log in</a>
                             <a class="o_landing_link" href="#how">See how a skill is mastered</a>

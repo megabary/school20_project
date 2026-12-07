@@ -17,6 +17,8 @@ class TestSchoolLanding(HttpCase):
         self.assertIn('dir="ltr"', response.text)
         self.assertIn("Smart School", response.text)
         self.assertNotIn("المدرسة الذكية</h1>", response.text)
+        self.assertIn("kindergarten to grade nine", response.text)
+        self.assertNotIn("grade six", response.text)
 
     def test_counts(self):
         skills = self.env['school.skill'].search_count([('question_ids', '!=', False)])

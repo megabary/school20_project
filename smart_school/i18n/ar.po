@@ -152,9 +152,9 @@ msgstr "أيقونة نوع النشاط"
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.landing_page
 msgid ""
-"Adaptive practice from kindergarten to grade six, in Arabic, English, "
+"Adaptive practice from kindergarten to grade nine, in Arabic, English, "
 "mathematics, social studies and science."
-msgstr "تدريب يتكيّف مع كل طالب، من الروضة حتى الصف السادس، في العربية والإنجليزية والرياضيات والدراسات الاجتماعية والعلوم."
+msgstr "تدريب يتكيّف مع كل طالب، من الروضة حتى الصف التاسع، في العربية والإنجليزية والرياضيات والدراسات الاجتماعية والعلوم."
 
 #. module: smart_school
 #: model_terms:ir.ui.view,arch_db:smart_school.landing_page
