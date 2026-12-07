@@ -3,6 +3,8 @@ import json
 from odoo.exceptions import ValidationError
 from odoo.tests import Form, tagged
 
+from odoo.addons.smart_school.sample_content import create_lab_content
+
 from .common import SchoolCommon
 
 
@@ -171,3 +173,17 @@ class TestSchoolLab(SchoolCommon):
                          ['prediction', 'prediction'])
         self.assertEqual(question.lab_conclusion_choice_ids.mapped('text'), ["Air", "Sand"])
         self.assertEqual(question.lab_action_ids._target_vessels(), question.lab_vessel_ids)
+
+    def test_lab_content(self):
+        skill = self.env['school.skill'].search([('code', '=', 'SC.4')])
+        self.assertEqual(skill.stage_id, self.env.ref('smart_school.stage_grade_7'))
+        self.assertEqual(skill.subject_id, self.env.ref('smart_school.subject_science'))
+        self.assertEqual(sorted(skill.question_ids.mapped('question_type')),
+                         ['explain', 'lab', 'lab', 'lab', 'true_false', 'true_false'])
+        labs = skill.question_ids.filtered(lambda q: q.question_type == 'lab')
+        self.assertEqual([lab.lab_action_ids.mapped('action') for lab in labs],
+                         [['collect_gas', 'candle'], ['candle', 'limewater'], ['blow', 'limewater']])
+        burning = labs[1]
+        self.assertEqual(burning.lab_action_ids[0]._target_vessels(), burning.lab_vessel_ids[:1])
+        create_lab_content(self.env)
+        self.assertEqual(self.env['school.skill'].search_count([('code', '=', 'SC.4')]), 1)

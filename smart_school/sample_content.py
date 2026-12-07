@@ -17,6 +17,7 @@ from odoo.tools.misc import file_open
 
 C, TF, IN, MAP, EX, PUZZLE = 'choice', 'true_false', 'input', 'map_label', 'explain', 'map_puzzle'
 DIV = 'long_division'
+LAB = 'lab'
 
 # the area drawn by tools/make_arab_world_map.py: longitude min, max, latitude min, max
 MAP_BOUNDS = (-18, 60, -5, 40)
@@ -540,9 +541,105 @@ def create_division_science_content(env):
                    + len(EXPLAIN_SKILLS) + len(PUZZLE_SKILLS))
 
 
+# Experiments: (difficulty, introduction, vessels as (kind, content, label),
+# actions as (action, indexes of the target vessels or None for all), prediction question,
+# prediction choices (the right one first), conclusion question, conclusion choices (the
+# right one first), explanation).
+LAB_EXPERIMENTS = [
+    (1, "نضع شمعة مشتعلة في ثلاثة أوعية، في كل وعاء غاز مختلف جمعناه فوق الماء.",
+     [('jar', 'oxygen', "أكسجين"), ('jar', 'nitrogen', "نيتروجين"),
+      ('jar', 'carbon_dioxide', "ثاني أكسيد الكربون")],
+     [('collect_gas', None), ('candle', None)],
+     "في أي وعاء تظن أن الشمعة ستستمر في الاشتعال؟",
+     ["وعاء الأكسجين", "وعاء النيتروجين", "وعاء ثاني أكسيد الكربون"],
+     "ماذا تستنتج من التجربة؟",
+     ["غاز الأكسجين يساعد على الاشتعال، والنيتروجين وثاني أكسيد الكربون لا يساعدان عليه.",
+      "غاز النيتروجين يساعد على الاشتعال أكثر من الأكسجين.",
+      "الغازات الثلاثة تساعد على الاشتعال بالدرجة نفسها."],
+     "اشتعلت الشمعة بشدة أكبر في الأكسجين، وانطفأت في النيتروجين وثاني أكسيد الكربون."),
+    (2, "وعاءان فيهما هواء الغرفة: نُشعل شمعة داخل الوعاء الأول ونغلقه حتى تنطفئ، "
+        "ثم نضع ماء الجير الرائق في الوعاءين ونرجّهما.",
+     [('jar', 'room_air', "الوعاء ١"), ('jar', 'room_air', "الوعاء ٢")],
+     [('candle', [0]), ('limewater', None)],
+     "في أي وعاء تظن أن ماء الجير سيتعكّر؟",
+     ["الوعاء ١ الذي احترقت فيه الشمعة", "الوعاء ٢", "الوعاءان معاً"],
+     "ماذا تستنتج من التجربة؟",
+     ["الاحتراق يُنتج غاز ثاني أكسيد الكربون الذي يعكّر ماء الجير.",
+      "الاحتراق يُنتج غاز الأكسجين الذي يعكّر ماء الجير.",
+      "ماء الجير يتعكّر دائماً عند رجّه."],
+     "تعكّر ماء الجير في الوعاء الذي احترقت فيه الشمعة فقط، لأن الاحتراق أنتج ثاني أكسيد الكربون."),
+    (3, "كيسان بلاستيكيان: الأول فيه هواء الغرفة، والثاني فارغ ننفخ فيه هواء الزفير. "
+        "ثم نضع قليلاً من ماء الجير في كل كيس ونرجّه.",
+     [('bag', 'room_air', "هواء الغرفة"), ('bag', 'empty', "كيس الزفير")],
+     [('blow', [1]), ('limewater', None)],
+     "في أي كيس تظن أن ماء الجير سيتعكّر أكثر؟",
+     ["كيس هواء الزفير", "كيس هواء الغرفة", "سيتعكّر بالدرجة نفسها في الكيسين"],
+     "ماذا تستنتج من التجربة؟",
+     ["هواء الزفير يحتوي على ثاني أكسيد الكربون أكثر من هواء الغرفة.",
+      "هواء الغرفة يحتوي على ثاني أكسيد الكربون أكثر من هواء الزفير.",
+      "هواء الزفير لا يحتوي على ثاني أكسيد الكربون."],
+     "تعكّر ماء الجير في كيس الزفير أكثر بكثير، لأن هواء الزفير غنيّ بثاني أكسيد الكربون."),
+]
+
+LAB_SKILLS = [
+    ('subject_science', 'stage_grade_7', "SC.4", "Air and burning", "الهواء والاحتراق", [
+        (TF, 2, "غاز النيتروجين يساعد على الاشتعال.", False,
+         "النيتروجين لا يساعد على الاشتعال: الشمعة تنطفئ فيه."),
+        (TF, 1, "غاز ثاني أكسيد الكربون يعكّر ماء الجير الرائق.", True,
+         "نعم، لذلك نستخدم ماء الجير للكشف عن ثاني أكسيد الكربون."),
+        (EX, 2, "علّل: يتعكّر ماء الجير عندما ننفخ فيه.",
+         "لأن هواء الزفير يحتوي على غاز ثاني أكسيد الكربون، وهو يعكّر ماء الجير.",
+         [("هواء الزفير فيه ثاني أكسيد الكربون", "ثاني اكسيد الكربون|ثاني أكسيد|كربون|co2")]),
+    ]),
+]
+
+
+def _create_lab_question(skill, sequence, difficulty, prompt, vessels, actions, prediction,
+                         prediction_choices, conclusion, conclusion_choices, explanation):
+    def choices(texts, step):
+        return [(0, 0, {'text': text, 'is_correct': index == 0, 'sequence': index,
+                        'lab_step': step}) for index, text in enumerate(texts)]
+
+    question = skill.env['school.question'].create({
+        'skill_id': skill.id,
+        'question_type': LAB,
+        'sequence': sequence,
+        'difficulty': str(difficulty),
+        'prompt': prompt,
+        'explanation': explanation,
+        'lab_vessel_ids': [(0, 0, {'kind': kind, 'content': content, 'label': label,
+                                   'sequence': index})
+                           for index, (kind, content, label) in enumerate(vessels)],
+        'lab_action_ids': [(0, 0, {'action': action, 'sequence': index})
+                           for index, (action, _targets) in enumerate(actions)],
+        'lab_prediction': prediction,
+        'lab_conclusion': conclusion,
+        'lab_prediction_choice_ids': choices(prediction_choices, 'prediction'),
+        'lab_conclusion_choice_ids': choices(conclusion_choices, 'conclusion'),
+    })
+    # the targets are vessels of the question: they exist only once it is created
+    for action, (_name, targets) in zip(question.lab_action_ids, actions):
+        if targets:
+            action.vessel_ids = question.lab_vessel_ids.browse(
+                [question.lab_vessel_ids[i].id for i in targets])
+    return question
+
+
+def create_lab_content(env):
+    """ Create the Grade 7 science skill with experiments, added in 1.10.0, unless it exists. """
+    if env['school.skill'].with_context(active_test=False).search_count([('code', '=', 'SC.4')]):
+        return
+    _create_skills(env, LAB_SKILLS, first_sequence=len(SKILLS) + len(SOCIAL_SKILLS)
+                   + len(EXPLAIN_SKILLS) + len(PUZZLE_SKILLS) + len(DIVISION_SCIENCE_SKILLS))
+    skill = env['school.skill'].search([('code', '=', 'SC.4')])
+    for sequence, experiment in enumerate(LAB_EXPERIMENTS):
+        _create_lab_question(skill, sequence, *experiment)
+
+
 def create_sample_content(env):
     _create_skills(env, SKILLS)
     create_social_studies_content(env)
     create_explain_content(env)
     create_puzzle_content(env)
     create_division_science_content(env)
+    create_lab_content(env)
