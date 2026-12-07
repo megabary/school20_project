@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="smart_school.Lab">
+        <div class="o_school_lab">
+            <t t-set="lab" t-value="this.lab()"/>
+            <t t-set="phase" t-value="this.phase()"/>
+            <ol class="o_school_lab_steps list-unstyled d-flex gap-2 mb-3">
+                <li class="o_school_lab_step" t-att-class="this.stepClass('predict')">1. Predict</li>
+                <li class="o_school_lab_step" t-att-class="this.stepClass('experiment')">2. Experiment</li>
+                <li class="o_school_lab_step" t-att-class="this.stepClass('conclude')">3. Conclude</li>
+            </ol>
+
+            <div class="o_school_lab_bench d-flex flex-wrap justify-content-center gap-3 mb-3">
+                <t t-foreach="lab.vessels" t-as="vessel" t-key="vessel.id">
+                    <t t-set="vstate" t-value="this.vesselState(vessel)"/>
+                    <button type="button" class="o_school_lab_vessel btn btn-light d-flex flex-column align-items-center"
+                            t-att-class="this.vesselClass(vessel)"
+                            t-att-aria-disabled="!this.canAct(vessel)"
+                            t-att-aria-label="this.vesselLabel(vessel) + (this.canAct(vessel) ? ': ' + this.currentActionLabel() : '')"
+                            t-on-click="() => this.act(vessel)">
+                        <svg viewBox="0 0 120 160" width="120" height="160" aria-hidden="true">
+                            <t t-if="vessel.kind === 'bag'">
+                                <g class="o_school_lab_bag">
+                                    <path d="M30 40 Q20 40 18 80 Q16 140 60 146 Q104 140 102 80 Q100 40 90 40 Z" class="o_school_lab_glass"/>
+                                    <path d="M48 40 L60 22 L72 40" class="o_school_lab_tie"/>
+                                </g>
+                                <rect x="26" y="118" width="68" height="22" rx="10" class="o_school_lab_liquid"/>
+                            </t>
+                            <t t-elif="vessel.kind === 'test_tube'">
+                                <rect x="45" y="14" width="30" height="132" rx="15" class="o_school_lab_glass"/>
+                                <rect x="48" y="100" width="24" height="42" rx="11" class="o_school_lab_liquid"/>
+                            </t>
+                            <t t-else="">
+                                <rect x="20" y="30" width="80" height="118" rx="10" class="o_school_lab_glass"/>
+                                <rect x="16" y="20" width="88" height="12" rx="4" class="o_school_lab_lid"/>
+                                <rect x="22" y="32" width="76" height="114" rx="8" class="o_school_lab_water"/>
+                                <g class="o_school_lab_bubbles">
+                                    <circle cx="40" cy="140" r="4"/>
+                                    <circle cx="62" cy="140" r="3"/>
+                                    <circle cx="80" cy="140" r="5"/>
+                                </g>
+                                <rect x="24" y="124" width="72" height="22" rx="6" class="o_school_lab_liquid"/>
+                                <g class="o_school_lab_candle">
+                                    <line x1="60" y1="20" x2="60" y2="70" class="o_school_lab_wire"/>
+                                    <rect x="52" y="70" width="16" height="34" rx="2" class="o_school_lab_wax"/>
+                                    <ellipse cx="60" cy="58" rx="6" ry="11" class="o_school_lab_flame"/>
+                                    <path d="M60 50 q-6 -10 0 -20 q6 -10 0 -18" class="o_school_lab_smoke"/>
+                                </g>
+                            </t>
+                        </svg>
+                        <span class="o_school_lab_label fw-bold" dir="auto" t-out="this.vesselLabel(vessel)"/>
+                        <span class="o_school_lab_caption small" dir="auto" role="status" t-out="vstate.caption"/>
+                    </button>
+                </t>
+            </div>
+
+            <div t-if="phase === 'predict'" class="o_school_lab_question">
+                <p class="o_school_lab_ask fw-bold" dir="auto" t-out="lab.prediction.prompt"/>
+                <p class="text-muted small">Make your guess first: it does not cost points.</p>
+                <div class="d-grid gap-2">
+                    <button t-foreach="lab.prediction.choices" t-as="choice" t-key="choice.id" type="button"
+                            class="btn btn-lg btn-outline-primary" dir="auto"
+                            t-on-click="() => this.predict(choice.id)" t-out="choice.text"/>
+                </div>
+            </div>
+
+            <div t-elif="phase === 'experiment'" class="o_school_lab_controls d-flex flex-wrap align-items-center gap-2">
+                <t t-if="!this.allActionsDone()">
+                    <span class="badge text-bg-primary fs-6" t-out="this.currentActionLabel()"/>
+                    <span class="text-muted">Click each vessel that can be used.</span>
+                </t>
+                <button t-else="" type="button" class="btn btn-primary btn-lg" t-on-click="() => this.toConclusion()">Go to the conclusion</button>
+                <button type="button" class="btn btn-light ms-auto" t-on-click="() => this.restart()">
+                    <i class="oi" data-icon="replay" role="img" aria-hidden="true"/> Repeat the experiment
+                </button>
+            </div>
+
+            <div t-else="" class="o_school_lab_question">
+                <p class="o_school_lab_ask fw-bold" dir="auto" t-out="lab.conclusion.prompt"/>
+                <div class="d-grid gap-2">
+                    <button t-foreach="lab.conclusion.choices" t-as="choice" t-key="choice.id" type="button"
+                            class="btn btn-lg" dir="auto" t-att-class="this.conclusionClass(choice.id)"
+                            t-att-aria-disabled="phase === 'result'"
+                            t-on-click="() => this.conclude(choice.id)" t-out="choice.text"/>
+                </div>
+                <p t-if="phase === 'result'" class="o_school_lab_prediction mt-3 mb-0"
+                   t-att-class="this.props.result.prediction_correct ? 'text-success' : 'text-secondary'">
+                    <t t-if="this.props.result.prediction_correct">
+                        <i class="oi" data-icon="check" role="img" aria-hidden="true"/> Your prediction was right.
+                    </t>
+                    <t t-else="">Your prediction was different from the result: that is how scientists learn.</t>
+                </p>
+            </div>
+        </div>
+    </t>
+</templates>

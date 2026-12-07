@@ -243,6 +243,7 @@
                 <SchoolMapLabel t-elif="question.type === 'map_label'" t-key="question.id" question="question" result="result || undefined" onSubmit="(answer) => this.answer(answer)" onRead="(text) => this.readCard(text)"/>
                 <SchoolMapPuzzle t-elif="question.type === 'map_puzzle'" t-key="question.id" question="question" result="result || undefined" onSubmit="(answer) => this.answer(answer)" onRead="(text) => this.readCard(text)"/>
                 <SchoolLongDivision t-elif="question.type === 'long_division'" t-key="question.id" question="question" result="result || undefined" onSubmit="(answer) => this.answer(answer)" checkStep="(index, values) => this.checkDivisionStep(index, values)"/>
+                <SchoolLab t-elif="question.type === 'lab'" t-key="question.id" question="question" result="result || undefined" onSubmit="(answer) => this.answer(answer)"/>
                 <form t-elif="question.type === 'explain'" class="o_school_answers d-grid gap-2" t-on-submit.prevent="() => this.submitText()">
                     <textarea dir="auto" rows="4" class="o_school_explain form-control form-control-lg" aria-label="Your answer" placeholder="Write your answer: because…" t-att-value="this.state.answerText" t-att-disabled="!!result" t-on-input="(ev) => (this.state.answerText = ev.target.value)"/>
                     <button type="submit" class="btn btn-primary btn-lg" t-att-disabled="!!result or !this.state.answerText.trim()">Check</button>
