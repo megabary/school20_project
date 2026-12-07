@@ -128,8 +128,9 @@ export class SchoolLab extends Component {
 
     // where the gas formula is written, many times, in a jar: [x, y] in the jar drawing
     formulaSpots = [[36, 50], [80, 56], [36, 68], [34, 86], [84, 92], [40, 116], [78, 124], [60, 138]];
+    bagFormulaSpots = [[40, 60], [80, 62], [32, 84], [60, 76], [88, 88], [44, 104], [76, 108]];
 
-    /** Return the formula written in a jar once its gas is in, i.e. no water is left. */
+    /** Return the formula written in a vessel once its gas is in, i.e. no water is left. */
     formula(vessel) {
         const state = this.vesselState(vessel);
         return state.water ? "" : gasFormula(state.gas);

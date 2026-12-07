@@ -24,6 +24,11 @@
                                     <path d="M30 40 Q20 40 18 80 Q16 140 60 146 Q104 140 102 80 Q100 40 90 40 Z" class="o_school_lab_glass"/>
                                     <path d="M48 40 L60 22 L72 40" class="o_school_lab_tie"/>
                                 </g>
+                                <g t-if="this.formula(vessel)" class="o_school_lab_formulas">
+                                    <t t-foreach="this.bagFormulaSpots" t-as="spot" t-key="spot_index">
+                                        <text t-att-x="spot[0]" t-att-y="spot[1]" text-anchor="middle" direction="ltr" class="o_school_lab_formula" t-att-style="'animation-delay: ' + (0.8 + spot_index * 0.15) + 's, ' + (spot_index * 0.4) + 's'" t-out="this.formula(vessel)"/>
+                                    </t>
+                                </g>
                                 <rect x="26" y="118" width="68" height="22" rx="10" class="o_school_lab_liquid"/>
                             </t>
                             <t t-elif="vessel.kind === 'test_tube'">

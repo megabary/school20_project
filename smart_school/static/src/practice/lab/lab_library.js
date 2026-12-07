@@ -21,9 +21,10 @@ export function contentLabel(content) {
     }[content] || "";
 }
 
-/** Return the chemical formula of a gas a jar can hold, or "" for a mixture. */
+/** Return the formula to write in a vessel holding ``gas``: the gas itself, or the carbon
+ * dioxide breathed out; "" for room air. */
 export function gasFormula(gas) {
-    return { oxygen: "O₂", nitrogen: "N₂", carbon_dioxide: "CO₂" }[gas] || "";
+    return { oxygen: "O₂", nitrogen: "N₂", carbon_dioxide: "CO₂", exhaled_air: "CO₂" }[gas] || "";
 }
 
 export function actionLabel(action) {
