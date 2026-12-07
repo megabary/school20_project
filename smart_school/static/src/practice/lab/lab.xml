@@ -41,10 +41,10 @@
                                 </g>
                                 <rect x="24" y="124" width="72" height="22" rx="6" class="o_school_lab_liquid"/>
                                 <g class="o_school_lab_candle">
-                                    <line x1="60" y1="20" x2="60" y2="70" class="o_school_lab_wire"/>
-                                    <rect x="52" y="70" width="16" height="34" rx="2" class="o_school_lab_wax"/>
-                                    <ellipse cx="60" cy="58" rx="6" ry="11" class="o_school_lab_flame"/>
-                                    <path d="M60 50 q-6 -10 0 -20 q6 -10 0 -18" class="o_school_lab_smoke"/>
+                                    <line x1="60" y1="20" x2="60" y2="88" class="o_school_lab_wire"/>
+                                    <rect x="52" y="88" width="16" height="30" rx="2" class="o_school_lab_wax"/>
+                                    <ellipse cx="60" cy="77" rx="6" ry="11" class="o_school_lab_flame"/>
+                                    <path d="M60 68 q-6 -10 0 -18 q6 -10 0 -16" class="o_school_lab_smoke"/>
                                 </g>
                             </t>
                         </svg>
@@ -84,7 +84,7 @@
                             t-on-click="() => this.conclude(choice.id)" t-out="choice.text"/>
                 </div>
                 <p t-if="phase === 'result'" class="o_school_lab_prediction mt-3 mb-0"
-                   t-att-class="this.props.result.prediction_correct ? 'text-success' : 'text-secondary'">
+                   t-att-class="this.props.result.prediction_correct ? 'text-success' : 'text-warning-emphasis'">
                     <t t-if="this.props.result.prediction_correct">
                         <i class="oi" data-icon="check" role="img" aria-hidden="true"/> Your prediction was right.
                     </t>
