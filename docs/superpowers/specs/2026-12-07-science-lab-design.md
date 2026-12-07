@@ -1,4 +1,4 @@
-# Science experiments (predict → experiment → conclude), and Grade 7 — design
+# Science experiments (predict → experiment → conclude), and Grades 7 to 9 — design
 
 Date: 2026-12-07. Module: `smart_school` 1.9.0 → 1.10.0.
 
@@ -24,7 +24,8 @@ The first experiments are group A of the photos, "air and burning":
 
 - Start with group A; then group C (matter: evaporation, filtration, magnet, litmus), then
   group B (saliva and starch). Group D (electricity, magnetism) later.
-- Add Grade 7 (أولى إعدادي) and put these experiments in it.
+- Add Grades 7, 8 and 9 (the project goes up to Grade 9); the experiments go in Grade 7.
+- The landing page says "to Grade 9" now (the site is not public yet).
 - Each experiment is a graded question, in three steps: predict, experiment, conclude.
 - Approach (3): a new question type "Experiment" built from a small library of vessels,
   contents, actions and reaction rules kept in the code. The teacher composes an
@@ -46,7 +47,7 @@ The first experiments are group A of the photos, "air and burning":
 
 - Question type `lab` ("Experiment") that teachers create like the other types.
 - The three group A experiments as ready questions in a new Grade 7 science skill.
-- Grade 7 stage.
+- Grade 7, 8 and 9 stages.
 
 ## Non-goals
 
@@ -66,13 +67,18 @@ The first experiments are group A of the photos, "air and burning":
 
 ## Design
 
-### Grade 7
+### Grades 7 to 9
 
-- New record `stage_grade_7` ("Grade 7", code `G7`, sequence 80) in
-  `data/school_stage_data.xml` (the file is `noupdate`; a new xml id is still created on
-  update). Arabic: «الصف السابع (أولى إعدادي)».
-- The landing page sentence "from kindergarten to Grade 6" becomes "to Grade 7"
-  (source string in `views/school_landing_templates.xml` and its `ar.po` entry).
+The project will go up to Grade 9 (user, 2026-12-07). Add the three stages now:
+
+- `stage_grade_7` "Grade 7", code `G7`, sequence 80 — «الصف السابع (أولى إعدادي)»
+- `stage_grade_8` "Grade 8", code `G8`, sequence 90 — «الصف الثامن (ثانية إعدادي)»
+- `stage_grade_9` "Grade 9", code `G9`, sequence 100 — «الصف التاسع (ثالثة إعدادي)»
+
+in `data/school_stage_data.xml` (the file is `noupdate`; new xml ids are still created on
+update). The landing page sentence "from kindergarten to Grade 6" becomes "to Grade 9"
+(user's choice: the site is not public yet), in `views/school_landing_templates.xml` and
+its `ar.po` entry. Only Grade 7 gets content in this release.
 
 ### The library (code, one JS module `static/src/practice/lab/lab_library.js`)
 
